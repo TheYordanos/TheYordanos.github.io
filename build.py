@@ -2,7 +2,8 @@
 Build articles/*.html from articles_md/*.md docs/*.html from docs_md/*.md and
 gists/*.html from gists_md/*.md with Pandoc, then refresh the lists in index.html
 (latest INDEX_LIMIT articles), archive.html (everything), feed.xml (articles,
-docs and gists) and docs/search.json (the index behind the docs search box, one project at a time).
+docs and gists), sitemap.xml, robots.txt and docs/search.json (the index behind
+the docs search box, one project at a time).
 
 Front matter per article:
     ---
@@ -104,6 +105,8 @@ FILTERS = ROOT / "filters.lua"
 INDEX = ROOT / "index.html"
 ARCHIVE = ROOT / "archive.html"
 FEED = ROOT / "feed.xml"
+SITEMAP = ROOT / "sitemap.xml"
+ROBOTS = ROOT / "robots.txt"
 
 # --- Markers in index.html / archive.html ---------------------------------
 
@@ -1030,6 +1033,37 @@ def write_feed(entries):
     return len(entries)
 
 
+# --- sitemap.xml and robots.txt -------------------------------------------
+
+def write_sitemap(articles, docs, gists):
+    pages = [(f"{SITE_URL}/", ""), (f"{SITE_URL}/archive.html", "")]
+    pages += [(f"{SITE_URL}/articles/{a.slug}.html", a.date) for a in articles]
+    pages += [(f"{SITE_URL}/docs/{d.slug}.html", d.updated) for d in docs]
+    pages += [(f"{SITE_URL}/gists/{g.slug}.html", g.date) for g in gists]
+
+    newest = max((day for _, day in pages if DATE_RE.fullmatch(day)), default="")
+    pages[0] = (pages[0][0], newest)
+    pages[1] = (pages[1][0], newest)
+
+    out = ['<?xml version="1.0" encoding="utf-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url, day in pages:
+        out.append("<url>")
+        out.append(f"<loc>{html.escape(url)}</loc>")
+        if DATE_RE.fullmatch(day):
+            out.append(f"<lastmod>{day}</lastmod>")
+        out.append("</url>")
+    out.append("</urlset>")
+    write_if_changed(SITEMAP, "\n".join(out) + "\n")
+    return len(pages)
+
+
+def write_robots():
+    lines = ["User-agent: *", "Allow: /", "Disallow: /gists/raw/", "Disallow: /docs/search.json",
+             "", f"Sitemap: {SITE_URL}/sitemap.xml"]
+    write_if_changed(ROBOTS, "\n".join(lines) + "\n")
+
+
 # --- Main -----------------------------------------------------------------
 
 def check_requirements():
@@ -1096,6 +1130,8 @@ def main():
             splice(ARCHIVE, render_gists(gists, year_heading), GISTS_START, GISTS_END, required=False)
 
     feed_count = write_feed(collect_feed_entries(articles, docs, gists))
+    sitemap_count = write_sitemap(articles, docs, gists)
+    write_robots()
     if "example.com" in SITE_URL:
         print("warning: SITE_URL in build.py is still the placeholder; "
               "feed links will be wrong until you set it")
@@ -1106,7 +1142,8 @@ def main():
                   if gists_on else "no gists_md/")
     print(f"done: {len(articles)} article(s), {built} rebuilt, "
           f"index.html shows {min(len(entries), INDEX_LIMIT)} entries, {archive_note}, "
-          f"feed.xml has {feed_count}, {docs_note}, {gists_note}")
+          f"feed.xml has {feed_count}, sitemap.xml has {sitemap_count}, "
+          f"{docs_note}, {gists_note}")
 
 
 if __name__ == "__main__":
