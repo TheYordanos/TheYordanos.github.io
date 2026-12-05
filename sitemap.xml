@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://theyordanos.github.io/</loc>
-<lastmod>2026-11-25</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://theyordanos.github.io/archive.html</loc>
-<lastmod>2026-11-25</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://theyordanos.github.io/articles/sidewinder.html</loc>
@@ -83,6 +83,10 @@
 <url>
 <loc>https://theyordanos.github.io/docs/kark2d_overview.html</loc>
 <lastmod>2026-11-22</lastmod>
+</url>
+<url>
+<loc>https://theyordanos.github.io/gists/zed_keymaps.html</loc>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://theyordanos.github.io/gists/focus_config.html</loc>
