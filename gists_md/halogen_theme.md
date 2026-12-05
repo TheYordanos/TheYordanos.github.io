@@ -4,6 +4,8 @@ date: 2026-11-24
 language: toml, yaml, json
 ---
 
+![Halogen](../res/gists/halogen/screenshot.png)
+
 ## [Focus Editor](https://focus-editor.dev/)
 
 ```{.yaml file="halogen.focus-theme" label="Halogen"}
