@@ -174,8 +174,8 @@ source: https://zed.dev/
 			],
 
 			// LSP
-			"ctrl-k ctrl-f": "editor::GoToDefinitionSplit",
-			"ctrl-k ctrl-j": "editor::GoToImplementationSplit",
+			"ctrl-k ctrl-f": "editor::GoToDefinition",
+			"ctrl-k ctrl-j": "editor::GoToImplementation",
 			"alt-f": "editor::Format",
 			"alt-shift-f": "editor::FormatSelections",
 			"alt-r": "editor::Rename",
