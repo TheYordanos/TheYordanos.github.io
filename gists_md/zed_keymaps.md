@@ -11,7 +11,6 @@ source: https://zed.dev/
 	{
 		"context": "Workspace",
 		"bindings": {
-			"alt-f4": "zed::Quit",
 			"ctrl-shift-p": "command_palette::Toggle",
 			"ctrl-alt-p": "projects::OpenRecent",
 			"ctrl-f": "buffer_search::Deploy",
