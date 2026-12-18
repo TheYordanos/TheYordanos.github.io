@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gists/raw/
+Disallow: /docs/search.json
+
+Sitemap: https://theyordanos.github.io/sitemap.xml

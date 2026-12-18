@@ -1,0 +1,106 @@
+[28]  # Version number. Do not delete.
+
+[colors]
+background0:                            F6F6F6FF
+background1:                            F6F6F6FF
+background2:                            D2D2D2FF
+background3:                            F6F6F6FB
+background4:                            F6F6F6FB
+selection_active:                       2A334226
+selection_inactive:                     2A334226
+selection_highlight:                    2A334214
+search_result_active:                   E8C94FFF
+search_result_inactive:                 2A334214
+scrollbar:                              2A334230
+scrollbar_hover:                        2A334260
+scrollbar_background:                   F6F6F6FF
+cursor:                                 2A3342FF
+cursor_inactive:                        2A3342FF
+paste_animation:                        B8DCE0FF
+splitter:                               F6F6F6FF
+splitter_hover:                         3D649430
+letter_highlight:                       2A3342FF
+list_cursor_lite:                       2A334226
+list_cursor:                            2A334214
+shadow_dark:                            2A334208
+shadow_transparent:                     2A334200
+text_input_label:                       A8B0BCFF
+
+ui_default:                             2A3342FF
+ui_dim:                                 5F6B7AFF
+ui_neutral:                             A6A6A6FF
+ui_warning:                             B87A10FF
+ui_warning_dim:                         D8B88AFF
+ui_error:                               E6A0A0FF
+ui_error_bright:                        D11A1AFF
+ui_success:                             F6F6F650
+
+region_scope_export:                    F6F6F6FF
+region_scope_file:                      F6F6F6FF
+region_scope_module:                    F6F6F6FF
+region_header:                          B8E0B8FF
+region_success:                         B8E0B8FF
+region_warning:                         B8E0B8FF
+region_error:                           B8E0B8FF
+region_heredoc:                         EBEBEBFF
+
+build_panel_background:                 ECECECFF
+build_panel_scrollbar:                  17878A19
+build_panel_scrollbar_hover:            17878A4C
+build_panel_scrollbar_background:       D8E4E84C
+build_panel_title_bar:                  D2D2D2FF
+
+code_default:                           2A3342FF
+code_comment:                           8A96A5FF
+code_type:                              3D6494FF
+code_function:                          3D6494FF
+code_punctuation:                       2A3342FF
+code_operation:                         000000FF
+code_string_literal:                    8A6F1CFF
+code_value:                             1F7A5AFF
+code_highlight:                         A65F2FFF
+code_error:                             D11A1AFF
+code_keyword:                           1F7A5AFF
+code_warning:                           8A6F1CFF
+code_invalid:                           D11A1AFF
+code_multiline_string:                  8A6F1CFF
+code_raw_string:                        8A6F1CFF
+code_char_literal:                      8A6F1CFF
+code_identifier:                        2A3342FF
+code_note:                              A8682EFF
+code_number:                            A24D7EFF
+code_multiline_comment:                 5F6B7AFF
+code_modifier:                          C0463CFF
+code_attribute:                         C0463CFF
+code_enum_variant:                      2A3342FF
+code_macro:                             A8682EFF
+code_builtin_variable:                  A24D7EFF
+code_builtin_function:                  A8682EFF
+code_builtin_exception:                 A8682EFF
+code_directive:                         C0463CFF
+code_directive_modifier:                C0463CFF
+code_header1:                           C0463CFF
+code_header2:                           A8682EFF
+code_header3:                           A8682EFF
+code_header4:                           A8682EFF
+code_header5:                           A8682EFF
+code_header6:                           A8682EFF
+
+# Added after migration to version [8]
+ruler:                                  2A3342FF
+bracket_highlight:                      2A334214
+indent_guide:                           2A334214
+
+# Added after migration to version [25]
+active_pane_border:                     2A3342FF
+inactive_pane_dim_overlay:              E0E0E0FF
+code_comment_highlight1:                A8682EFF
+code_comment_highlight2:                D11A1AFF
+code_comment_highlight3:                1F7A5AFF
+code_comment_highlight4:                1F7A5AFF
+cursor_line_highlight:                  EBEBEBFB
+color_preview_title_bar:                F6F6F6FB
+code_addition:                          1F8A3AFF
+code_deletion:                          C93030FF
+region_addition:                        33B3334C
+region_deletion:                        E64D4D4C

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Halogen Theme (Focus, Zed, Sublime Text &amp; Helix)</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Halogen Theme (Focus, Zed, Sublime Text &amp; Helix)">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/halogen_theme.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists/halogen/screenshot.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/halogen_theme.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Halogen Theme (Focus, Zed, Sublime Text &amp; Helix)</h1>
+
+<p class="meta"><span><time datetime="2026-12-05">2026-12-05</time></span><span>toml,
+yaml, json</span><span>4 files</span></p>
+
+</header>
+
+<nav class="gist-files" aria-label="Files"><span class="gist-files-label">Files</span><a href="#file-halogen-focus-theme">halogen.focus-theme</a><a href="#file-halogen-json">halogen.json</a><a href="#file-halogen-sublime-color-scheme">Halogen.sublime-color-scheme</a><a href="#file-halogen-toml">halogen.toml</a></nav>
+
+<figure>
+<img src="../res/gists/halogen/screenshot.webp" alt="Halogen" />
+<figcaption aria-hidden="true">Halogen</figcaption>
+</figure>
+<h2 id="focus-editor"><a href="https://focus-editor.dev/">Focus
+Editor</a> <a href="#focus-editor" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-focus-theme"><figcaption><span class="gist-name">halogen.focus-theme</span><span class="gist-info">Halogen</span><a class="gist-btn" href="raw/halogen_theme/halogen.focus-theme.txt">Raw</a></figcaption>
+<pre class="yaml"><code>[28]  # Version number. Do not delete.
+
+[colors]
+background0:                            181818FF
+background1:                            181818FF
+background2:                            383838FF
+background3:                            181818FB
+background4:                            181818FB
+selection_active:                       BFC9DB38
+selection_inactive:                     BFC9DB38
+selection_highlight:                    FCEDFC26
+search_result_active:                   8E772EFF
+search_result_inactive:                 FCEDFC26
+scrollbar:                              28282850
+scrollbar_hover:                        282828FF
+scrollbar_background:                   181818FF
+cursor:                                 BFC9DBFF
+cursor_inactive:                        BFC9DBFF
+paste_animation:                        1C4449FF
+splitter:                               181818FF
+splitter_hover:                         8296c130
+letter_highlight:                       BFC9DBFF
+list_cursor_lite:                       BFC9DB38
+list_cursor:                            FCEDFC26
+shadow_dark:                            8296c103
+shadow_transparent:                     0E161C00
+text_input_label:                       3B4450FF
+
+ui_default:                             BFC9DBFF
+ui_dim:                                 87919DFF
+ui_neutral:                             4C4C4CFF
+ui_warning:                             F8AD34FF
+ui_warning_dim:                         986032FF
+ui_error:                               772222FF
+ui_error_bright:                        FF0000FF
+ui_success:                             18181850
+
+region_scope_export:                    181818FF
+region_scope_file:                      181818FF
+region_scope_module:                    181818FF
+region_header:                          227722FF
+region_success:                         227722FF
+region_warning:                         227722FF
+region_error:                           227722FF
+region_heredoc:                         101010FF
+
+build_panel_background:                 202020FF
+build_panel_scrollbar:                  33CCCC19
+build_panel_scrollbar_hover:            33CCCC4C
+build_panel_scrollbar_background:       10191F4C
+build_panel_title_bar:                  383838FF
+
+code_default:                           BFC9DBFF
+code_comment:                           536371FF
+code_type:                              6e8eb8FF
+code_function:                          6e8eb8FF
+code_punctuation:                       BFC9DBFF
+code_operation:                         FFFFFFFF
+code_string_literal:                    D4BC7DFF
+code_value:                             3aa982FF
+code_highlight:                         D89B75FF
+code_error:                             FF0000FF
+code_keyword:                           3AA982FF
+code_warning:                           E4D97DFF
+code_invalid:                           FF0000FF
+code_multiline_string:                  D4BC7DFF
+code_raw_string:                        D4BC7DFF
+code_char_literal:                      D4BC7DFF
+code_identifier:                        BFC9DBFF
+code_note:                              E0AD82FF
+code_number:                            D699B5FF
+code_multiline_comment:                 87919DFF
+code_modifier:                          E67D74FF
+code_attribute:                         E67D74FF
+code_enum_variant:                      BFC9DBFF
+code_macro:                             E0AD82FF
+code_builtin_variable:                  D699B5FF
+code_builtin_function:                  E0AD82FF
+code_builtin_exception:                 E0AD82FF
+code_directive:                         E67D74FF
+code_directive_modifier:                E67D74FF
+code_header1:                           E67D74FF
+code_header2:                           E0AD82FF
+code_header3:                           E0AD82FF
+code_header4:                           E0AD82FF
+code_header5:                           E0AD82FF
+code_header6:                           E0AD82FF
+
+# Added after migration to version [8]
+ruler:                                  BFC9DBFF
+bracket_highlight:                      FCEDFC26
+indent_guide:                           FCEDFC26
+
+# Added after migration to version [25]
+active_pane_border:                     BFC9DBFF
+inactive_pane_dim_overlay:              050505FF
+code_comment_highlight1:                E0AD82FF
+code_comment_highlight2:                FF0000FF
+code_comment_highlight3:                3AA982FF
+code_comment_highlight4:                3aa982FF
+cursor_line_highlight:                  181818FB
+color_preview_title_bar:                181818FB
+code_addition:                          33B333FF
+code_deletion:                          E64D4DFF
+region_addition:                        2260224C
+region_deletion:                        7722224C</code></pre>
+</figure>
+<h2 id="zed-editor"><a href="https://zed.dev/">Zed Editor</a> <a
+href="#zed-editor" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-json"><figcaption><span class="gist-name">halogen.json</span><span class="gist-info">Halogen</span><a class="gist-btn" href="raw/halogen_theme/halogen.json.txt">Raw</a></figcaption>
+<pre class="json"><code>{
+    &quot;$schema&quot;: &quot;https://zed.dev/schema/themes/v0.2.0.json&quot;,
+    &quot;name&quot;: &quot;Halogen&quot;,
+    &quot;author&quot;: &quot;Converted from the Focus editor theme&quot;,
+    &quot;themes&quot;: [
+        {
+            &quot;name&quot;: &quot;Halogen&quot;,
+            &quot;appearance&quot;: &quot;dark&quot;,
+            &quot;style&quot;: {
+                &quot;background&quot;: &quot;#181818ff&quot;,
+                &quot;surface.background&quot;: &quot;#202020ff&quot;,
+                &quot;elevated_surface.background&quot;: &quot;#202020ff&quot;,
+                &quot;border&quot;: &quot;#383838ff&quot;,
+                &quot;border.variant&quot;: &quot;#383838ff&quot;,
+                &quot;border.focused&quot;: &quot;#87919dff&quot;,
+                &quot;border.selected&quot;: &quot;#87919dff&quot;,
+                &quot;element.background&quot;: &quot;#202020ff&quot;,
+                &quot;element.hover&quot;: &quot;#fcedfc26&quot;,
+                &quot;element.active&quot;: &quot;#bfc9db38&quot;,
+                &quot;element.selected&quot;: &quot;#bfc9db38&quot;,
+                &quot;ghost_element.hover&quot;: &quot;#fcedfc26&quot;,
+                &quot;ghost_element.active&quot;: &quot;#bfc9db38&quot;,
+                &quot;ghost_element.selected&quot;: &quot;#bfc9db38&quot;,
+                &quot;text&quot;: &quot;#bfc9dbff&quot;,
+                &quot;text.muted&quot;: &quot;#87919dff&quot;,
+                &quot;text.placeholder&quot;: &quot;#4c4c4cff&quot;,
+                &quot;text.disabled&quot;: &quot;#4c4c4cff&quot;,
+                &quot;text.accent&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;icon&quot;: &quot;#bfc9dbff&quot;,
+                &quot;icon.muted&quot;: &quot;#87919dff&quot;,
+                &quot;icon.accent&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;title_bar.background&quot;: &quot;#181818ff&quot;,
+                &quot;status_bar.background&quot;: &quot;#181818ff&quot;,
+                &quot;toolbar.background&quot;: &quot;#181818ff&quot;,
+                &quot;tab_bar.background&quot;: &quot;#202020ff&quot;,
+                &quot;tab.inactive_background&quot;: &quot;#202020ff&quot;,
+                &quot;tab.active_background&quot;: &quot;#181818ff&quot;,
+                &quot;panel.background&quot;: &quot;#181818ff&quot;,
+                &quot;pane.focused_border&quot;: &quot;#bfc9dbff&quot;,
+                &quot;search.match_background&quot;: &quot;#8e772e99&quot;,
+                &quot;scrollbar.thumb.background&quot;: &quot;#bfc9db30&quot;,
+                &quot;scrollbar.thumb.hover_background&quot;: &quot;#bfc9db50&quot;,
+                &quot;scrollbar.track.background&quot;: &quot;#181818ff&quot;,
+                &quot;editor.background&quot;: &quot;#181818ff&quot;,
+                &quot;editor.foreground&quot;: &quot;#bfc9dbff&quot;,
+                &quot;editor.gutter.background&quot;: &quot;#181818ff&quot;,
+                &quot;editor.subheader.background&quot;: &quot;#202020ff&quot;,
+                &quot;editor.active_line.background&quot;: &quot;#101010ff&quot;,
+                &quot;editor.line_number&quot;: &quot;#4c4c4cff&quot;,
+                &quot;editor.active_line_number&quot;: &quot;#bfc9dbff&quot;,
+                &quot;editor.invisible&quot;: &quot;#4c4c4cff&quot;,
+                &quot;editor.wrap_guide&quot;: &quot;#383838ff&quot;,
+                &quot;editor.active_wrap_guide&quot;: &quot;#4c4c4cff&quot;,
+                &quot;editor.indent_guide&quot;: &quot;#fcedfc26&quot;,
+                &quot;editor.indent_guide_active&quot;: &quot;#4c4c4cff&quot;,
+                &quot;editor.document_highlight.read_background&quot;: &quot;#fcedfc26&quot;,
+                &quot;editor.document_highlight.write_background&quot;: &quot;#fcedfc26&quot;,
+                &quot;link_text.hover&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;created&quot;: &quot;#33b333ff&quot;,
+                &quot;created.background&quot;: &quot;#2260224c&quot;,
+                &quot;deleted&quot;: &quot;#e64d4dff&quot;,
+                &quot;deleted.background&quot;: &quot;#7722224c&quot;,
+                &quot;modified&quot;: &quot;#f8ad34ff&quot;,
+                &quot;modified.background&quot;: &quot;#f8ad3426&quot;,
+                &quot;conflict&quot;: &quot;#d89b75ff&quot;,
+                &quot;ignored&quot;: &quot;#4c4c4cff&quot;,
+                &quot;hidden&quot;: &quot;#4c4c4cff&quot;,
+                &quot;error&quot;: &quot;#ff0000ff&quot;,
+                &quot;error.background&quot;: &quot;#ff00001a&quot;,
+                &quot;error.border&quot;: &quot;#772222ff&quot;,
+                &quot;warning&quot;: &quot;#e4d97dff&quot;,
+                &quot;warning.background&quot;: &quot;#e4d97d1a&quot;,
+                &quot;warning.border&quot;: &quot;#986032ff&quot;,
+                &quot;info&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;info.background&quot;: &quot;#6e8eb81a&quot;,
+                &quot;hint&quot;: &quot;#87919dff&quot;,
+                &quot;hint.background&quot;: &quot;#202020ff&quot;,
+                &quot;predictive&quot;: &quot;#536371ff&quot;,
+                &quot;terminal.background&quot;: &quot;#181818ff&quot;,
+                &quot;terminal.foreground&quot;: &quot;#bfc9dbff&quot;,
+                &quot;terminal.ansi.black&quot;: &quot;#383838ff&quot;,
+                &quot;terminal.ansi.bright_black&quot;: &quot;#4c4c4cff&quot;,
+                &quot;terminal.ansi.red&quot;: &quot;#e67d74ff&quot;,
+                &quot;terminal.ansi.bright_red&quot;: &quot;#e67d74ff&quot;,
+                &quot;terminal.ansi.green&quot;: &quot;#3aa982ff&quot;,
+                &quot;terminal.ansi.bright_green&quot;: &quot;#3aa982ff&quot;,
+                &quot;terminal.ansi.yellow&quot;: &quot;#d4bc7dff&quot;,
+                &quot;terminal.ansi.bright_yellow&quot;: &quot;#d4bc7dff&quot;,
+                &quot;terminal.ansi.blue&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;terminal.ansi.bright_blue&quot;: &quot;#6e8eb8ff&quot;,
+                &quot;terminal.ansi.magenta&quot;: &quot;#d699b5ff&quot;,
+                &quot;terminal.ansi.bright_magenta&quot;: &quot;#d699b5ff&quot;,
+                &quot;terminal.ansi.cyan&quot;: &quot;#33cccc&quot;,
+                &quot;terminal.ansi.bright_cyan&quot;: &quot;#33cccc&quot;,
+                &quot;terminal.ansi.white&quot;: &quot;#bfc9dbff&quot;,
+                &quot;terminal.ansi.bright_white&quot;: &quot;#ffffffff&quot;,
+                &quot;players&quot;: [
+                    {
+                        &quot;cursor&quot;: &quot;#bfc9dbff&quot;,
+                        &quot;background&quot;: &quot;#bfc9db&quot;,
+                        &quot;selection&quot;: &quot;#bfc9db38&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#3aa982ff&quot;,
+                        &quot;background&quot;: &quot;#3aa982&quot;,
+                        &quot;selection&quot;: &quot;#3aa98238&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#d699b5ff&quot;,
+                        &quot;background&quot;: &quot;#d699b5&quot;,
+                        &quot;selection&quot;: &quot;#d699b538&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#e0ad82ff&quot;,
+                        &quot;background&quot;: &quot;#e0ad82&quot;,
+                        &quot;selection&quot;: &quot;#e0ad8238&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#6e8eb8ff&quot;,
+                        &quot;background&quot;: &quot;#6e8eb8&quot;,
+                        &quot;selection&quot;: &quot;#6e8eb838&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#d4bc7dff&quot;,
+                        &quot;background&quot;: &quot;#d4bc7d&quot;,
+                        &quot;selection&quot;: &quot;#d4bc7d38&quot;
+                    }
+                ],
+                &quot;syntax&quot;: {
+                    &quot;comment&quot;: {
+                        &quot;color&quot;: &quot;#536371ff&quot;
+                    },
+                    &quot;comment.doc&quot;: {
+                        &quot;color&quot;: &quot;#87919dff&quot;
+                    },
+                    &quot;type&quot;: {
+                        &quot;color&quot;: &quot;#6e8eb8ff&quot;
+                    },
+                    &quot;function&quot;: {
+                        &quot;color&quot;: &quot;#6e8eb8ff&quot;
+                    },
+                    &quot;constructor&quot;: {
+                        &quot;color&quot;: &quot;#6e8eb8ff&quot;
+                    },
+                    &quot;tag&quot;: {
+                        &quot;color&quot;: &quot;#6e8eb8ff&quot;
+                    },
+                    &quot;keyword&quot;: {
+                        &quot;color&quot;: &quot;#3aa982ff&quot;
+                    },
+                    &quot;constant&quot;: {
+                        &quot;color&quot;: &quot;#3aa982ff&quot;
+                    },
+                    &quot;boolean&quot;: {
+                        &quot;color&quot;: &quot;#3aa982ff&quot;
+                    },
+                    &quot;string&quot;: {
+                        &quot;color&quot;: &quot;#d4bc7dff&quot;
+                    },
+                    &quot;text.literal&quot;: {
+                        &quot;color&quot;: &quot;#d4bc7dff&quot;
+                    },
+                    &quot;string.escape&quot;: {
+                        &quot;color&quot;: &quot;#d89b75ff&quot;
+                    },
+                    &quot;string.regex&quot;: {
+                        &quot;color&quot;: &quot;#d89b75ff&quot;
+                    },
+                    &quot;string.special&quot;: {
+                        &quot;color&quot;: &quot;#d89b75ff&quot;
+                    },
+                    &quot;string.special.symbol&quot;: {
+                        &quot;color&quot;: &quot;#d89b75ff&quot;
+                    },
+                    &quot;number&quot;: {
+                        &quot;color&quot;: &quot;#d699b5ff&quot;
+                    },
+                    &quot;variable.special&quot;: {
+                        &quot;color&quot;: &quot;#d699b5ff&quot;
+                    },
+                    &quot;attribute&quot;: {
+                        &quot;color&quot;: &quot;#e67d74ff&quot;
+                    },
+                    &quot;preproc&quot;: {
+                        &quot;color&quot;: &quot;#e67d74ff&quot;
+                    },
+                    &quot;label&quot;: {
+                        &quot;color&quot;: &quot;#e0ad82ff&quot;
+                    },
+                    &quot;function.builtin&quot;: {
+                        &quot;color&quot;: &quot;#e0ad82ff&quot;
+                    },
+                    &quot;function.macro&quot;: {
+                        &quot;color&quot;: &quot;#e0ad82ff&quot;
+                    },
+                    &quot;title&quot;: {
+                        &quot;color&quot;: &quot;#e0ad82ff&quot;
+                    },
+                    &quot;variable&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;property&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;punctuation&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;punctuation.bracket&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;punctuation.delimiter&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;embedded&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;primary&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;variant&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;enum&quot;: {
+                        &quot;color&quot;: &quot;#bfc9dbff&quot;
+                    },
+                    &quot;operator&quot;: {
+                        &quot;color&quot;: &quot;#ffffffff&quot;
+                    },
+                    &quot;link_text&quot;: {
+                        &quot;color&quot;: &quot;#6e8eb8ff&quot;
+                    },
+                    &quot;link_uri&quot;: {
+                        &quot;color&quot;: &quot;#d4bc7dff&quot;
+                    },
+                    &quot;emphasis&quot;: {
+                        &quot;font_style&quot;: &quot;italic&quot;
+                    },
+                    &quot;emphasis.strong&quot;: {
+                        &quot;font_weight&quot;: 700
+                    }
+                }
+            }
+        }
+    ]
+}</code></pre>
+</figure>
+<h2 id="sublime-text"><a href="https://www.sublimetext.com/">Sublime
+Text</a> <a href="#sublime-text" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-sublime-color-scheme"><figcaption><span class="gist-name">Halogen.sublime-color-scheme</span><span class="gist-info">Halogen</span><a class="gist-btn" href="raw/halogen_theme/Halogen.sublime-color-scheme.txt">Raw</a></figcaption>
+<pre class="json"><code>{
+    &quot;name&quot;: &quot;Halogen&quot;,
+    &quot;variables&quot;: {
+        &quot;bg0&quot;: &quot;#181818FF&quot;,
+        &quot;bg1&quot;: &quot;#181818FB&quot;,
+        &quot;sel&quot;: &quot;#BFC9DB38&quot;,
+        &quot;sel_hl&quot;: &quot;#FCEDFC26&quot;,
+        &quot;cursor&quot;: &quot;#BFC9DBFF&quot;,
+
+        &quot;code_default&quot;: &quot;#BFC9DBFF&quot;,
+        &quot;code_comment&quot;: &quot;#536371FF&quot;,
+        &quot;code_type&quot;: &quot;#6E8EB8FF&quot;,
+        &quot;code_function&quot;: &quot;#6E8EB8FF&quot;,
+        &quot;code_punc&quot;: &quot;#BFC9DBFF&quot;,
+        &quot;code_op&quot;: &quot;#FFFFFFFF&quot;,
+        &quot;code_string&quot;: &quot;#D4BC7DFF&quot;,
+        &quot;code_value&quot;: &quot;#3AA982FF&quot;,
+        &quot;code_highlight&quot;: &quot;#D89B75FF&quot;,
+        &quot;code_error&quot;: &quot;#FF0000FF&quot;,
+        &quot;code_keyword&quot;: &quot;#3AA982FF&quot;,
+        &quot;code_warning&quot;: &quot;#E4D97DFF&quot;,
+        &quot;code_invalid&quot;: &quot;#FF0000FF&quot;,
+        &quot;code_multiline_comment&quot;: &quot;#87919DFF&quot;,
+        &quot;code_modifier&quot;: &quot;#E67D74FF&quot;,
+        &quot;code_attribute&quot;: &quot;#E67D74FF&quot;,
+        &quot;code_enum&quot;: &quot;#BFC9DBFF&quot;,
+        &quot;code_macro&quot;: &quot;#BFC9DBFF&quot;,
+        &quot;code_builtin_var&quot;: &quot;#D699B5FF&quot;,
+        &quot;code_builtin_fn&quot;: &quot;#6E8EB8FF&quot;,
+        &quot;code_directive&quot;: &quot;#E67D74FF&quot;,
+        &quot;code_header&quot;: &quot;#E67D74FF&quot;,
+        &quot;code_header2&quot;: &quot;#E0AD82FF&quot;,
+
+        &quot;code_diff_add&quot;: &quot;#3AA982FF&quot;,
+        &quot;code_diff_remove&quot;: &quot;#E67D74FF&quot;,
+        &quot;code_diff_header&quot;: &quot;#87919DFF&quot;
+    },
+
+    &quot;globals&quot;: {
+        &quot;background&quot;: &quot;var(bg0)&quot;,
+        &quot;foreground&quot;: &quot;var(code_default)&quot;,
+        &quot;caret&quot;: &quot;var(cursor)&quot;,
+        &quot;selection&quot;: &quot;var(sel)&quot;,
+        // &quot;selection_foreground&quot;: &quot;var(code_default)&quot;,
+        &quot;selection_border&quot;: &quot;var(sel)&quot;,
+        &quot;inactive_selection&quot;: &quot;var(sel)&quot;,
+        &quot;inactive_selection_foreground&quot;: &quot;var(code_default)&quot;,
+        &quot;find_highlight&quot;: &quot;var(sel_hl)&quot;,
+        &quot;find_highlight_foreground&quot;: &quot;var(code_default)&quot;,
+        &quot;gutter&quot;: &quot;var(bg0)&quot;,
+        &quot;gutter_foreground&quot;: &quot;var(code_comment)&quot;,
+        &quot;line_highlight&quot;: &quot;var(bg1)&quot;,
+        &quot;brackets_options&quot;: &quot;underline&quot;,
+        &quot;brackets_foreground&quot;: &quot;var(sel_hl)&quot;,
+        &quot;bracket_contents_options&quot;: &quot;underline&quot;,
+        &quot;bracket_contents_foreground&quot;: &quot;var(sel_hl)&quot;,
+        &quot;tags_options&quot;: &quot;underline&quot;,
+        &quot;tags_foreground&quot;: &quot;var(code_default)&quot;,
+        &quot;guide&quot;: &quot;var(sel_hl)&quot;,
+        &quot;active_guide&quot;: &quot;var(code_default)&quot;,
+        &quot;stack_guide&quot;: &quot;var(sel_hl)&quot;,
+        &quot;highlight&quot;: &quot;var(sel_hl)&quot;,
+        &quot;misspelling&quot;: &quot;var(code_error)&quot;,
+        &quot;shadow&quot;: &quot;#00000055&quot;,
+        &quot;line_diff_added&quot;: &quot;var(code_diff_add)&quot;,
+        &quot;line_diff_modified&quot;: &quot;var(code_warning)&quot;,
+        &quot;line_diff_deleted&quot;: &quot;var(code_diff_remove)&quot;,
+        &quot;minimap_border&quot;: &quot;var(bg1)&quot;,
+        &quot;popup_css&quot;: &quot;background-color: color(var(bg1));&quot;
+    },
+
+    &quot;rules&quot;: [
+        // Comments
+        {
+            &quot;scope&quot;: &quot;comment&quot;,
+            &quot;foreground&quot;: &quot;var(code_comment)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;comment.block&quot;,
+            &quot;foreground&quot;: &quot;var(code_multiline_comment)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;punctuation.definition.comment&quot;,
+            &quot;foreground&quot;: &quot;var(code_comment)&quot;
+        },
+
+        // Strings
+        {
+            &quot;scope&quot;: &quot;string&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;string.quoted&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;string.raw&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;string.char&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;string.unquoted&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;string.interpolated, punctuation.section.interpolation&quot;,
+            &quot;foreground&quot;: &quot;var(code_op)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;constant.character.escape, constant.character.escape.backslash&quot;,
+            &quot;foreground&quot;: &quot;var(code_highlight)&quot;
+        },
+
+        // Numbers
+        {
+            &quot;scope&quot;: &quot;constant.numeric&quot;,
+            &quot;foreground&quot;: &quot;var(code_builtin_var)&quot;
+        },
+
+        // Language constants (true/false/nil/null) and language variables (self/this/super)
+        {
+            &quot;scope&quot;: &quot;constant.language&quot;,
+            &quot;foreground&quot;: &quot;var(code_value)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;variable.language&quot;,
+            &quot;foreground&quot;: &quot;var(code_builtin_var)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+
+        // Keywords
+        {
+            &quot;scope&quot;: &quot;keyword, storage.type&quot;,
+            &quot;foreground&quot;: &quot;var(code_keyword)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;keyword.control&quot;,
+            &quot;foreground&quot;: &quot;var(code_keyword)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;keyword.operator.word&quot;,
+            &quot;foreground&quot;: &quot;var(code_keyword)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;storage.modifier&quot;,
+            &quot;foreground&quot;: &quot;var(code_modifier)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;storage.directive&quot;,
+            &quot;foreground&quot;: &quot;var(code_directive)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;storage.header&quot;,
+            &quot;foreground&quot;: &quot;var(code_header)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;storage.macro&quot;,
+            &quot;foreground&quot;: &quot;var(code_macro)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;storage.type.function, keyword.declaration.function, meta.function keyword&quot;,
+            &quot;foreground&quot;: &quot;var(code_keyword)&quot;
+        },
+
+        // Functions / Methods
+        {
+            &quot;scope&quot;: &quot;entity.name.function&quot;,
+            &quot;foreground&quot;: &quot;var(code_function)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;variable.function, meta.function-call entity.name.function&quot;,
+            &quot;foreground&quot;: &quot;var(code_function)&quot;
+        },
+
+        // Types / Classes
+        {
+            &quot;scope&quot;: &quot;entity.name.type, support.type&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;entity.name.class, entity.name.struct, entity.name.enum, entity.name.union, entity.name.trait, entity.name.interface&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;entity.other.inherited-class&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;support.class, support.module&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;
+        },
+
+        // Variables / Identifiers
+        {
+            &quot;scope&quot;: &quot;variable, identifier&quot;,
+            &quot;foreground&quot;: &quot;var(code_default)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;variable.parameter&quot;,
+            &quot;foreground&quot;: &quot;var(code_default)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;variable.other.constant, variable.other.enummember&quot;,
+            &quot;foreground&quot;: &quot;var(code_value)&quot;
+        },
+
+        // Builtins
+        {
+            &quot;scope&quot;: &quot;support.function&quot;,
+            &quot;foreground&quot;: &quot;var(code_builtin_fn)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;support.variable&quot;,
+            &quot;foreground&quot;: &quot;var(code_builtin_var)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;support.constant&quot;,
+            &quot;foreground&quot;: &quot;var(code_value)&quot;
+        },
+
+        // Attributes
+        {
+            &quot;scope&quot;: &quot;entity.other.attribute-name&quot;,
+            &quot;foreground&quot;: &quot;var(code_attribute)&quot;
+        },
+
+        // Macros
+        {
+            &quot;scope&quot;: &quot;entity.name.function.preprocessor, meta.preprocessor&quot;,
+            &quot;foreground&quot;: &quot;var(code_macro)&quot;
+        },
+
+        // Directives
+        {
+            &quot;scope&quot;: &quot;keyword.control.directive&quot;,
+            &quot;foreground&quot;: &quot;var(code_directive)&quot;
+        },
+
+        // Punctuation
+        {
+            &quot;scope&quot;: &quot;punctuation&quot;,
+            &quot;foreground&quot;: &quot;var(code_punc)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;punctuation.separator, punctuation.terminator, punctuation.accessor&quot;,
+            &quot;foreground&quot;: &quot;var(code_punc)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;punctuation.section.block, punctuation.section.group, punctuation.section.parens, punctuation.section.brackets&quot;,
+            &quot;foreground&quot;: &quot;var(code_punc)&quot;
+        },
+
+        // Operators
+        {
+            &quot;scope&quot;: &quot;keyword.operator&quot;,
+            &quot;foreground&quot;: &quot;var(code_op)&quot;
+        },
+
+        // Invalid / Errors
+        {
+            &quot;scope&quot;: &quot;invalid&quot;,
+            &quot;foreground&quot;: &quot;var(code_invalid)&quot;,
+            &quot;background&quot;: &quot;#00000000&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;invalid.illegal&quot;,
+            &quot;foreground&quot;: &quot;var(code_error)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;invalid.deprecated&quot;,
+            &quot;foreground&quot;: &quot;var(code_warning)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+
+        // Markdown / Markup
+        {
+            &quot;scope&quot;: &quot;markup.heading&quot;,
+            &quot;foreground&quot;: &quot;var(code_header)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.heading.2&quot;,
+            &quot;foreground&quot;: &quot;var(code_header2)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.bold&quot;,
+            &quot;foreground&quot;: &quot;var(code_default)&quot;,
+            &quot;font_style&quot;: &quot;bold&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.italic&quot;,
+            &quot;foreground&quot;: &quot;var(code_default)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.underline.link&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;,
+            &quot;font_style&quot;: &quot;underline&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.list, markup.list.unnumbered, markup.list.numbered&quot;,
+            &quot;foreground&quot;: &quot;var(code_modifier)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.quote&quot;,
+            &quot;foreground&quot;: &quot;var(code_comment)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;markup.raw, markup.raw.inline, markup.raw.block&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;meta.link&quot;,
+            &quot;foreground&quot;: &quot;var(code_string)&quot;
+        },
+
+        // Diff / Version control
+        {
+            &quot;scope&quot;: &quot;diff.inserted, markup.inserted&quot;,
+            &quot;foreground&quot;: &quot;var(code_diff_add)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;diff.deleted, markup.deleted&quot;,
+            &quot;foreground&quot;: &quot;var(code_diff_remove)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;diff.header, diff.range&quot;,
+            &quot;foreground&quot;: &quot;var(code_diff_header)&quot;
+        },
+
+        // Constants / Values
+        {
+            &quot;scope&quot;: &quot;constant&quot;,
+            &quot;foreground&quot;: &quot;var(code_value)&quot;
+        },
+
+        // Preprocessor keywords
+        {
+            &quot;scope&quot;: &quot;meta.preprocessor keyword&quot;,
+            &quot;foreground&quot;: &quot;var(code_directive)&quot;
+        },
+
+        // CSS properties/units (kept close to defaults, not overly colorful)
+        {
+            &quot;scope&quot;: &quot;meta.property-name.css, support.type.property-name.css&quot;,
+            &quot;foreground&quot;: &quot;var(code_attribute)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;keyword.other.unit&quot;,
+            &quot;foreground&quot;: &quot;var(code_value)&quot;
+        },
+
+        // JSON keys
+        {
+            &quot;scope&quot;: &quot;meta.mapping.key string, string.quoted.double.json meta.mapping.key&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;
+        },
+
+        // Html Tags
+        {
+            &quot;scope&quot;: &quot;entity.name.tag&quot;,
+            &quot;foreground&quot;: &quot;var(code_keyword)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;punctuation.definition.tag&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;entity.other.attribute-name&quot;,
+            &quot;foreground&quot;: &quot;var(code_type)&quot;,
+            &quot;font_style&quot;: &quot;italic&quot;
+        },
+        {
+            &quot;scope&quot;: &quot;meta.tag&quot;,
+            &quot;foreground&quot;: &quot;var(code_default)&quot;
+        }
+    ]
+}</code></pre>
+</figure>
+<h2 id="helix-editor"><a href="https://helix-editor.com/">Helix
+Editor</a> <a href="#helix-editor" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-toml"><figcaption><span class="gist-name">halogen.toml</span><span class="gist-info">Halogen</span><a class="gist-btn" href="raw/halogen_theme/halogen.toml.txt">Raw</a></figcaption>
+<pre class="toml"><code># Halogen for Helix, converted from the Focus editor theme
+
+# Syntax highlighting
+&quot;attribute&quot; = &quot;red&quot;
+&quot;type&quot; = &quot;blue&quot;
+&quot;type.enum.variant&quot; = &quot;text&quot;
+&quot;constructor&quot; = &quot;blue&quot;
+&quot;constant&quot; = &quot;green&quot;
+&quot;constant.builtin&quot; = &quot;green&quot;
+&quot;constant.character&quot; = &quot;yellow&quot;
+&quot;constant.character.escape&quot; = &quot;orange&quot;
+&quot;constant.numeric&quot; = &quot;pink&quot;
+&quot;string&quot; = &quot;yellow&quot;
+&quot;string.regexp&quot; = &quot;orange&quot;
+&quot;string.special&quot; = &quot;orange&quot;
+&quot;comment&quot; = &quot;comment&quot;
+&quot;comment.block&quot; = &quot;comment_light&quot;
+&quot;comment.block.documentation&quot; = &quot;comment_light&quot;
+&quot;comment.line.documentation&quot; = &quot;comment_light&quot;
+&quot;variable&quot; = &quot;text&quot;
+&quot;variable.parameter&quot; = &quot;text&quot;
+&quot;variable.builtin&quot; = &quot;pink&quot;
+&quot;variable.other.member&quot; = &quot;text&quot;
+&quot;label&quot; = &quot;peach&quot;
+&quot;punctuation&quot; = &quot;text&quot;
+&quot;operator&quot; = &quot;white&quot;
+&quot;keyword&quot; = &quot;green&quot;
+&quot;keyword.operator&quot; = &quot;white&quot;
+&quot;keyword.directive&quot; = &quot;red&quot;
+&quot;keyword.storage.modifier&quot; = &quot;red&quot;
+&quot;function&quot; = &quot;blue&quot;
+&quot;function.builtin&quot; = &quot;peach&quot;
+&quot;function.macro&quot; = &quot;peach&quot;
+&quot;tag&quot; = &quot;blue&quot;
+&quot;namespace&quot; = &quot;blue&quot;
+&quot;special&quot; = &quot;orange&quot;
+
+&quot;markup.heading&quot; = &quot;peach&quot;
+&quot;markup.heading.1&quot; = &quot;red&quot;
+&quot;markup.list&quot; = &quot;green&quot;
+&quot;markup.bold&quot; = { modifiers = [&quot;bold&quot;] }
+&quot;markup.italic&quot; = { modifiers = [&quot;italic&quot;] }
+&quot;markup.link.url&quot; = { fg = &quot;yellow&quot;, modifiers = [&quot;underlined&quot;] }
+&quot;markup.link.text&quot; = &quot;blue&quot;
+&quot;markup.raw&quot; = { fg = &quot;yellow&quot;, bg = &quot;heredoc&quot; }
+&quot;markup.quote&quot; = &quot;comment_light&quot;
+
+&quot;diff.plus&quot; = &quot;added&quot;
+&quot;diff.minus&quot; = &quot;removed&quot;
+&quot;diff.delta&quot; = &quot;amber&quot;
+
+# User interface
+&quot;ui.background&quot; = { fg = &quot;text&quot;, bg = &quot;background&quot; }
+&quot;ui.linenr&quot; = &quot;neutral&quot;
+&quot;ui.linenr.selected&quot; = &quot;text&quot;
+&quot;ui.statusline&quot; = { fg = &quot;text&quot;, bg = &quot;raised&quot; }
+&quot;ui.statusline.inactive&quot; = { fg = &quot;dim&quot;, bg = &quot;panel&quot; }
+&quot;ui.statusline.normal&quot; = { fg = &quot;background&quot;, bg = &quot;text&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.statusline.insert&quot; = { fg = &quot;background&quot;, bg = &quot;green&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.statusline.select&quot; = { fg = &quot;background&quot;, bg = &quot;pink&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.popup&quot; = { fg = &quot;text&quot;, bg = &quot;panel&quot; }
+&quot;ui.info&quot; = { fg = &quot;text&quot;, bg = &quot;panel&quot; }
+&quot;ui.help&quot; = { fg = &quot;text&quot;, bg = &quot;panel&quot; }
+&quot;ui.window&quot; = &quot;raised&quot;
+&quot;ui.bufferline&quot; = { fg = &quot;dim&quot;, bg = &quot;panel&quot; }
+&quot;ui.bufferline.active&quot; = { fg = &quot;text&quot;, bg = &quot;raised&quot; }
+&quot;ui.bufferline.background&quot; = { bg = &quot;background&quot; }
+&quot;ui.text&quot; = &quot;text&quot;
+&quot;ui.text.focus&quot; = { fg = &quot;white&quot;, bg = &quot;highlight&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.text.inactive&quot; = &quot;neutral&quot;
+&quot;ui.text.directory&quot; = &quot;blue&quot;
+&quot;ui.virtual&quot; = &quot;neutral&quot;
+&quot;ui.virtual.ruler&quot; = { bg = &quot;raised&quot; }
+&quot;ui.virtual.whitespace&quot; = &quot;muted&quot;
+&quot;ui.virtual.indent-guide&quot; = &quot;highlight&quot;
+&quot;ui.virtual.inlay-hint&quot; = &quot;comment&quot;
+&quot;ui.virtual.jump-label&quot; = { fg = &quot;amber&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.selection&quot; = { bg = &quot;selection&quot; }
+&quot;ui.cursor&quot; = { fg = &quot;background&quot;, bg = &quot;dim&quot; }
+&quot;ui.cursor.primary&quot; = { fg = &quot;background&quot;, bg = &quot;text&quot; }
+&quot;ui.cursor.match&quot; = { bg = &quot;highlight&quot;, modifiers = [&quot;bold&quot;] }
+&quot;ui.cursorline.primary&quot; = { bg = &quot;heredoc&quot; }
+&quot;ui.highlight&quot; = { bg = &quot;search&quot; }
+&quot;ui.menu&quot; = { fg = &quot;text&quot;, bg = &quot;panel&quot; }
+&quot;ui.menu.selected&quot; = { fg = &quot;white&quot;, bg = &quot;selection&quot; }
+
+&quot;diagnostic.error&quot; = { underline = { color = &quot;error&quot;, style = &quot;curl&quot; } }
+&quot;diagnostic.warning&quot; = { underline = { color = &quot;warning&quot;, style = &quot;curl&quot; } }
+&quot;diagnostic.info&quot; = { underline = { color = &quot;blue&quot;, style = &quot;dotted&quot; } }
+&quot;diagnostic.hint&quot; = { underline = { color = &quot;dim&quot;, style = &quot;dotted&quot; } }
+&quot;diagnostic.unnecessary&quot; = { modifiers = [&quot;dim&quot;] }
+&quot;error&quot; = &quot;error&quot;
+&quot;warning&quot; = &quot;warning&quot;
+&quot;info&quot; = &quot;blue&quot;
+&quot;hint&quot; = &quot;dim&quot;
+
+[palette]
+background = &quot;#181818&quot;
+text = &quot;#bfc9db&quot;
+white = &quot;#ffffff&quot;
+dim = &quot;#87919d&quot;
+neutral = &quot;#4c4c4c&quot;
+comment = &quot;#536371&quot;
+comment_light = &quot;#87919d&quot;
+blue = &quot;#6e8eb8&quot;
+green = &quot;#3aa982&quot;
+yellow = &quot;#d4bc7d&quot;
+pink = &quot;#d699b5&quot;
+red = &quot;#e67d74&quot;
+peach = &quot;#e0ad82&quot;
+orange = &quot;#d89b75&quot;
+error = &quot;#ff0000&quot;
+warning = &quot;#e4d97d&quot;
+amber = &quot;#f8ad34&quot;
+panel = &quot;#202020&quot;
+raised = &quot;#383838&quot;
+heredoc = &quot;#101010&quot;
+selection = &quot;#3d3f43&quot;
+highlight = &quot;#3a383a&quot;
+search = &quot;#8e772e&quot;
+muted = &quot;#3b4450&quot;
+added = &quot;#33b333&quot;
+removed = &quot;#e64d4d&quot;
+delta = &quot;#986032&quot;</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="$description$">
+<title>$title$</title>
+
+<meta property="og:type" content="article">
+$if(og_site)$<meta property="og:site_name" content="$og_site$">$endif$
+<meta property="og:title" content="$og_title$">
+$if(og_description)$<meta property="og:description" content="$og_description$">$endif$
+<meta property="og:url" content="$og_url$">
+<meta property="og:image" content="$og_image$">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="$og_url$">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="docs-page">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<div class="layout docs">
+<aside class="docs-nav">
+	<input type="checkbox" id="docs-toggle" class="docs-toggle" aria-label="Show contents">
+	<div class="docs-head">
+		<label class="docs-menu-btn" for="docs-toggle">Contents &#9776;</label>
+	</div>
+
+	<div class="docs-body">
+		<div class="docs-search">
+			<input type="search" id="docs-search" data-project="$docs_project$" placeholder="$if(docs_project)$Search $docs_project$$else$Search docs$endif$" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
+			<div id="docs-results" aria-live="polite"></div>
+		</div>
+
+		$if(docs_nav)$$docs_nav$$endif$
+
+		$if(toc)$
+		<nav id="TOC" role="doc-toc" aria-label="On this page">
+			<p class="toc-title">On this page</p>
+			$table-of-contents$
+		</nav>
+		$endif$
+	</div>
+</aside>
+
+<main>
+<header>
+$if(docs_crumbs)$$docs_crumbs$$endif$
+<h1>$title$</h1>
+$if(description)$<p class="description">$description$</p>$endif$
+$if(version)$<p class="meta doc-meta"><span>$version$</span>$if(updated)$<span>Updated <time datetime="$updated$">$updated$</time></span>$endif$</p>$elseif(updated)$<p class="meta doc-meta"><span>Updated <time datetime="$updated$">$updated$</time></span></p>$endif$
+$if(source_link)$$source_link$$endif$
+</header>
+
+$body$
+
+$if(docs_pager)$$docs_pager$$endif$
+</main>
+</div>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

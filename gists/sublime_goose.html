@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Goose Highlighting Sublime</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Goose Highlighting Sublime">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/sublime_goose.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/sublime_goose.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Goose Highlighting Sublime</h1>
+
+<p class="meta"><span><time datetime="2026-11-23">2026-11-23</time></span><span>yaml</span><span>1 file</span></p>
+<p class="source"><span class="source-label">Source</span><a href="https://github.com/aardappel/goose" rel="noopener">github.com/aardappel/goose</a></p>
+</header>
+
+
+
+<figure class="gist-file" id="file-goose-sublime-syntax"><figcaption><span class="gist-name">Goose.sublime-syntax</span><span class="gist-info">Goose Highlighting</span><a class="gist-btn" href="raw/sublime_goose/Goose.sublime-syntax.txt">Raw</a></figcaption>
+<pre class="yaml"><code>%YAML 1.2
+---
+name: Goose
+file_extensions:
+  - goose
+scope: source.goose
+
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - match: &#39;\b(fn|struct|enum|let|var|if|else|for|while|loop|break|continue|return|match|guard|assert|extern|thread_fn|import|from|as|in|true|false|null)\b&#39;
+      scope: keyword.control.goose
+    - match: &#39;\b(u8|u16|u32|u64|i8|i16|i32|i64|f32|f64|bool|void|varint|const)\b&#39;
+      scope: storage.type.goose
+    - match: &#39;\b[A-Z][A-Za-z0-9_]*\b&#39;
+      scope: entity.name.type.goose
+    - match: &#39;\b[a-zA-Z_][a-zA-Z0-9_]*(?=\s*\()&#39;
+      scope: entity.name.function.goose
+    - match: &#39;\b[0-9]+(\.[0-9]+)?\b&#39;
+      scope: constant.numeric.goose
+    - match: &#39;\b[A-Za-z_][A-Za-z0-9_]*\b&#39;
+      scope: variable.other.goose
+
+  comments:
+    - match: &#39;//&#39;
+      scope: punctuation.definition.comment.goose
+      push:
+        - meta_scope: comment.line.double-slash.goose
+        - match: &#39;$&#39;
+          pop: true
+    - match: &#39;/\*&#39;
+      scope: punctuation.definition.comment.goose
+      push:
+        - meta_scope: comment.block.goose
+        - match: &#39;\*/&#39;
+          pop: true
+
+  strings:
+    - match: &#39;&quot;&#39;
+      scope: punctuation.definition.string.begin.goose
+      push:
+        - meta_scope: string.quoted.double.goose
+        - match: &#39;\\.&#39;
+          scope: constant.character.escape.goose
+        - match: &#39;&quot;&#39;
+          pop: true
+    - match: &quot;&#39;&quot;
+      scope: punctuation.definition.string.begin.goose
+      push:
+        - meta_scope: string.quoted.single.goose
+        - match: &#39;\\.&#39;
+          scope: constant.character.escape.goose
+        - match: &quot;&#39;&quot;
+          pop: true</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

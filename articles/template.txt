@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="$description$">
+<title>$title$</title>
+
+<meta property="og:type" content="article">
+$if(og_site)$<meta property="og:site_name" content="$og_site$">$endif$
+<meta property="og:title" content="$og_title$">
+$if(og_description)$<meta property="og:description" content="$og_description$">$endif$
+<meta property="og:url" content="$og_url$">
+<meta property="og:image" content="$og_image$">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="$og_url$">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>$title$</h1>
+$if(description)$<p class="description">$description$</p>$endif$
+$if(date)$<p class="meta"><time datetime="$date$">$date$</time></p>$endif$
+$if(source_link)$$source_link$$endif$
+</header>
+
+$if(series_nav)$$series_nav$$endif$
+
+$if(toc)$
+<nav id="TOC" role="doc-toc" aria-label="Table of contents">
+<p class="toc-title">Contents</p>
+$table-of-contents$
+</nav>
+$endif$
+
+$body$
+
+$if(series_pager)$$series_pager$$endif$
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Halogen Light Theme (Focus &amp; Zed)</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Halogen Light Theme (Focus &amp; Zed)">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/halogen_light_theme.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/halogen_light_theme.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Halogen Light Theme (Focus &amp; Zed)</h1>
+
+<p class="meta"><span><time datetime="2026-12-06">2026-12-06</time></span><span>yaml,
+json</span><span>2 files</span></p>
+
+</header>
+
+<nav class="gist-files" aria-label="Files"><span class="gist-files-label">Files</span><a href="#file-halogen-light-focus-theme">halogen-light.focus-theme</a><a href="#file-halogen-light-json">halogen-light.json</a></nav>
+
+<h2 id="focus-editor"><a href="https://focus-editor.dev/">Focus
+Editor</a> <a href="#focus-editor" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-light-focus-theme"><figcaption><span class="gist-name">halogen-light.focus-theme</span><span class="gist-info">Halogen Light</span><a class="gist-btn" href="raw/halogen_light_theme/halogen-light.focus-theme.txt">Raw</a></figcaption>
+<pre class="yaml"><code>[28]  # Version number. Do not delete.
+
+[colors]
+background0:                            F6F6F6FF
+background1:                            F6F6F6FF
+background2:                            D2D2D2FF
+background3:                            F6F6F6FB
+background4:                            F6F6F6FB
+selection_active:                       2A334226
+selection_inactive:                     2A334226
+selection_highlight:                    2A334214
+search_result_active:                   E8C94FFF
+search_result_inactive:                 2A334214
+scrollbar:                              2A334230
+scrollbar_hover:                        2A334260
+scrollbar_background:                   F6F6F6FF
+cursor:                                 2A3342FF
+cursor_inactive:                        2A3342FF
+paste_animation:                        B8DCE0FF
+splitter:                               F6F6F6FF
+splitter_hover:                         3D649430
+letter_highlight:                       2A3342FF
+list_cursor_lite:                       2A334226
+list_cursor:                            2A334214
+shadow_dark:                            2A334208
+shadow_transparent:                     2A334200
+text_input_label:                       A8B0BCFF
+
+ui_default:                             2A3342FF
+ui_dim:                                 5F6B7AFF
+ui_neutral:                             A6A6A6FF
+ui_warning:                             B87A10FF
+ui_warning_dim:                         D8B88AFF
+ui_error:                               E6A0A0FF
+ui_error_bright:                        D11A1AFF
+ui_success:                             F6F6F650
+
+region_scope_export:                    F6F6F6FF
+region_scope_file:                      F6F6F6FF
+region_scope_module:                    F6F6F6FF
+region_header:                          B8E0B8FF
+region_success:                         B8E0B8FF
+region_warning:                         B8E0B8FF
+region_error:                           B8E0B8FF
+region_heredoc:                         EBEBEBFF
+
+build_panel_background:                 ECECECFF
+build_panel_scrollbar:                  17878A19
+build_panel_scrollbar_hover:            17878A4C
+build_panel_scrollbar_background:       D8E4E84C
+build_panel_title_bar:                  D2D2D2FF
+
+code_default:                           2A3342FF
+code_comment:                           8A96A5FF
+code_type:                              3D6494FF
+code_function:                          3D6494FF
+code_punctuation:                       2A3342FF
+code_operation:                         000000FF
+code_string_literal:                    8A6F1CFF
+code_value:                             1F7A5AFF
+code_highlight:                         A65F2FFF
+code_error:                             D11A1AFF
+code_keyword:                           1F7A5AFF
+code_warning:                           8A6F1CFF
+code_invalid:                           D11A1AFF
+code_multiline_string:                  8A6F1CFF
+code_raw_string:                        8A6F1CFF
+code_char_literal:                      8A6F1CFF
+code_identifier:                        2A3342FF
+code_note:                              A8682EFF
+code_number:                            A24D7EFF
+code_multiline_comment:                 5F6B7AFF
+code_modifier:                          C0463CFF
+code_attribute:                         C0463CFF
+code_enum_variant:                      2A3342FF
+code_macro:                             A8682EFF
+code_builtin_variable:                  A24D7EFF
+code_builtin_function:                  A8682EFF
+code_builtin_exception:                 A8682EFF
+code_directive:                         C0463CFF
+code_directive_modifier:                C0463CFF
+code_header1:                           C0463CFF
+code_header2:                           A8682EFF
+code_header3:                           A8682EFF
+code_header4:                           A8682EFF
+code_header5:                           A8682EFF
+code_header6:                           A8682EFF
+
+# Added after migration to version [8]
+ruler:                                  2A3342FF
+bracket_highlight:                      2A334214
+indent_guide:                           2A334214
+
+# Added after migration to version [25]
+active_pane_border:                     2A3342FF
+inactive_pane_dim_overlay:              E0E0E0FF
+code_comment_highlight1:                A8682EFF
+code_comment_highlight2:                D11A1AFF
+code_comment_highlight3:                1F7A5AFF
+code_comment_highlight4:                1F7A5AFF
+cursor_line_highlight:                  EBEBEBFB
+color_preview_title_bar:                F6F6F6FB
+code_addition:                          1F8A3AFF
+code_deletion:                          C93030FF
+region_addition:                        33B3334C
+region_deletion:                        E64D4D4C</code></pre>
+</figure>
+<h2 id="zed-editor"><a href="https://zed.dev/">Zed Editor</a> <a
+href="#zed-editor" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<figure class="gist-file" id="file-halogen-light-json"><figcaption><span class="gist-name">halogen-light.json</span><span class="gist-info">Halogen Light</span><a class="gist-btn" href="raw/halogen_light_theme/halogen-light.json.txt">Raw</a></figcaption>
+<pre class="json"><code>{
+    &quot;$schema&quot;: &quot;https://zed.dev/schema/themes/v0.2.0.json&quot;,
+    &quot;name&quot;: &quot;Halogen Light&quot;,
+    &quot;author&quot;: &quot;Light variant of the Halogen theme (converted from the Focus editor theme)&quot;,
+    &quot;themes&quot;: [
+        {
+            &quot;name&quot;: &quot;Halogen Light&quot;,
+            &quot;appearance&quot;: &quot;light&quot;,
+            &quot;style&quot;: {
+                &quot;background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;surface.background&quot;: &quot;#ecececff&quot;,
+                &quot;elevated_surface.background&quot;: &quot;#ecececff&quot;,
+                &quot;border&quot;: &quot;#d2d2d2ff&quot;,
+                &quot;border.variant&quot;: &quot;#d2d2d2ff&quot;,
+                &quot;border.focused&quot;: &quot;#5f6b7aff&quot;,
+                &quot;border.selected&quot;: &quot;#5f6b7aff&quot;,
+                &quot;element.background&quot;: &quot;#ecececff&quot;,
+                &quot;element.hover&quot;: &quot;#2a334214&quot;,
+                &quot;element.active&quot;: &quot;#2a334226&quot;,
+                &quot;element.selected&quot;: &quot;#2a334226&quot;,
+                &quot;ghost_element.hover&quot;: &quot;#2a334214&quot;,
+                &quot;ghost_element.active&quot;: &quot;#2a334226&quot;,
+                &quot;ghost_element.selected&quot;: &quot;#2a334226&quot;,
+                &quot;text&quot;: &quot;#2a3342ff&quot;,
+                &quot;text.muted&quot;: &quot;#5f6b7aff&quot;,
+                &quot;text.placeholder&quot;: &quot;#a6a6a6ff&quot;,
+                &quot;text.disabled&quot;: &quot;#a6a6a6ff&quot;,
+                &quot;text.accent&quot;: &quot;#3d6494ff&quot;,
+                &quot;icon&quot;: &quot;#2a3342ff&quot;,
+                &quot;icon.muted&quot;: &quot;#5f6b7aff&quot;,
+                &quot;icon.accent&quot;: &quot;#3d6494ff&quot;,
+                &quot;title_bar.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;status_bar.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;toolbar.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;tab_bar.background&quot;: &quot;#ecececff&quot;,
+                &quot;tab.inactive_background&quot;: &quot;#ecececff&quot;,
+                &quot;tab.active_background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;panel.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;pane.focused_border&quot;: &quot;#2a3342ff&quot;,
+                &quot;search.match_background&quot;: &quot;#e8c94f80&quot;,
+                &quot;scrollbar.thumb.background&quot;: &quot;#2a334230&quot;,
+                &quot;scrollbar.thumb.hover_background&quot;: &quot;#2a334250&quot;,
+                &quot;scrollbar.track.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;editor.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;editor.foreground&quot;: &quot;#2a3342ff&quot;,
+                &quot;editor.gutter.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;editor.subheader.background&quot;: &quot;#ecececff&quot;,
+                &quot;editor.active_line.background&quot;: &quot;#ebebebff&quot;,
+                &quot;editor.line_number&quot;: &quot;#a6a6a6ff&quot;,
+                &quot;editor.active_line_number&quot;: &quot;#2a3342ff&quot;,
+                &quot;editor.invisible&quot;: &quot;#c4c4c4ff&quot;,
+                &quot;editor.wrap_guide&quot;: &quot;#d2d2d2ff&quot;,
+                &quot;editor.active_wrap_guide&quot;: &quot;#b8b8b8ff&quot;,
+                &quot;editor.indent_guide&quot;: &quot;#2a334214&quot;,
+                &quot;editor.indent_guide_active&quot;: &quot;#2a334240&quot;,
+                &quot;editor.document_highlight.read_background&quot;: &quot;#2a334214&quot;,
+                &quot;editor.document_highlight.write_background&quot;: &quot;#2a334220&quot;,
+                &quot;link_text.hover&quot;: &quot;#3d6494ff&quot;,
+                &quot;created&quot;: &quot;#1f8a3aff&quot;,
+                &quot;created.background&quot;: &quot;#33b33326&quot;,
+                &quot;deleted&quot;: &quot;#c93030ff&quot;,
+                &quot;deleted.background&quot;: &quot;#e64d4d26&quot;,
+                &quot;modified&quot;: &quot;#b87a10ff&quot;,
+                &quot;modified.background&quot;: &quot;#f8ad3433&quot;,
+                &quot;conflict&quot;: &quot;#a65f2fff&quot;,
+                &quot;ignored&quot;: &quot;#a6a6a6ff&quot;,
+                &quot;hidden&quot;: &quot;#a6a6a6ff&quot;,
+                &quot;error&quot;: &quot;#d11a1aff&quot;,
+                &quot;error.background&quot;: &quot;#ff00001a&quot;,
+                &quot;error.border&quot;: &quot;#e6a0a0ff&quot;,
+                &quot;warning&quot;: &quot;#8a6f1cff&quot;,
+                &quot;warning.background&quot;: &quot;#e4d97d40&quot;,
+                &quot;warning.border&quot;: &quot;#d8b88aff&quot;,
+                &quot;info&quot;: &quot;#3d6494ff&quot;,
+                &quot;info.background&quot;: &quot;#6e8eb826&quot;,
+                &quot;hint&quot;: &quot;#5f6b7aff&quot;,
+                &quot;hint.background&quot;: &quot;#ecececff&quot;,
+                &quot;predictive&quot;: &quot;#8a96a5ff&quot;,
+                &quot;terminal.background&quot;: &quot;#f6f6f6ff&quot;,
+                &quot;terminal.foreground&quot;: &quot;#2a3342ff&quot;,
+                &quot;terminal.ansi.black&quot;: &quot;#2a3342ff&quot;,
+                &quot;terminal.ansi.bright_black&quot;: &quot;#5f6b7aff&quot;,
+                &quot;terminal.ansi.red&quot;: &quot;#c0463cff&quot;,
+                &quot;terminal.ansi.bright_red&quot;: &quot;#d65a50ff&quot;,
+                &quot;terminal.ansi.green&quot;: &quot;#1f7a5aff&quot;,
+                &quot;terminal.ansi.bright_green&quot;: &quot;#2a9470ff&quot;,
+                &quot;terminal.ansi.yellow&quot;: &quot;#8a6f1cff&quot;,
+                &quot;terminal.ansi.bright_yellow&quot;: &quot;#a88a2aff&quot;,
+                &quot;terminal.ansi.blue&quot;: &quot;#3d6494ff&quot;,
+                &quot;terminal.ansi.bright_blue&quot;: &quot;#5580b0ff&quot;,
+                &quot;terminal.ansi.magenta&quot;: &quot;#a24d7eff&quot;,
+                &quot;terminal.ansi.bright_magenta&quot;: &quot;#b8659aff&quot;,
+                &quot;terminal.ansi.cyan&quot;: &quot;#17878aff&quot;,
+                &quot;terminal.ansi.bright_cyan&quot;: &quot;#22a0a3ff&quot;,
+                &quot;terminal.ansi.white&quot;: &quot;#b4bac4ff&quot;,
+                &quot;terminal.ansi.bright_white&quot;: &quot;#ffffffff&quot;,
+                &quot;players&quot;: [
+                    {
+                        &quot;cursor&quot;: &quot;#2a3342ff&quot;,
+                        &quot;background&quot;: &quot;#2a3342&quot;,
+                        &quot;selection&quot;: &quot;#2a334226&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#1f7a5aff&quot;,
+                        &quot;background&quot;: &quot;#1f7a5a&quot;,
+                        &quot;selection&quot;: &quot;#1f7a5a26&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#a24d7eff&quot;,
+                        &quot;background&quot;: &quot;#a24d7e&quot;,
+                        &quot;selection&quot;: &quot;#a24d7e26&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#a8682eff&quot;,
+                        &quot;background&quot;: &quot;#a8682e&quot;,
+                        &quot;selection&quot;: &quot;#a8682e26&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#3d6494ff&quot;,
+                        &quot;background&quot;: &quot;#3d6494&quot;,
+                        &quot;selection&quot;: &quot;#3d649426&quot;
+                    },
+                    {
+                        &quot;cursor&quot;: &quot;#8a6f1cff&quot;,
+                        &quot;background&quot;: &quot;#8a6f1c&quot;,
+                        &quot;selection&quot;: &quot;#8a6f1c26&quot;
+                    }
+                ],
+                &quot;syntax&quot;: {
+                    &quot;comment&quot;: {
+                        &quot;color&quot;: &quot;#8a96a5ff&quot;
+                    },
+                    &quot;comment.doc&quot;: {
+                        &quot;color&quot;: &quot;#5f6b7aff&quot;
+                    },
+                    &quot;type&quot;: {
+                        &quot;color&quot;: &quot;#3d6494ff&quot;
+                    },
+                    &quot;function&quot;: {
+                        &quot;color&quot;: &quot;#3d6494ff&quot;
+                    },
+                    &quot;constructor&quot;: {
+                        &quot;color&quot;: &quot;#3d6494ff&quot;
+                    },
+                    &quot;tag&quot;: {
+                        &quot;color&quot;: &quot;#3d6494ff&quot;
+                    },
+                    &quot;keyword&quot;: {
+                        &quot;color&quot;: &quot;#1f7a5aff&quot;
+                    },
+                    &quot;constant&quot;: {
+                        &quot;color&quot;: &quot;#1f7a5aff&quot;
+                    },
+                    &quot;boolean&quot;: {
+                        &quot;color&quot;: &quot;#1f7a5aff&quot;
+                    },
+                    &quot;string&quot;: {
+                        &quot;color&quot;: &quot;#8a6f1cff&quot;
+                    },
+                    &quot;text.literal&quot;: {
+                        &quot;color&quot;: &quot;#8a6f1cff&quot;
+                    },
+                    &quot;string.escape&quot;: {
+                        &quot;color&quot;: &quot;#a65f2fff&quot;
+                    },
+                    &quot;string.regex&quot;: {
+                        &quot;color&quot;: &quot;#a65f2fff&quot;
+                    },
+                    &quot;string.special&quot;: {
+                        &quot;color&quot;: &quot;#a65f2fff&quot;
+                    },
+                    &quot;string.special.symbol&quot;: {
+                        &quot;color&quot;: &quot;#a65f2fff&quot;
+                    },
+                    &quot;number&quot;: {
+                        &quot;color&quot;: &quot;#a24d7eff&quot;
+                    },
+                    &quot;variable.special&quot;: {
+                        &quot;color&quot;: &quot;#a24d7eff&quot;
+                    },
+                    &quot;attribute&quot;: {
+                        &quot;color&quot;: &quot;#c0463cff&quot;
+                    },
+                    &quot;preproc&quot;: {
+                        &quot;color&quot;: &quot;#c0463cff&quot;
+                    },
+                    &quot;label&quot;: {
+                        &quot;color&quot;: &quot;#a8682eff&quot;
+                    },
+                    &quot;function.builtin&quot;: {
+                        &quot;color&quot;: &quot;#a8682eff&quot;
+                    },
+                    &quot;function.macro&quot;: {
+                        &quot;color&quot;: &quot;#a8682eff&quot;
+                    },
+                    &quot;title&quot;: {
+                        &quot;color&quot;: &quot;#a8682eff&quot;
+                    },
+                    &quot;variable&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;property&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;punctuation&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;punctuation.bracket&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;punctuation.delimiter&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;embedded&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;primary&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;variant&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;enum&quot;: {
+                        &quot;color&quot;: &quot;#2a3342ff&quot;
+                    },
+                    &quot;operator&quot;: {
+                        &quot;color&quot;: &quot;#000000ff&quot;
+                    },
+                    &quot;link_text&quot;: {
+                        &quot;color&quot;: &quot;#3d6494ff&quot;
+                    },
+                    &quot;link_uri&quot;: {
+                        &quot;color&quot;: &quot;#8a6f1cff&quot;
+                    },
+                    &quot;emphasis&quot;: {
+                        &quot;font_style&quot;: &quot;italic&quot;
+                    },
+                    &quot;emphasis.strong&quot;: {
+                        &quot;font_weight&quot;: 700
+                    }
+                }
+            }
+        }
+    ]
+}</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

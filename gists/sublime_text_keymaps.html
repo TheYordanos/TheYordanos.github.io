@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Sublime Text Custom Keymaps</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Sublime Text Custom Keymaps">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/sublime_text_keymaps.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/sublime_text_keymaps.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Sublime Text Custom Keymaps</h1>
+
+<p class="meta"><span><time datetime="2026-11-24">2026-11-24</time></span><span>.sublime-keymap
+(json)</span><span>1 file</span></p>
+<p class="source"><span class="source-label">Source</span><a href="https://www.sublimetext.com/" rel="noopener">www.sublimetext.com</a></p>
+</header>
+
+
+
+<figure class="gist-file" id="file-config-windows-sublime-keymap"><figcaption><span class="gist-name">config (Windows).sublime-keymap</span><span class="gist-info">Keymaps</span><a class="gist-btn" href="raw/sublime_text_keymaps/config%20%28Windows%29.sublime-keymap.txt">Raw</a></figcaption>
+<pre class="json"><code>[
+    { &quot;keys&quot;: [&quot;alt+`&quot;], &quot;command&quot;: &quot;toggle_terminus_panel&quot; },
+    { &quot;keys&quot;: [&quot;alt+z&quot;], &quot;command&quot;: &quot;toggle_setting&quot;, &quot;args&quot;: {&quot;setting&quot;: &quot;word_wrap&quot; } },
+    // { &quot;keys&quot;: [&quot;alt+m&quot;], &quot;command&quot;: &quot;toggle_side_bar&quot; },
+
+    { &quot;keys&quot;: [&quot;ctrl+alt+p&quot;], &quot;command&quot;: &quot;prompt_select_workspace&quot; },
+
+    // Lines
+    { &quot;keys&quot;: [&quot;alt+k&quot;], &quot;command&quot;: &quot;scroll_lines&quot;, &quot;args&quot;: {&quot;amount&quot;: 5.0 } },
+    { &quot;keys&quot;: [&quot;alt+j&quot;], &quot;command&quot;: &quot;scroll_lines&quot;, &quot;args&quot;: {&quot;amount&quot;: -5.0 } },
+    { &quot;keys&quot;: [&quot;alt+q&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;pages&quot;, &quot;forward&quot;: false} },
+    { &quot;keys&quot;: [&quot;alt+e&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;pages&quot;, &quot;forward&quot;: true} },
+
+    { &quot;keys&quot;: [&quot;alt+up&quot;], &quot;command&quot;: &quot;swap_line_up&quot; },
+    { &quot;keys&quot;: [&quot;alt+down&quot;], &quot;command&quot;: &quot;swap_line_down&quot; },
+    { &quot;keys&quot;: [&quot;ctrl+j&quot;], &quot;command&quot;: &quot;join_lines&quot; },
+    { &quot;keys&quot;: [&quot;alt+a&quot;], &quot;command&quot;: &quot;alignment&quot; },
+
+    // Tabs
+    { &quot;keys&quot;: [&quot;ctrl+tab&quot;], &quot;command&quot;: &quot;next_view&quot; },
+    { &quot;keys&quot;: [&quot;ctrl+shift+tab&quot;], &quot;command&quot;: &quot;prev_view&quot; },
+
+    // Jump to end and beginning of line
+    { &quot;keys&quot;: [&quot;ctrl+alt+left&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;bol&quot;, &quot;extend&quot;: false } },
+    { &quot;keys&quot;: [&quot;ctrl+alt+right&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;eol&quot;, &quot;extend&quot;: false } },
+    { &quot;keys&quot;: [&quot;ctrl+shift+alt+left&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;bol&quot;, &quot;extend&quot;: true } },
+    { &quot;keys&quot;: [&quot;ctrl+shift+alt+right&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;eol&quot;, &quot;extend&quot;: true } },
+
+    // Movement
+
+    // Subword
+    { &quot;keys&quot;: [&quot;alt+left&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;subwords&quot;, &quot;forward&quot;: false} },
+    { &quot;keys&quot;: [&quot;alt+right&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;subword_ends&quot;, &quot;forward&quot;: true} },
+    { &quot;keys&quot;: [&quot;alt+shift+left&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;subwords&quot;, &quot;forward&quot;: false, &quot;extend&quot;: true} },
+    { &quot;keys&quot;: [&quot;alt+shift+right&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;subword_ends&quot;, &quot;forward&quot;: true, &quot;extend&quot;: true} },
+
+    { &quot;keys&quot;: [&quot;alt+backspace&quot;], &quot;command&quot;: &quot;run_macro_file&quot;, &quot;args&quot;: {&quot;file&quot;: &quot;res://Packages/User/Delete Subword Backward.sublime-macro&quot;} },
+    { &quot;keys&quot;: [&quot;alt+delete&quot;], &quot;command&quot;: &quot;run_macro_file&quot;, &quot;args&quot;: {&quot;file&quot;: &quot;res://Packages/User/Delete Subword Forward.sublime-macro&quot;} },
+
+    // By Paragraph
+    { &quot;keys&quot;: [&quot;ctrl+up&quot;], &quot;command&quot;: &quot;move_by_paragraph&quot;, &quot;args&quot;: {&quot;extend&quot;: false, &quot;forward&quot;: false } },
+    { &quot;keys&quot;: [&quot;ctrl+down&quot;], &quot;command&quot;: &quot;move_by_paragraph&quot;, &quot;args&quot;: {&quot;extend&quot;: false, &quot;forward&quot;: true } },
+    { &quot;keys&quot;: [&quot;ctrl+shift+up&quot;], &quot;command&quot;: &quot;move_by_paragraph&quot;, &quot;args&quot;: {&quot;extend&quot;: true, &quot;forward&quot;: false } },
+    { &quot;keys&quot;: [&quot;ctrl+shift+down&quot;], &quot;command&quot;: &quot;move_by_paragraph&quot;, &quot;args&quot;: {&quot;extend&quot;: true, &quot;forward&quot;: true } },
+    { &quot;keys&quot;: [&quot;shift+alt+e&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;pages&quot;, &quot;forward&quot;: false, &quot;extend&quot;: true} },
+    { &quot;keys&quot;: [&quot;shift+alt+d&quot;], &quot;command&quot;: &quot;move&quot;, &quot;args&quot;: {&quot;by&quot;: &quot;pages&quot;, &quot;forward&quot;: true, &quot;extend&quot;: true} },
+
+    // Line of File
+    { &quot;keys&quot;: [&quot;alt+p&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;bof&quot;, &quot;extend&quot;: false } },
+    { &quot;keys&quot;: [&quot;alt+shift+p&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;bof&quot;, &quot;extend&quot;: true } },
+    { &quot;keys&quot;: [&quot;alt+n&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;eof&quot;, &quot;extend&quot;: false } },
+    { &quot;keys&quot;: [&quot;alt+shift+n&quot;], &quot;command&quot;: &quot;move_to&quot;, &quot;args&quot;: {&quot;to&quot;: &quot;eof&quot;, &quot;extend&quot;: true } },
+
+    // LSP
+    { &quot;keys&quot;: [&quot;ctrl+k&quot;, &quot;ctrl+f&quot;], &quot;command&quot;: &quot;lsp_symbol_definition&quot;, &quot;args&quot;: {&quot;side_by_side&quot;: false, &quot;force_group&quot;: true, &quot;fallback&quot;: false, &quot;group&quot;: -1}, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;definitionProvider&quot;}, {&quot;key&quot;: &quot;auto_complete_visible&quot;, &quot;operand&quot;: false} ] },
+    { &quot;keys&quot;: [&quot;ctrl+k&quot;, &quot;ctrl+j&quot;], &quot;command&quot;: &quot;lsp_symbol_implementation&quot;, &quot;args&quot;: {&quot;side_by_side&quot;: false, &quot;force_group&quot;: true, &quot;group&quot;: -1}, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;implementationProvider&quot;}, {&quot;key&quot;: &quot;auto_complete_visible&quot;, &quot;operand&quot;: false} ] },
+    { &quot;keys&quot;: [&quot;alt+shift+f&quot;], &quot;command&quot;: &quot;lsp_format_document_range&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;documentRangeFormattingProvider&quot;}] },
+    { &quot;keys&quot;: [&quot;alt+f&quot;], &quot;command&quot;: &quot;lsp_format_document&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;documentFormattingProvider | documentRangeFormattingProvider&quot;}] },
+    { &quot;keys&quot;: [&quot;alt+r&quot;], &quot;command&quot;: &quot;lsp_symbol_rename&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;renameProvider&quot;}] },
+    { &quot;keys&quot;: [&quot;alt+s&quot;], &quot;command&quot;: &quot;lsp_format_document_range&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;lsp.session_with_capability&quot;, &quot;operand&quot;: &quot;documentRangeFormattingProvider&quot;}] },
+    { &quot;keys&quot;: [&quot;alt+d&quot;], &quot;command&quot;: &quot;lsp_goto_diagnostic&quot;, &quot;args&quot;: {&quot;uri&quot;: &quot;$view_uri&quot;} },
+    { &quot;keys&quot;: [&quot;alt+b&quot;], &quot;command&quot;: &quot;lsp_next_diagnostic&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;setting.lsp_active&quot;}] },
+    { &quot;keys&quot;: [&quot;alt+h&quot;], &quot;command&quot;: &quot;lsp_prev_diagnostic&quot;, &quot;context&quot;: [{&quot;key&quot;: &quot;setting.lsp_active&quot;}] },
+
+    // Build Results
+    { &quot;keys&quot;: [&quot;alt+b&quot;], &quot;command&quot;: &quot;next_result&quot; },
+    { &quot;keys&quot;: [&quot;alt+h&quot;], &quot;command&quot;: &quot;prev_result&quot; },
+]</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

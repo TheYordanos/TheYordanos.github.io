@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Zed Editor Custom Keymaps</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Zed Editor Custom Keymaps">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/zed_keymaps.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/zed_keymaps.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Zed Editor Custom Keymaps</h1>
+
+<p class="meta"><span><time datetime="2026-12-05">2026-12-05</time></span><span>json</span><span>1 file</span></p>
+<p class="source"><span class="source-label">Source</span><a href="https://zed.dev/" rel="noopener">zed.dev</a></p>
+</header>
+
+
+
+<figure class="gist-file" id="file-keymap-json"><figcaption><span class="gist-name">keymap.json</span><span class="gist-info">Keymaps</span><a class="gist-btn" href="raw/zed_keymaps/keymap.json.txt">Raw</a></figcaption>
+<pre class="json"><code>[
+    // App-wide
+    {
+        &quot;context&quot;: &quot;Workspace&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-shift-p&quot;: &quot;command_palette::Toggle&quot;,
+            &quot;ctrl-alt-p&quot;: &quot;projects::OpenRecent&quot;,
+            &quot;ctrl-f&quot;: &quot;buffer_search::Deploy&quot;,
+            &quot;ctrl-shift-f&quot;: &quot;pane::DeploySearch&quot;,
+            &quot;ctrl-p&quot;: &quot;file_finder::Toggle&quot;,
+            &quot;ctrl-o&quot;: &quot;workspace::OpenFiles&quot;,
+            &quot;ctrl-shift-o&quot;: &quot;workspace::Open&quot;,
+            &quot;alt-u&quot;: &quot;tab_switcher::ToggleAll&quot;,
+            &quot;ctrl-w&quot;: [&quot;pane::CloseActiveItem&quot;, { &quot;close_pinned&quot;: false }],
+            &quot;ctrl-e&quot;: &quot;workspace::ToggleZoom&quot;,
+            &quot;alt-`&quot;: &quot;terminal_panel::Toggle&quot;,
+            &quot;f11&quot;: &quot;zed::ToggleFullScreen&quot;,
+            &quot;ctrl-=&quot;: [&quot;zed::IncreaseBufferFontSize&quot;, { &quot;persist&quot;: false }],
+            &quot;ctrl-+&quot;: [&quot;zed::IncreaseBufferFontSize&quot;, { &quot;persist&quot;: false }],
+            &quot;ctrl--&quot;: [&quot;zed::DecreaseBufferFontSize&quot;, { &quot;persist&quot;: false }],
+            &quot;ctrl-0&quot;: [&quot;zed::ResetBufferFontSize&quot;, { &quot;persist&quot;: false }],
+            &quot;ctrl-s&quot;: &quot;workspace::Save&quot;,
+            &quot;ctrl-shift-s&quot;: &quot;workspace::SaveAs&quot;,
+            &quot;alt--&quot;: &quot;pane::GoBack&quot;,
+            &quot;alt-=&quot;: &quot;pane::GoForward&quot;,
+            &quot;alt-+&quot;: &quot;pane::GoForward&quot;,
+            &quot;ctrl-shift-tab&quot;: &quot;pane::ActivatePreviousItem&quot;,
+            &quot;ctrl-tab&quot;: &quot;pane::ActivateNextItem&quot;,
+            &quot;ctrl-&lt;&quot;: &quot;pane::SplitLeft&quot;,
+            &quot;ctrl-&gt;&quot;: &quot;pane::SplitRight&quot;,
+            &quot;ctrl-n&quot;: &quot;workspace::NewFile&quot;,
+            &quot;ctrl-alt-n&quot;: [&quot;workspace::NewFileSplit&quot;, &quot;right&quot;],
+            &quot;ctrl-shift-n&quot;: &quot;workspace::NewWindow&quot;,
+            &quot;ctrl-shift-t&quot;: &quot;pane::ReopenClosedItem&quot;,
+            &quot;ctrl-shift-q&quot;: &quot;pane::JoinAll&quot;,
+            &quot;alt-h&quot;: &quot;workspace::ActivatePaneLeft&quot;,
+            &quot;alt-l&quot;: &quot;workspace::ActivatePaneRight&quot;,
+            &quot;alt-k&quot;: &quot;workspace::ActivatePaneUp&quot;,
+            &quot;alt-j&quot;: &quot;workspace::ActivatePaneDown&quot;,
+            &quot;ctrl-1&quot;: [&quot;workspace::ActivatePane&quot;, 0],
+            &quot;ctrl-2&quot;: [&quot;workspace::ActivatePane&quot;, 1],
+            &quot;ctrl-3&quot;: [&quot;workspace::ActivatePane&quot;, 2],
+            &quot;ctrl-4&quot;: [&quot;workspace::ActivatePane&quot;, 3],
+            &quot;ctrl-5&quot;: [&quot;workspace::ActivatePane&quot;, 4],
+            &quot;ctrl-6&quot;: [&quot;workspace::ActivatePane&quot;, 5],
+            &quot;ctrl-7&quot;: [&quot;workspace::ActivatePane&quot;, 6],
+            &quot;ctrl-8&quot;: [&quot;workspace::ActivatePane&quot;, 7],
+            &quot;ctrl-9&quot;: [&quot;workspace::ActivatePane&quot;, 8],
+            &quot;alt-s enter&quot;: &quot;pane::TogglePreviewTab&quot;,
+        },
+    },
+    // Common
+    {
+        &quot;context&quot;: &quot;Editor&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-d&quot;: [&quot;editor::SelectNext&quot;, { &quot;replace_newest&quot;: false }],
+            &quot;ctrl-a&quot;: &quot;editor::SelectAll&quot;,
+            &quot;ctrl-y&quot;: &quot;editor::Redo&quot;,
+            &quot;ctrl-shift-z&quot;: &quot;editor::Redo&quot;,
+            &quot;ctrl-k ctrl-k&quot;: &quot;editor::CutToEndOfLine&quot;,
+            &quot;ctrl-k ctrl-backspace&quot;: [
+                &quot;action::Sequence&quot;,
+                [&quot;editor::SelectToBeginningOfLine&quot;, &quot;editor::Cut&quot;],
+            ],
+            &quot;ctrl-shift-delete&quot;: &quot;editor::DeleteToEndOfLine&quot;,
+            &quot;ctrl-shift-backspace&quot;: &quot;editor::DeleteToBeginningOfLine&quot;,
+            &quot;ctrl-up&quot;: &quot;editor::MoveToStartOfParagraph&quot;,
+            &quot;ctrl-down&quot;: &quot;editor::MoveToEndOfParagraph&quot;,
+            &quot;ctrl-shift-up&quot;: &quot;editor::SelectToStartOfParagraph&quot;,
+            &quot;ctrl-shift-down&quot;: &quot;editor::SelectToEndOfParagraph&quot;,
+            &quot;alt-q&quot;: &quot;editor::MovePageUp&quot;,
+            &quot;alt-shift-q&quot;: &quot;editor::SelectPageUp&quot;,
+            &quot;alt-e&quot;: &quot;editor::MovePageDown&quot;,
+            &quot;alt-shift-e&quot;: &quot;editor::SelectPageDown&quot;,
+            &quot;alt-shift-d&quot;: &quot;editor::SelectPageDown&quot;,
+            &quot;alt-left&quot;: &quot;editor::MoveToPreviousSubwordStart&quot;,
+            &quot;alt-right&quot;: &quot;editor::MoveToNextSubwordEnd&quot;,
+            &quot;alt-shift-left&quot;: &quot;editor::SelectToPreviousSubwordStart&quot;,
+            &quot;alt-shift-right&quot;: &quot;editor::SelectToNextSubwordEnd&quot;,
+            &quot;ctrl-left&quot;: &quot;editor::MoveToPreviousWordStart&quot;,
+            &quot;ctrl-right&quot;: &quot;editor::MoveToNextWordEnd&quot;,
+            &quot;ctrl-shift-left&quot;: &quot;editor::SelectToPreviousWordStart&quot;,
+            &quot;ctrl-shift-right&quot;: &quot;editor::SelectToNextWordEnd&quot;,
+            &quot;ctrl-alt-left&quot;: [
+                &quot;editor::MoveToBeginningOfLine&quot;,
+                { &quot;stop_at_soft_wraps&quot;: true, &quot;stop_at_indent&quot;: true },
+            ],
+            &quot;ctrl-alt-right&quot;: [
+                &quot;editor::MoveToEndOfLine&quot;,
+                { &quot;stop_at_soft_wraps&quot;: true },
+            ],
+            &quot;ctrl-alt-shift-left&quot;: [
+                &quot;editor::SelectToBeginningOfLine&quot;,
+                { &quot;stop_at_soft_wraps&quot;: true, &quot;stop_at_indent&quot;: true },
+            ],
+            &quot;ctrl-alt-shift-right&quot;: [
+                &quot;editor::SelectToEndOfLine&quot;,
+                { &quot;stop_at_soft_wraps&quot;: true },
+            ],
+            &quot;alt-p&quot;: &quot;editor::MoveToBeginning&quot;,
+            &quot;alt-shift-p&quot;: &quot;editor::SelectToBeginning&quot;,
+            &quot;alt-n&quot;: &quot;editor::MoveToEnd&quot;,
+            &quot;alt-shift-n&quot;: &quot;editor::SelectToEnd&quot;,
+            &quot;ctrl-shift-m&quot;: &quot;editor::MoveToEnclosingBracket&quot;,
+            &quot;shift-delete&quot;: &quot;editor::Delete&quot;,
+            &quot;alt-backspace&quot;: &quot;editor::DeleteToPreviousSubwordStart&quot;,
+            &quot;alt-delete&quot;: &quot;editor::DeleteToNextSubwordEnd&quot;,
+            &quot;ctrl-backspace&quot;: [
+                &quot;editor::DeleteToPreviousWordStart&quot;,
+                { &quot;ignore_newlines&quot;: false, &quot;ignore_brackets&quot;: false },
+            ],
+            &quot;ctrl-delete&quot;: [
+                &quot;editor::DeleteToNextWordEnd&quot;,
+                { &quot;ignore_newlines&quot;: false, &quot;ignore_brackets&quot;: false },
+            ],
+        },
+    },
+    // Editors
+    {
+        &quot;context&quot;: &quot;Editor &amp;&amp; mode == full&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-d&quot;: [&quot;editor::SelectNext&quot;, { &quot;replace_newest&quot;: false }],
+            &quot;ctrl-u&quot;: &quot;editor::UndoSelection&quot;,
+            &quot;ctrl-k ctrl-d&quot;: [&quot;editor::SelectNext&quot;, { &quot;replace_newest&quot;: true }],
+            &quot;ctrl-shift-a&quot;: &quot;editor::SelectAllMatches&quot;,
+            &quot;ctrl-shift-d&quot;: &quot;editor::DuplicateLineDown&quot;,
+            &quot;alt-up&quot;: &quot;editor::MoveLineUp&quot;,
+            &quot;alt-down&quot;: &quot;editor::MoveLineDown&quot;,
+            &quot;ctrl-j&quot;: &quot;editor::JoinLines&quot;,
+            &quot;ctrl-t&quot;: &quot;editor::ToggleCase&quot;,
+            &quot;ctrl-]&quot;: &quot;editor::Indent&quot;,
+            &quot;ctrl-[&quot;: &quot;editor::Outdent&quot;,
+            &quot;ctrl-i&quot;: &quot;editor::AutoIndent&quot;,
+            &quot;ctrl-/&quot;: [&quot;editor::ToggleComments&quot;, { &quot;advance_downwards&quot;: false }],
+            &quot;ctrl-?&quot;: &quot;editor::ToggleBlockComments&quot;,
+            &quot;ctrl-l&quot;: &quot;editor::SelectLine&quot;,
+            &quot;pageup&quot;: &quot;editor::LineUp&quot;,
+            &quot;pagedown&quot;: &quot;editor::LineDown&quot;,
+            &quot;shift-pageup&quot;: &quot;editor::HalfPageUp&quot;,
+            &quot;shift-pagedown&quot;: &quot;editor::HalfPageDown&quot;,
+            &quot;alt-[&quot;: &quot;editor::LineUp&quot;,
+            &quot;alt-]&quot;: &quot;editor::LineDown&quot;,
+            &quot;alt-{&quot;: &quot;editor::HalfPageUp&quot;,
+            &quot;alt-}&quot;: &quot;editor::HalfPageDown&quot;,
+            &quot;ctrl-shift-l&quot;: &quot;editor::SplitSelectionIntoLines&quot;,
+            &quot;alt-c&quot;: &quot;editor::ScrollCursorCenter&quot;,
+            &quot;ctrl-enter&quot;: &quot;editor::NewlineBelow&quot;,
+            &quot;ctrl-shift-enter&quot;: &quot;editor::NewlineAbove&quot;,
+            &quot;ctrl-alt-up&quot;: [&quot;editor::AddSelectionAbove&quot;, { &quot;skip_soft_wrap&quot;: true }],
+            &quot;ctrl-alt-down&quot;: [
+                &quot;editor::AddSelectionBelow&quot;,
+                { &quot;skip_soft_wrap&quot;: true },
+            ],
+            &quot;alt-a&quot;: &quot;editor::AlignSelections&quot;,
+            &quot;alt-z&quot;: &quot;editor::ToggleSoftWrap&quot;,
+            &quot;alt-shift-l&quot;: &quot;editor::ToggleLineNumbers&quot;,
+            &quot;ctrl-g&quot;: &quot;go_to_line::Toggle&quot;,
+            &quot;alt-m&quot;: &quot;pane::RevealInProjectPanel&quot;,
+            &quot;alt-b&quot;: [
+                &quot;editor::GoToDiagnostic&quot;,
+                { &quot;severity&quot;: { &quot;min&quot;: &quot;error&quot;, &quot;max&quot;: &quot;error&quot; } },
+            ],
+            &quot;alt-g&quot;: [
+                &quot;editor::GoToPreviousDiagnostic&quot;,
+                { &quot;severity&quot;: { &quot;min&quot;: &quot;error&quot;, &quot;max&quot;: &quot;error&quot; } },
+            ],
+
+            // LSP
+            &quot;ctrl-k ctrl-f&quot;: &quot;editor::GoToDefinition&quot;,
+            &quot;ctrl-k ctrl-j&quot;: &quot;editor::GoToImplementation&quot;,
+            &quot;alt-f&quot;: &quot;editor::Format&quot;,
+            &quot;alt-shift-f&quot;: &quot;editor::FormatSelections&quot;,
+            &quot;alt-r&quot;: &quot;editor::Rename&quot;,
+            &quot;alt-d&quot;: &quot;diagnostics::Deploy&quot;,
+            &quot;ctrl-&gt;&quot;: &quot;pane::SplitRight&quot;,
+        },
+    },
+    {
+        &quot;context&quot;: &quot;Editor &amp;&amp; edit_prediction&quot;,
+        &quot;bindings&quot;: {
+            &quot;alt-h&quot;: &quot;workspace::ActivatePaneLeft&quot;,
+            &quot;alt-l&quot;: &quot;workspace::ActivatePaneRight&quot;,
+            &quot;alt-k&quot;: &quot;workspace::ActivatePaneUp&quot;,
+            &quot;alt-j&quot;: &quot;workspace::ActivatePaneDown&quot;,
+        },
+    },
+    {
+        &quot;context&quot;: &quot;Pane&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-shift-f&quot;: &quot;pane::DeploySearch&quot;,
+        },
+    },
+    // Search dialog
+    {
+        &quot;context&quot;: &quot;BufferSearchBar &gt; Editor&quot;,
+        &quot;bindings&quot;: {
+            &quot;alt-c&quot;: &quot;search::ToggleCaseSensitive&quot;,
+            &quot;alt-w&quot;: &quot;search::ToggleWholeWord&quot;,
+            &quot;alt-r&quot;: &quot;search::ToggleRegex&quot;,
+            &quot;shift-enter&quot;: &quot;search::SelectPreviousMatch&quot;,
+            &quot;ctrl-f&quot;: &quot;search::FocusSearch&quot;,
+        },
+    },
+    {
+        &quot;context&quot;: &quot;ProjectSearchBar &gt; Editor&quot;,
+        &quot;bindings&quot;: {
+            &quot;alt-c&quot;: &quot;search::ToggleCaseSensitive&quot;,
+            &quot;alt-w&quot;: &quot;search::ToggleWholeWord&quot;,
+            &quot;alt-r&quot;: &quot;search::ToggleRegex&quot;,
+            &quot;ctrl-enter&quot;: &quot;editor::OpenExcerptsSplit&quot;,
+        },
+    },
+    // Project search results
+    {
+        &quot;context&quot;: &quot;ProjectSearchView &gt; Editor &amp;&amp; mode == full&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-enter&quot;: &quot;editor::OpenExcerptsSplit&quot;,
+        },
+    },
+    // Open file dialog
+    {
+        &quot;context&quot;: &quot;FileFinder || (FileFinder &gt; Picker &gt; Editor)&quot;,
+        &quot;bindings&quot;: {
+            &quot;ctrl-enter&quot;: &quot;pane::SplitRight&quot;,
+            &quot;ctrl-p&quot;: &quot;file_finder::Toggle&quot;,
+        },
+    },
+]</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

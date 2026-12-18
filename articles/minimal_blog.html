@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The smallest useful blog setup.
+Markdown files turned into pages by Pandoc and one Python script, with
+no theme and no framework.">
+<title>A minimal static blog</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="A minimal static blog">
+<meta property="og:description" content="The smallest useful blog setup. Markdown files turned into pages by Pandoc and one Python script, with no theme and no framework.">
+<meta property="og:url" content="https://theyordanos.github.io/articles/minimal_blog.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/article_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/articles/minimal_blog.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>A minimal static blog</h1>
+<p class="description">The smallest useful blog setup. Markdown files
+turned into pages by Pandoc and one Python script, with no theme and no
+framework.</p>
+<p class="meta"><time datetime="2026-11-14">2026-11-14</time></p>
+
+</header>
+
+
+
+<nav id="TOC" role="doc-toc" aria-label="Table of contents">
+<p class="toc-title">Contents</p>
+<ul>
+<li><a href="#the-files" id="toc-the-files">The files <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#an-article" id="toc-an-article">An article <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#the-index-page" id="toc-the-index-page">The index page
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#the-build-script" id="toc-the-build-script">The build
+script <span class="anchor-mark">#</span></a></li>
+<li><a href="#the-stylesheet" id="toc-the-stylesheet">The stylesheet
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#sidenotes" id="toc-sidenotes">Sidenotes <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#download-source" id="toc-download-source">Download Source
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#growing-it" id="toc-growing-it">Growing it <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#cheatsheet" id="toc-cheatsheet">Cheatsheet <span
+class="anchor-mark">#</span></a>
+<ul>
+<li><a href="#front-matter" id="toc-front-matter">Front matter <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#inline" id="toc-inline">Inline <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#headings" id="toc-headings">Headings <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#paragraphs-and-line-breaks"
+id="toc-paragraphs-and-line-breaks">Paragraphs and line breaks <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#lists" id="toc-lists">Lists <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#quotes-and-rules" id="toc-quotes-and-rules">Quotes and
+rules <span class="anchor-mark">#</span></a></li>
+<li><a href="#code" id="toc-code">Code <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#tables" id="toc-tables">Tables <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#images-and-media" id="toc-images-and-media">Images and
+media <span class="anchor-mark">#</span></a></li>
+<li><a href="#notes" id="toc-notes">Notes <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#download-links" id="toc-download-links">Download links
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#gotchas" id="toc-gotchas">Gotchas <span
+class="anchor-mark">#</span></a></li>
+</ul></li>
+</ul>
+</nav>
+
+<p>A blog is a folder of HTML files and one page that links to them.
+Everything else is
+optional.<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">Plenty
+of good personal sites stay this close to the metal. <a
+href="https://gingerbill.org">gingerbill.org</a> is one: a plain
+single-column list of articles and little else.</span> This is the
+smallest version of the workflow this site uses. You write Markdown, run
+one command and upload the
+folder.<label for="sn-2" class="sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">Any
+static host works. <a href="https://pages.github.com">GitHub Pages</a>
+serves a repository’s files as they are, and it is where this site
+lives.</span></p>
+<h2 id="the-files">The files <a href="#the-files" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre class="text"><code>index.html     front page, with a list the script fills in
+style.css      all the styling
+build.py       the build system
+articles_md/   your Markdown, one file per article
+articles/      generated HTML, never edited by hand</code></pre>
+<p>You need <a href="https://pandoc.org/installing.html">Pandoc</a> and
+Python 3. Pandoc turns Markdown into
+HTML,<label for="sn-3" class="sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">The
+<a href="https://pandoc.org/MANUAL.html">Pandoc manual</a> is long. You
+only need a handful of flags from it.</span> and Python does the
+rest.</p>
+<h2 id="an-article">An article <a href="#an-article" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>A Markdown file with a small header on top:</p>
+<pre class="markdown"><code>---
+title: Hello
+date: 2026-11-14
+---
+
+Some text, a [link](https://example.com) and `code`.</code></pre>
+<ul>
+<li>The filename is the URL: <code>articles_md/hello.md</code> becomes
+<code>articles/hello.html</code>.</li>
+<li><code>date</code> is <code>YYYY-MM-DD</code>. The list is sorted by
+it, newest first.</li>
+<li><code>draft: true</code> keeps an article out of the build.</li>
+</ul>
+<h2 id="the-index-page">The index page <a href="#the-index-page"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>An ordinary page with two comment lines where the list goes:</p>
+<pre class="html"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;My blog&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My blog&lt;/h1&gt;
+    &lt;ul&gt;
+        &lt;!-- ARTICLES:START --&gt;
+        &lt;!-- ARTICLES:END --&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h2 id="the-build-script">The build script <a href="#the-build-script"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre class="python"><code>import html, re, subprocess
+from pathlib import Path
+
+def front_matter(text):
+    m = re.match(r&quot;---\n(.*?)\n---&quot;, text, re.S)
+    lines = m.group(1).splitlines() if m else []
+    return {k.strip(): v.strip().strip(&quot;\&quot;&#39;&quot;)
+        for k, v in (line.split(&quot;:&quot;, 1) for line in lines if &quot;:&quot; in line)}
+
+Path(&quot;articles&quot;).mkdir(exist_ok=True)
+posts = []
+for md in sorted(Path(&quot;articles_md&quot;).glob(&quot;*.md&quot;)):
+    meta = front_matter(md.read_text(encoding=&quot;utf-8&quot;))
+    if meta.get(&quot;draft&quot;) == &quot;true&quot;:
+        continue
+    subprocess.run([&quot;pandoc&quot;, str(md), &quot;--standalone&quot;, &quot;--css&quot;, &quot;../style.css&quot;,
+        &quot;-o&quot;, f&quot;articles/{md.stem}.html&quot;], check=True)
+    posts.append((meta.get(&quot;date&quot;, &quot;&quot;), md.stem, meta.get(&quot;title&quot;, md.stem)))
+
+posts.sort(reverse=True)
+items = &quot;\n&quot;.join(
+    f&#39;\t\t&lt;li&gt;{d} &lt;a href=&quot;articles/{slug}.html&quot;&gt;{html.escape(t)}&lt;/a&gt;&lt;/li&gt;&#39;
+    for d, slug, t in posts)
+
+index = Path(&quot;index.html&quot;)
+page = index.read_text(encoding=&quot;utf-8&quot;)
+page = re.sub(r&quot;(&lt;!-- ARTICLES:START --&gt;).*(&lt;!-- ARTICLES:END --&gt;)&quot;,
+    lambda m: f&quot;{m[1]}\n{items}\n\t\t{m[2]}&quot;, page, flags=re.S)
+index.write_text(page, encoding=&quot;utf-8&quot;)</code></pre>
+<p>Run <code>python build.py</code> from the folder that holds
+<code>index.html</code>. It calls Pandoc once per article, then rewrites
+everything between the two comments. <code>--standalone</code> makes a
+complete page and <code>--css</code> links your stylesheet. The path is
+<code>../style.css</code> because articles live one folder down.</p>
+<h2 id="the-stylesheet">The stylesheet <a href="#the-stylesheet"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre class="css"><code>body {
+    max-width: 40rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font: 1.1rem/1.6 system-ui, sans-serif;
+}
+pre { overflow-x: auto; padding: 1rem; background: #f4f4f4; }
+img { max-width: 100%; }</code></pre>
+<p>That is all a page needs. Pandoc colors fenced code by itself, and
+because <code>--css</code> is given it leaves out its own page styles,
+so this file is in charge.</p>
+<h2 id="sidenotes">Sidenotes <a href="#sidenotes" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Footnotes at the bottom of a page pull you away from the text.
+Sidenotes put the note next to it
+instead.<label for="sn-4" class="sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle"><span class="sidenote">This
+is the idea behind <a
+href="https://edwardtufte.github.io/tufte-css/">Tufte CSS</a>, a
+stylesheet that imitates Edward Tufte’s books and handouts. <a
+href="https://github.com/jez/tufte-pandoc-css">tufte-pandoc-css</a> is a
+ready-made way to use it with Pandoc.</span> Pandoc has no option for
+them, but a short Lua filter does the
+job.<label for="sn-5" class="sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle"><span class="sidenote">Pandoc
+runs <a href="https://pandoc.org/lua-filters.html">Lua filters</a> on
+the parsed document. Lua is built in, so there is nothing extra to
+install.</span> Save this as <code>sidenotes.lua</code>:</p>
+<pre class="lua"><code>local n = 0
+
+function Note(note)
+    n = n + 1
+    local id = &quot;sn-&quot; .. n
+    local out = {
+        pandoc.RawInline(&quot;html&quot;,
+            &#39;&lt;label for=&quot;&#39; .. id .. &#39;&quot; class=&quot;sidenote-number&quot;&gt;&lt;/label&gt;&#39; ..
+            &#39;&lt;input type=&quot;checkbox&quot; id=&quot;&#39; .. id .. &#39;&quot; class=&quot;margin-toggle&quot;&gt;&#39; ..
+            &#39;&lt;span class=&quot;sidenote&quot;&gt;&#39;)
+    }
+    for _, inline in ipairs(pandoc.utils.blocks_to_inlines(note.content)) do
+        table.insert(out, inline)
+    end
+    table.insert(out, pandoc.RawInline(&quot;html&quot;, &quot;&lt;/span&gt;&quot;))
+    return out
+end</code></pre>
+<p>Add <code>"--lua-filter", "sidenotes.lua"</code> to the Pandoc
+arguments in <code>build.py</code>, and this to
+<code>style.css</code>:</p>
+<pre class="css"><code>body { counter-reset: sn; }
+.sidenote-number { counter-increment: sn; }
+.sidenote-number::after, .sidenote::before { font-size: .75em; vertical-align: super; }
+.sidenote-number::after { content: counter(sn); }
+.sidenote::before { content: counter(sn) &quot; &quot;; }
+.sidenote { font-size: .85em; }
+.margin-toggle { display: none; }
+
+@media (min-width: 72rem) {   /* wide enough for a margin */
+    .sidenote { float: right; clear: right; width: 14rem; margin-right: -16rem; }
+}
+@media (max-width: 71.99rem) {   /* too narrow: tap the number instead */
+    .sidenote { display: none; }
+    .margin-toggle:checked + .sidenote { display: block; margin: .5rem 0 1rem 1rem; }
+}</code></pre>
+<p>Now write footnotes in Markdown as usual. The inline form is the
+easiest:</p>
+<pre class="markdown"><code>A sentence with a note.^[The note sits right here in the source.]</code></pre>
+<h2 id="download-source">Download Source <a href="#download-source"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Here is a <a href="../res/articles/minimal_blog/minimal_blog.zip">zip
+file (3.7 KB)</a> for you to download and checkout.</p>
+<h2 id="growing-it">Growing it <a href="#growing-it" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Later, in rough order of usefulness: skip articles whose Markdown has
+not changed, give Pandoc your own HTML with <code>--template</code>, add
+an archive page, write an RSS feed. Each is a few lines. The cheatsheet
+below lists the Markdown that Pandoc understands.</p>
+<h2 id="cheatsheet">Cheatsheet <a href="#cheatsheet" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre class="text"><code>python build.py     build every article and update the list</code></pre>
+<h3 id="front-matter">Front matter <a href="#front-matter"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="yaml"><code>---
+title: Chess in Odin
+date: 2026-09-12
+draft: true
+---</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;">Page title, the <code>&lt;h1&gt;</code>,
+and the entry in the list.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;"><code>YYYY-MM-DD</code>. The list is
+sorted newest first.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>draft</code></td>
+<td style="text-align: left;">Optional. <code>true</code> skips the
+article.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inline">Inline <a href="#inline" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Write</th>
+<th style="text-align: left;">Get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>*italic*</code></td>
+<td style="text-align: left;"><em>italic</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>**bold**</code></td>
+<td style="text-align: left;"><strong>bold</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>***bold italic***</code></td>
+<td style="text-align: left;"><strong><em>bold italic</em></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>~~strike~~</code></td>
+<td style="text-align: left;"><del>strike</del></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>H~2~O</code></td>
+<td style="text-align: left;">H<sub>2</sub>O</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>E = mc^2^</code></td>
+<td style="text-align: left;">E = mc<sup>2</sup></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>`code`</code></td>
+<td style="text-align: left;"><code>code</code></td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>[text](https://example.com)</code></td>
+<td style="text-align: left;"><a
+href="https://example.com">text</a></td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>&lt;https://example.com&gt;</code></td>
+<td style="text-align: left;"><a href="https://example.com"
+class="uri">https://example.com</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[jump](#headings)</code></td>
+<td style="text-align: left;"><a href="#headings">jump</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\*not italic\*</code></td>
+<td style="text-align: left;">*not italic*</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>"quotes" -- en --- em ...</code></td>
+<td style="text-align: left;">“quotes” – en — em …</td>
+</tr>
+</tbody>
+</table>
+<p>Sub and superscript can’t contain spaces. Escape them as
+<code>H~2\ O~</code> if you must.</p>
+<h3 id="headings">Headings <a href="#headings" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="markdown"><code>## Section
+### Subsection
+#### Level 4</code></pre>
+<ul>
+<li>Start at <code>##</code>. The title already is the
+<code>&lt;h1&gt;</code>.</li>
+<li>Every heading gets an id from its text: <code>## Some Title</code>
+is linkable as <code>#some-title</code>.</li>
+</ul>
+<h3 id="paragraphs-and-line-breaks">Paragraphs and line breaks <a
+href="#paragraphs-and-line-breaks" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="markdown"><code>A blank line starts a new paragraph.
+
+A backslash at the end of a line\
+forces a line break.</code></pre>
+<h3 id="lists">Lists <a href="#lists" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>A blank line is required before a list. Nest with four spaces.</p>
+<pre class="markdown"><code>- item
+- item
+    - nested</code></pre>
+<p>Result:</p>
+<ul>
+<li>item</li>
+<li>item
+<ul>
+<li>nested</li>
+</ul></li>
+</ul>
+<pre class="markdown"><code>3. starts at 3
+4. renumbers itself</code></pre>
+<p>Result:</p>
+<ol start="3" type="1">
+<li>starts at 3</li>
+<li>renumbers itself</li>
+</ol>
+<pre class="markdown"><code>- [x] done
+- [ ] todo</code></pre>
+<p>Result:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />done</label></li>
+<li><label><input type="checkbox" />todo</label></li>
+</ul>
+<pre class="markdown"><code>Term
+:   Definition</code></pre>
+<p>Result:</p>
+<dl>
+<dt>Term</dt>
+<dd>
+Definition
+</dd>
+</dl>
+<h3 id="quotes-and-rules">Quotes and rules <a href="#quotes-and-rules"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="markdown"><code>&gt; Quote text.
+&gt;
+&gt; — Attribution</code></pre>
+<p>Result:</p>
+<blockquote>
+<p>Quote text.</p>
+<p>— Attribution</p>
+</blockquote>
+<pre class="markdown"><code>| line one
+| line two</code></pre>
+<p>Result (a line block keeps its line breaks, good for addresses and
+poems):</p>
+<div class="line-block">line one<br />
+line two</div>
+<p>A horizontal rule is <code>---</code> on its own line with a blank
+line on each side.</p>
+<h3 id="code">Code <a href="#code" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>Fence with three backticks and add the language after the opening
+fence. Use four backticks to show a fence inside a block.</p>
+<pre class="markdown"><code>```odin
+main :: proc() {
+    fmt.println(&quot;Hellope!&quot;)
+}
+```</code></pre>
+<p>Result:</p>
+<pre class="odin"><code>package main
+
+import &quot;core:fmt&quot;
+
+main :: proc() {
+    fmt.println(&quot;Hellope!&quot;)
+}</code></pre>
+<ul>
+<li>Names that work include <code>odin</code>, <code>javascript</code>,
+<code>typescript</code>, <code>python</code>, <code>c</code>,
+<code>cpp</code>, <code>rust</code>, <code>go</code>, <code>java</code>,
+<code>lua</code>, <code>bash</code>, <code>html</code>,
+<code>css</code>, <code>json</code>, <code>yaml</code> and
+<code>markdown</code>.</li>
+<li>Full list: <code>pandoc --list-highlight-languages</code>.</li>
+<li>No language, or an unknown one, gives plain text.</li>
+<li>Inline code is single backticks. To put a backtick inside it, wrap
+it in double backticks with a space on each side.</li>
+</ul>
+<h3 id="tables">Tables <a href="#tables" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="markdown"><code>| Left | Right | Center |
+|:-----|------:|:------:|
+| a    |     1 |   x    |
+| b    |    22 |   y    |</code></pre>
+<p>Result:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Left</th>
+<th style="text-align: right;">Right</th>
+<th style="text-align: center;">Center</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">x</td>
+</tr>
+<tr>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: center;">y</td>
+</tr>
+</tbody>
+</table>
+<p>The colons in the divider row set alignment.</p>
+<h3 id="images-and-media">Images and media <a href="#images-and-media"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>Paths are relative to the built page in <code>articles/</code>, so a
+file in <code>res/</code> is <code>../res/</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Write</th>
+<th style="text-align: left;">Get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>![Caption](../res/a.png)</code></td>
+<td style="text-align: left;">Figure. The alt text becomes the
+caption.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>![Alt](../res/a.png)\</code></td>
+<td style="text-align: left;">Plain image. The trailing backslash stops
+the figure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>![](../res/a.mp4)</code></td>
+<td style="text-align: left;">Video player.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>![](../res/a.mp3)</code></td>
+<td style="text-align: left;">Audio player.</td>
+</tr>
+</tbody>
+</table>
+<p>Images are shrunk to the page width by the <code>img</code> rule in
+<code>style.css</code>.</p>
+<h3 id="notes">Notes <a href="#notes" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>With the filter above, footnotes become sidenotes, so write them as
+ordinary footnotes. Either form works:</p>
+<pre class="markdown"><code>Text with a note.[^1]
+
+[^1]: The note. It can sit anywhere in the file.
+
+Or write the note right in the sentence.^[Like this.]</code></pre>
+<p>Result: Text with a
+note.<label for="sn-6" class="sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle"><span class="sidenote">On
+a wide screen this sits in the right margin. On a narrow one, tap the
+number to show it.</span> Or write the note right in the
+sentence.<label for="sn-7" class="sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle"><span class="sidenote">Like
+this.</span></p>
+<ul>
+<li>Notes are numbered in the order they appear.</li>
+<li>A note with several paragraphs is joined into one block, so keep
+them short.</li>
+</ul>
+<h3 id="download-links">Download links <a href="#download-links"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>A browser downloads any file it can’t display. So you can use just
+normal markdown links.</p>
+<pre class="markdown"><code>[Download something.zip (2.3 MB)](files/something.zip)</code></pre>
+<p>But for files the browser would open instead. A PDF, image or text
+file opens in the tab rather than saving. Pandoc can add the HTML
+download attribute with a key and a value:</p>
+<pre class="markdown"><code>[Download the notes](files/notes.pdf){download=&quot;notes.pdf&quot;}</code></pre>
+<p>A bare <code>{download}</code> doesn’t work, because Pandoc prints it
+as literal text after the link. You always need
+<code>download="name"</code>.</p>
+<h3 id="gotchas">Gotchas <a href="#gotchas" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<ul>
+<li>A title containing a colon must be quoted:
+<code>title: "Chess: a story"</code>.</li>
+<li>Put a blank line before lists, quotes, tables and code fences, or
+they render as plain text.</li>
+<li>Escape special characters with a backslash: <code>\*</code>,
+<code>\_</code>, <code>\#</code>, <code>\|</code>.</li>
+<li>Two <code>$</code> in one paragraph can be read as math. Write
+<code>\$</code> for a literal dollar sign.</li>
+<li>Straight quotes, <code>--</code> and <code>...</code> are converted
+to curly quotes, dashes and an ellipsis. Escape with a backslash to keep
+them literal.</li>
+</ul>
+
+
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

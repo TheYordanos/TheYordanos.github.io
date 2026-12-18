@@ -1,0 +1,124 @@
+# Halogen for Helix, converted from the Focus editor theme
+
+# Syntax highlighting
+"attribute" = "red"
+"type" = "blue"
+"type.enum.variant" = "text"
+"constructor" = "blue"
+"constant" = "green"
+"constant.builtin" = "green"
+"constant.character" = "yellow"
+"constant.character.escape" = "orange"
+"constant.numeric" = "pink"
+"string" = "yellow"
+"string.regexp" = "orange"
+"string.special" = "orange"
+"comment" = "comment"
+"comment.block" = "comment_light"
+"comment.block.documentation" = "comment_light"
+"comment.line.documentation" = "comment_light"
+"variable" = "text"
+"variable.parameter" = "text"
+"variable.builtin" = "pink"
+"variable.other.member" = "text"
+"label" = "peach"
+"punctuation" = "text"
+"operator" = "white"
+"keyword" = "green"
+"keyword.operator" = "white"
+"keyword.directive" = "red"
+"keyword.storage.modifier" = "red"
+"function" = "blue"
+"function.builtin" = "peach"
+"function.macro" = "peach"
+"tag" = "blue"
+"namespace" = "blue"
+"special" = "orange"
+
+"markup.heading" = "peach"
+"markup.heading.1" = "red"
+"markup.list" = "green"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.link.url" = { fg = "yellow", modifiers = ["underlined"] }
+"markup.link.text" = "blue"
+"markup.raw" = { fg = "yellow", bg = "heredoc" }
+"markup.quote" = "comment_light"
+
+"diff.plus" = "added"
+"diff.minus" = "removed"
+"diff.delta" = "amber"
+
+# User interface
+"ui.background" = { fg = "text", bg = "background" }
+"ui.linenr" = "neutral"
+"ui.linenr.selected" = "text"
+"ui.statusline" = { fg = "text", bg = "raised" }
+"ui.statusline.inactive" = { fg = "dim", bg = "panel" }
+"ui.statusline.normal" = { fg = "background", bg = "text", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "background", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "background", bg = "pink", modifiers = ["bold"] }
+"ui.popup" = { fg = "text", bg = "panel" }
+"ui.info" = { fg = "text", bg = "panel" }
+"ui.help" = { fg = "text", bg = "panel" }
+"ui.window" = "raised"
+"ui.bufferline" = { fg = "dim", bg = "panel" }
+"ui.bufferline.active" = { fg = "text", bg = "raised" }
+"ui.bufferline.background" = { bg = "background" }
+"ui.text" = "text"
+"ui.text.focus" = { fg = "white", bg = "highlight", modifiers = ["bold"] }
+"ui.text.inactive" = "neutral"
+"ui.text.directory" = "blue"
+"ui.virtual" = "neutral"
+"ui.virtual.ruler" = { bg = "raised" }
+"ui.virtual.whitespace" = "muted"
+"ui.virtual.indent-guide" = "highlight"
+"ui.virtual.inlay-hint" = "comment"
+"ui.virtual.jump-label" = { fg = "amber", modifiers = ["bold"] }
+"ui.selection" = { bg = "selection" }
+"ui.cursor" = { fg = "background", bg = "dim" }
+"ui.cursor.primary" = { fg = "background", bg = "text" }
+"ui.cursor.match" = { bg = "highlight", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "heredoc" }
+"ui.highlight" = { bg = "search" }
+"ui.menu" = { fg = "text", bg = "panel" }
+"ui.menu.selected" = { fg = "white", bg = "selection" }
+
+"diagnostic.error" = { underline = { color = "error", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "warning", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "dotted" } }
+"diagnostic.hint" = { underline = { color = "dim", style = "dotted" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"error" = "error"
+"warning" = "warning"
+"info" = "blue"
+"hint" = "dim"
+
+[palette]
+background = "#181818"
+text = "#bfc9db"
+white = "#ffffff"
+dim = "#87919d"
+neutral = "#4c4c4c"
+comment = "#536371"
+comment_light = "#87919d"
+blue = "#6e8eb8"
+green = "#3aa982"
+yellow = "#d4bc7d"
+pink = "#d699b5"
+red = "#e67d74"
+peach = "#e0ad82"
+orange = "#d89b75"
+error = "#ff0000"
+warning = "#e4d97d"
+amber = "#f8ad34"
+panel = "#202020"
+raised = "#383838"
+heredoc = "#101010"
+selection = "#3d3f43"
+highlight = "#3a383a"
+search = "#8e772e"
+muted = "#3b4450"
+added = "#33b333"
+removed = "#e64d4d"
+delta = "#986032"

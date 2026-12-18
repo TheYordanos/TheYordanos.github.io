@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="One algorithm with a dial, where the
+way you pick the next room decides what kind of maze you get">
+<title>Growing Tree Algorithm</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Growing Tree Algorithm">
+<meta property="og:description" content="One algorithm with a dial, where the way you pick the next room decides what kind of maze you get">
+<meta property="og:url" content="https://theyordanos.github.io/articles/growing_tree.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/articles/maze_generation/growing_tree.gif">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/articles/growing_tree.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Growing Tree Algorithm</h1>
+<p class="description">One algorithm with a dial, where the way you pick
+the next room decides what kind of maze you get</p>
+<p class="meta"><time datetime="2026-11-19">2026-11-19</time></p>
+<p class="source"><span class="source-label">Source</span><a href="https://codeberg.org/yordanos/mazes" rel="noopener">codeberg.org/yordanos/mazes</a></p>
+</header>
+
+<nav class="series" aria-label="Series"><p class="series-title">Series: Maze Generation</p><ol><li value="0"><a href="all_in_one_maze_generation.html">All-in-One Maze Generation</a></li><li value="1"><a href="maze_generation.html">Maze Generation Algorithms Introduction</a></li><li value="2"><a href="recursive_backtracker.html">Recursive Backtracker</a></li><li value="3"><a href="kruskals.html">Kruskal&#x27;s Algorithm</a></li><li value="4"><a href="prims.html">Prim&#x27;s Algorithm</a></li><li value="5"><a href="aldous_broder.html">Aldous-Broder Algorithm</a></li><li value="6"><a href="wilsons.html">Wilson&#x27;s Algorithm</a></li><li value="7"><a href="hunt_and_kill.html">Hunt and Kill Algorithm</a></li><li value="8" aria-current="page">Growing Tree Algorithm</li><li value="9"><a href="growing_forest.html">Growing Forest Algorithm</a></li><li value="10"><a href="ellers.html">Eller&#x27;s Algorithm</a></li><li value="11"><a href="recursive_division.html">Recursive Division Algorithm</a></li><li value="12"><a href="binary_tree_maze.html">Binary Tree Algorithm</a></li><li value="13"><a href="sidewinder.html">Sidewinder Algorithm</a></li></ol></nav>
+
+
+<h2 id="growing-tree-algorithm">Growing Tree Algorithm <a
+href="#growing-tree-algorithm" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Growing Tree keeps a list of <em>active</em> rooms, the ones that
+might still have unvisited neighbours. Pick a room from the list. If it
+has an unvisited neighbour, knock down the wall to it, open that room,
+and add it to the list. If it doesn’t, remove it, because it’s finished.
+Repeat until the list is empty.</p>
+<p>Everything interesting is in <em>how</em> you pick. Always take the
+newest room, and you get the Recursive Backtracker: the list is the
+stack, and removing a finished room is the backtrack. Take a random
+room, and the maze grows outward in a blob, much like Prim’s. Mix the
+two, and you get mazes somewhere in between.
+<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote"><code>ordered_remove</code>
+keeps the list in order, which “newest” depends on. Prim’s could use
+<code>unordered_remove</code> because it never cared about
+order.</span></p>
+<figure>
+<img src="../res/articles/maze_generation/growing_tree.gif"
+alt="Growing Tree Algorithm" />
+<figcaption aria-hidden="true">Growing Tree Algorithm</figcaption>
+</figure>
+<h3 id="pseudocode">Pseudocode <a href="#pseudocode" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre><code>active = [a random room]; mark it visited
+
+while active is not empty:
+    room = pick one from active
+    if room has an unvisited neighbour:
+        next = a random unvisited neighbour
+        knock out the wall between room and next
+        mark next visited
+        add next to active
+    else:
+        remove room from active</code></pre>
+<h3 id="solution">Solution <a href="#solution" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>This uses the <code>random_dir</code> helper from the Hunt and Kill
+article.</p>
+<pre class="odin"><code>Strategy :: enum { NEWEST, RANDOM, MIXED }
+
+pick :: proc(strategy: Strategy, count: int) -&gt; int {
+    switch strategy {
+    case .NEWEST:
+        return count - 1
+    case .RANDOM:
+        return rand.int_max(count)
+    case .MIXED:
+        // half the time the newest, half the time a random one
+        if rand.float32() &lt; 0.5 do return count - 1
+        return rand.int_max(count)
+    }
+
+    return 0
+}
+
+growing_tree :: proc(maze: ^[COLS][ROWS]Cell, first: [2]i32, strategy: Strategy) {
+    active: [dynamic][2]i32
+    defer delete(active)
+
+    maze[first.x][first.y] = .PATH
+    append(&amp;active, first)
+
+    for len(active) &gt; 0 {
+        i := pick(strategy, len(active))
+        room := active[i]
+
+        dir, ok := random_dir(maze, room, .WALL)
+        if !ok {
+            // no unvisited neighbours: this room is finished
+            ordered_remove(&amp;active, i)
+            continue
+        }
+
+        wall, next := room + dir, room + 2 * dir
+        maze[wall.x][wall.y] = .PATH
+        maze[next.x][next.y] = .PATH
+
+        append(&amp;active, next)
+    }
+}
+
+generate :: proc(maze: ^[COLS][ROWS]Cell) {
+    growing_tree(maze, random_room(), .MIXED) // try .NEWEST and .RANDOM too
+}</code></pre>
+<p>Run it, press space a few times, and you’ll get a new maze each
+time.</p>
+<pre><code>odin run .</code></pre>
+
+<nav class="series-pager" aria-label="Series navigation"><a class="prev" rel="prev" href="hunt_and_kill.html"><span class="pager-label">Previous</span><span class="pager-title">Hunt and Kill Algorithm</span></a><a class="next" rel="next" href="growing_forest.html"><span class="pager-label">Next</span><span class="pager-title">Growing Forest Algorithm</span></a></nav>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

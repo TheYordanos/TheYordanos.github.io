@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Vim and Neovim Config</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Vim and Neovim Config">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/vim_and_neovim_config.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/vim_and_neovim_config.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Vim and Neovim Config</h1>
+
+<p class="meta"><span><time datetime="2026-11-23">2026-11-23</time></span><span>2 files</span></p>
+
+</header>
+
+<nav class="gist-files" aria-label="Files"><span class="gist-files-label">Files</span><a href="#file-vimrc">_vimrc</a><a href="#file-init-lua">init.lua</a></nav>
+
+<figure class="gist-file" id="file-vimrc"><figcaption><span class="gist-name">_vimrc</span><a class="gist-btn" href="raw/vim_and_neovim_config/_vimrc.txt">Raw</a></figcaption>
+<pre><code>&quot; =============================================================================
+&quot; GENERAL SETTINGS
+&quot; =============================================================================
+set nocompatible
+syntax on
+filetype on
+set termguicolors
+colorscheme slate
+
+set encoding=UTF-8
+set fileencoding=utf-8
+set updatetime=250
+set timeoutlen=400
+
+set undofile
+set undodir=~/.vim/undodir
+
+set number
+set relativenumber
+set numberwidth=4
+set signcolumn=yes
+
+set nocursorline
+set scrolloff=8
+set sidescrolloff=8
+set wrap nowrap
+set breakindent
+set whichwrap+=&lt;,&gt;,[,],h,l
+
+set mouse=a
+set belloff=all
+set showmatch
+set showcmd
+set showmode
+set cmdheight=1
+set showtabline=2
+set laststatus=2
+set shortmess+=c
+
+set statusline=%f%=%l/%L
+
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+
+set wildmenu
+set wildmode=longest:full,full
+set wildignorecase
+set wildignore=*.docx,*.jpg,*.png,*.gif,*.pdf,*.pyc,*.exe,*.flv,*.img,*.xlsx
+set completeopt=menuone,noselect
+set pumheight=10
+
+set autoindent
+set smartindent
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+
+set backspace=indent,eol,start
+set iskeyword+=-
+
+set nobackup
+set nowritebackup
+set noswapfile
+set confirm
+set path+=**
+
+set splitbelow
+set splitright
+
+&quot; Netrw (File Explorer)
+let g:netrw_banner=0
+let g:netrw_liststyle=3
+let g:netrw_showhide=1
+let g:netrw_winsize=20
+let g:netrw_fastbrowse = 0
+let g:netrw_keepdir = 0
+
+&quot; =============================================================================
+&quot; KEYMAPS
+&quot; =============================================================================
+let mapleader = &quot; &quot;
+let maplocalleader = &quot; &quot;
+
+&quot; General Shortcuts
+nnoremap &lt;Space&gt; &lt;Nop&gt;
+vnoremap &lt;Space&gt; &lt;Nop&gt;
+noremap ; :
+nnoremap &lt;Esc&gt; :noh&lt;CR&gt;
+
+nnoremap &lt;C-s&gt; :w&lt;CR&gt;
+nnoremap &lt;leader&gt;s :w&lt;CR&gt;
+nnoremap &lt;C-q&gt; :q&lt;CR&gt;
+nnoremap &lt;leader&gt;a ggVG
+
+&quot; Navigation &amp; Movement
+nnoremap &lt;expr&gt; k v:count == 0 ? &#39;gk&#39; : &#39;k&#39;
+nnoremap &lt;expr&gt; j v:count == 0 ? &#39;gj&#39; : &#39;j&#39;
+noremap &lt;C-k&gt; {
+noremap &lt;C-j&gt; }
+nnoremap &lt;C-d&gt; &lt;C-d&gt;zz        &quot; Scroll and center
+nnoremap &lt;C-u&gt; &lt;C-u&gt;zz
+nnoremap n nzzzv              &quot; Search and center
+nnoremap N Nzzzv
+
+nnoremap &lt;leader&gt;v &lt;C-w&gt;v     &quot; Vertical split
+nnoremap &lt;leader&gt;h &lt;C-w&gt;s     &quot; Horizontal split
+nnoremap &lt;leader&gt;se &lt;C-w&gt;=    &quot; Equalize splits
+nnoremap &lt;leader&gt;q :close&lt;CR&gt; &quot; Close current split
+
+nnoremap &lt;A-k&gt; :wincmd k&lt;CR&gt;
+nnoremap &lt;A-j&gt; :wincmd j&lt;CR&gt;
+nnoremap &lt;A-h&gt; :wincmd h&lt;CR&gt;
+nnoremap &lt;A-l&gt; :wincmd l&lt;CR&gt;
+
+nnoremap &lt;Up&gt; :resize -2&lt;CR&gt;
+nnoremap &lt;Down&gt; :resize +2&lt;CR&gt;
+nnoremap &lt;Left&gt; :vertical resize -2&lt;CR&gt;
+nnoremap &lt;Right&gt; :vertical resize +2&lt;CR&gt;
+
+nnoremap &lt;leader&gt;n :tabnew&lt;CR&gt;
+nnoremap &lt;leader&gt;x :tabclose&lt;CR&gt;
+nnoremap &lt;TAB&gt; :tabn&lt;CR&gt;
+nnoremap &lt;S-TAB&gt; :tabp&lt;CR&gt;
+
+nnoremap x &quot;_x
+nnoremap &lt;leader&gt;+ &lt;C-a&gt;
+nnoremap &lt;leader&gt;- &lt;C-x&gt;
+nnoremap &lt;leader&gt;lw :set wrap!&lt;CR&gt;
+
+&quot; Mode Tweaks
+vnoremap &lt; &lt;gv
+vnoremap &gt; &gt;gv
+vnoremap p &quot;_dP
+vnoremap fj &lt;ESC&gt;
+vnoremap jf &lt;ESC&gt;
+
+inoremap /* /**/&lt;left&gt;&lt;left&gt;
+inoremap fj &lt;ESC&gt;
+inoremap jf &lt;ESC&gt;
+
+&quot; Clipboard
+noremap &lt;leader&gt;y &quot;+y
+noremap &lt;leader&gt;p &quot;+p
+noremap &lt;leader&gt;P &quot;+P
+
+&quot; File Explorer &amp; Terminal
+noremap &lt;silent&gt; &lt;leader&gt;e :Lex&lt;CR&gt;
+noremap &lt;leader&gt;o :Explore&lt;CR&gt;
+noremap &lt;a-`&gt; :ter&lt;CR&gt;
+tnoremap &lt;a-`&gt; exit&lt;CR&gt;
+tnoremap &lt;c-i&gt; &lt;c-w&gt;&lt;s-n&gt;
+tnoremap &lt;Esc&gt; &lt;C-\&gt;&lt;C-n&gt;
+
+&quot; Quick file find
+nnoremap &lt;leader&gt;ff :find *
+nnoremap &lt;leader&gt;fs :sfind *
+nnoremap &lt;leader&gt;fv :vert sfind *</code></pre>
+</figure>
+<figure class="gist-file" id="file-init-lua"><figcaption><span class="gist-name">init.lua</span><a class="gist-btn" href="raw/vim_and_neovim_config/init.lua.txt">Raw</a></figcaption>
+<pre class="lua"><code>-- =============================================================================
+-- GENERAL SETTINGS
+-- =============================================================================
+
+vim.opt.encoding = &quot;utf-8&quot;
+vim.opt.fileencoding = &quot;utf-8&quot;
+
+vim.cmd(&quot;syntax on&quot;)
+vim.cmd(&quot;filetype on&quot;)
+vim.opt.termguicolors = true
+vim.cmd(&quot;colorscheme slate&quot;)
+
+vim.opt.updatetime = 250
+vim.opt.timeoutlen = 400
+
+vim.opt.undofile = true
+vim.opt.undodir = vim.fn.expand(&quot;~/.vim/undodir&quot;)
+vim.fn.mkdir(vim.fn.expand(&quot;~/.vim/undodir&quot;), &quot;p&quot;)
+
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.numberwidth = 4
+vim.opt.signcolumn = &quot;yes&quot;
+
+vim.opt.cursorline = false
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+vim.opt.wrap = false
+vim.opt.breakindent = true
+vim.opt.whichwrap:append(&quot;&lt;,&gt;,[,],h,l&quot;)
+
+vim.opt.mouse = &quot;a&quot;
+vim.opt.belloff = &quot;all&quot;
+vim.opt.showmatch = true
+vim.opt.showcmd = true
+vim.opt.showmode = true
+vim.opt.cmdheight = 1
+vim.opt.showtabline = 2
+vim.opt.laststatus = 2
+vim.opt.shortmess:append(&quot;c&quot;)
+
+vim.opt.statusline = &quot;%f%=%l/%L&quot;
+
+vim.opt.incsearch = true
+vim.opt.hlsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+vim.opt.wildmenu = true
+vim.opt.wildmode = { &quot;longest:full&quot;, &quot;full&quot; }
+vim.opt.wildignorecase = true
+vim.opt.wildignore = {
+  &quot;*.docx&quot;,
+  &quot;*.jpg&quot;,
+  &quot;*.png&quot;,
+  &quot;*.gif&quot;,
+  &quot;*.pdf&quot;,
+  &quot;*.pyc&quot;,
+  &quot;*.exe&quot;,
+  &quot;*.flv&quot;,
+  &quot;*.img&quot;,
+  &quot;*.xlsx&quot;,
+}
+vim.opt.completeopt = { &quot;menuone&quot;, &quot;noselect&quot; }
+vim.opt.pumheight = 10
+
+vim.opt.autoindent = true
+vim.opt.smartindent = true
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.backspace = { &quot;indent&quot;, &quot;eol&quot;, &quot;start&quot; }
+vim.opt.iskeyword:append(&quot;-&quot;)
+
+vim.opt.backup = false
+vim.opt.writebackup = false
+vim.opt.swapfile = false
+vim.opt.confirm = true
+vim.opt.path:append(&quot;**&quot;)
+
+vim.opt.splitbelow = true
+vim.opt.splitright = true
+
+
+-- Newtr (File Explorer)
+vim.g.netrw_banner = 0
+vim.g.netrw_liststyle = 3
+vim.g.netrw_showhide = 1
+vim.g.netrw_winsize = 20
+vim.g.netrw_fastbrowse = 0
+vim.g.netrw_keepdir = 0
+
+
+-- =============================================================================
+-- KEYMAPS
+-- =============================================================================
+
+vim.g.mapleader = &quot; &quot;
+vim.g.maplocalleader = &quot; &quot;
+
+local map = vim.keymap.set
+
+-- General shortcuts
+map({ &quot;n&quot;, &quot;v&quot; }, &quot;&lt;Space&gt;&quot;, &quot;&lt;Nop&gt;&quot;)
+map({ &quot;n&quot;, &quot;v&quot; }, &quot;;&quot;, &quot;:&quot;)
+
+map(&quot;n&quot;, &quot;&lt;Esc&gt;&quot;, &quot;&lt;cmd&gt;nohlsearch&lt;CR&gt;&quot;)
+
+map(&quot;n&quot;, &quot;&lt;C-s&gt;&quot;, &quot;&lt;cmd&gt;write&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;s&quot;, &quot;&lt;cmd&gt;write&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;C-q&gt;&quot;, &quot;&lt;cmd&gt;quit&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;a&quot;, &quot;ggVG&quot;)
+
+-- Navigation and movement
+map(&quot;n&quot;, &quot;k&quot;, function()
+  return vim.v.count == 0 and &quot;gk&quot; or &quot;k&quot;
+end, { expr = true })
+
+map(&quot;n&quot;, &quot;j&quot;, function()
+  return vim.v.count == 0 and &quot;gj&quot; or &quot;j&quot;
+end, { expr = true })
+
+map({ &quot;n&quot;, &quot;v&quot;, &quot;o&quot; }, &quot;&lt;C-k&gt;&quot;, &quot;{&quot;)
+map({ &quot;n&quot;, &quot;v&quot;, &quot;o&quot; }, &quot;&lt;C-j&gt;&quot;, &quot;}&quot;)
+
+map(&quot;n&quot;, &quot;&lt;C-d&gt;&quot;, &quot;&lt;C-d&gt;zz&quot;)
+map(&quot;n&quot;, &quot;&lt;C-u&gt;&quot;, &quot;&lt;C-u&gt;zz&quot;)
+
+map(&quot;n&quot;, &quot;n&quot;, &quot;nzzzv&quot;)
+map(&quot;n&quot;, &quot;N&quot;, &quot;Nzzzv&quot;)
+
+map(&quot;n&quot;, &quot;&lt;leader&gt;v&quot;, &quot;&lt;C-w&gt;v&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;h&quot;, &quot;&lt;C-w&gt;s&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;se&quot;, &quot;&lt;C-w&gt;=&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;q&quot;, &quot;&lt;cmd&gt;close&lt;CR&gt;&quot;)
+
+map(&quot;n&quot;, &quot;&lt;A-k&gt;&quot;, &quot;&lt;cmd&gt;wincmd k&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;A-j&gt;&quot;, &quot;&lt;cmd&gt;wincmd j&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;A-h&gt;&quot;, &quot;&lt;cmd&gt;wincmd h&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;A-l&gt;&quot;, &quot;&lt;cmd&gt;wincmd l&lt;CR&gt;&quot;)
+
+map(&quot;n&quot;, &quot;&lt;Up&gt;&quot;, &quot;&lt;cmd&gt;resize -2&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;Down&gt;&quot;, &quot;&lt;cmd&gt;resize +2&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;Left&gt;&quot;, &quot;&lt;cmd&gt;vertical resize -2&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;Right&gt;&quot;, &quot;&lt;cmd&gt;vertical resize +2&lt;CR&gt;&quot;)
+
+map(&quot;n&quot;, &quot;&lt;leader&gt;n&quot;, &quot;&lt;cmd&gt;tabnew&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;x&quot;, &quot;&lt;cmd&gt;tabclose&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;Tab&gt;&quot;, &quot;&lt;cmd&gt;tabnext&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;S-Tab&gt;&quot;, &quot;&lt;cmd&gt;tabprevious&lt;CR&gt;&quot;)
+
+map(&quot;n&quot;, &quot;x&quot;, &#39;&quot;_x&#39;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;+&quot;, &quot;&lt;C-a&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;-&quot;, &quot;&lt;C-x&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;lw&quot;, &quot;&lt;cmd&gt;set wrap!&lt;CR&gt;&quot;)
+
+map(&quot;v&quot;, &quot;&lt;&quot;, &quot;&lt;gv&quot;)
+map(&quot;v&quot;, &quot;&gt;&quot;, &quot;&gt;gv&quot;)
+map(&quot;v&quot;, &quot;p&quot;, &#39;&quot;_dP&#39;)
+map(&quot;v&quot;, &quot;fj&quot;, &quot;&lt;Esc&gt;&quot;)
+map(&quot;v&quot;, &quot;jf&quot;, &quot;&lt;Esc&gt;&quot;)
+
+-- Mode tweaks
+map(&quot;i&quot;, &quot;/*&quot;, &quot;/**/&lt;Left&gt;&lt;Left&gt;&quot;)
+map(&quot;i&quot;, &quot;fj&quot;, &quot;&lt;Esc&gt;&quot;)
+map(&quot;i&quot;, &quot;jf&quot;, &quot;&lt;Esc&gt;&quot;)
+
+map({ &quot;n&quot;, &quot;v&quot; }, &quot;&lt;leader&gt;y&quot;, &#39;&quot;+y&#39;)
+map({ &quot;n&quot;, &quot;v&quot; }, &quot;&lt;leader&gt;p&quot;, &#39;&quot;+p&#39;)
+map({ &quot;n&quot;, &quot;v&quot; }, &quot;&lt;leader&gt;P&quot;, &#39;&quot;+P&#39;)
+
+map(&quot;n&quot;, &quot;&lt;leader&gt;e&quot;, &quot;&lt;cmd&gt;Lex&lt;CR&gt;&quot;, { silent = true })
+map(&quot;n&quot;, &quot;&lt;leader&gt;o&quot;, &quot;&lt;cmd&gt;Explore&lt;CR&gt;&quot;)
+map(&quot;n&quot;, &quot;&lt;A-`&gt;&quot;, &quot;&lt;cmd&gt;terminal&lt;CR&gt;&quot;)
+
+map(&quot;t&quot;, &quot;&lt;A-`&gt;&quot;, &quot;exit&lt;CR&gt;&quot;)
+map(&quot;t&quot;, &quot;&lt;C-i&gt;&quot;, &quot;&lt;C-w&gt;&lt;S-n&gt;&quot;)
+map(&quot;t&quot;, &quot;&lt;Esc&gt;&quot;, &quot;&lt;C-\\&gt;&lt;C-n&gt;&quot;)
+
+-- Quick file finding
+map(&quot;n&quot;, &quot;&lt;leader&gt;ff&quot;, &quot;:find *&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;fs&quot;, &quot;:sfind *&quot;)
+map(&quot;n&quot;, &quot;&lt;leader&gt;fv&quot;, &quot;:vert sfind *&quot;)</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

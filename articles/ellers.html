@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Building a perfect maze one row at a
+time, remembering only the current row">
+<title>Eller’s Algorithm</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Eller&#x27;s Algorithm">
+<meta property="og:description" content="Building a perfect maze one row at a time, remembering only the current row">
+<meta property="og:url" content="https://theyordanos.github.io/articles/ellers.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/articles/maze_generation/ellers.gif">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/articles/ellers.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+<script data-goatcounter="https://yordanos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Eller’s Algorithm</h1>
+<p class="description">Building a perfect maze one row at a time,
+remembering only the current row</p>
+<p class="meta"><time datetime="2026-11-20">2026-11-20</time></p>
+<p class="source"><span class="source-label">Source</span><a href="https://codeberg.org/yordanos/mazes" rel="noopener">codeberg.org/yordanos/mazes</a></p>
+</header>
+
+<nav class="series" aria-label="Series"><p class="series-title">Series: Maze Generation</p><ol><li value="0"><a href="all_in_one_maze_generation.html">All-in-One Maze Generation</a></li><li value="1"><a href="maze_generation.html">Maze Generation Algorithms Introduction</a></li><li value="2"><a href="recursive_backtracker.html">Recursive Backtracker</a></li><li value="3"><a href="kruskals.html">Kruskal&#x27;s Algorithm</a></li><li value="4"><a href="prims.html">Prim&#x27;s Algorithm</a></li><li value="5"><a href="aldous_broder.html">Aldous-Broder Algorithm</a></li><li value="6"><a href="wilsons.html">Wilson&#x27;s Algorithm</a></li><li value="7"><a href="hunt_and_kill.html">Hunt and Kill Algorithm</a></li><li value="8"><a href="growing_tree.html">Growing Tree Algorithm</a></li><li value="9"><a href="growing_forest.html">Growing Forest Algorithm</a></li><li value="10" aria-current="page">Eller&#x27;s Algorithm</li><li value="11"><a href="recursive_division.html">Recursive Division Algorithm</a></li><li value="12"><a href="binary_tree_maze.html">Binary Tree Algorithm</a></li><li value="13"><a href="sidewinder.html">Sidewinder Algorithm</a></li></ol></nav>
+
+
+<h2 id="ellers-algorithm">Eller’s Algorithm <a href="#ellers-algorithm"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Eller’s Algorithm builds the maze one row at a time, and it only ever
+remembers the current row. Every room in the row carries a <strong>set
+id</strong>, and rooms with the same id are already connected. For each
+row, go along it and, for each pair of neighbouring rooms in different
+sets, randomly decide whether to knock down the wall between them and
+merge the two sets. Then, for each set, knock down the wall below at
+least one of its rooms. Without that, the set would be cut off from the
+rest of the maze. Those rooms carry their set id into the next row, and
+every other room in the next row starts a new set.</p>
+<p>The last row is different. There is no row below, so every
+neighbouring pair still in different sets gets merged, and everything
+ends up connected.
+<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">Since
+it only remembers one row, Eller’s can generate a maze of any height,
+even one that never ends.</span></p>
+<p>The two chances, for merging sideways and for connecting down,
+control the texture, so try different values.</p>
+<figure>
+<img src="../res/articles/maze_generation/ellers.gif"
+alt="Eller’s Algorithm" />
+<figcaption aria-hidden="true">Eller’s Algorithm</figcaption>
+</figure>
+<h3 id="pseudocode">Pseudocode <a href="#pseudocode" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre><code>row 0: every room gets a new set id
+
+for each row of rooms:
+    for each pair of neighbouring rooms in this row:
+        if their sets differ and (this is the last row or a coin flip says so):
+            knock out the wall between them; merge the two sets
+
+    if this is the last row: done
+
+    for each set in this row:
+        pick at least one room in it; knock out the wall below each pick
+        those rooms in the next row carry the set id
+
+    every other room in the next row gets a new set id</code></pre>
+<h3 id="solution">Solution <a href="#solution" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<pre class="odin"><code>ellers :: proc(maze: ^[COLS][ROWS]Cell, merge_chance, down_chance: f32) {
+    W :: (COLS - 1) / 2                 // rooms per row
+    MAX_IDS :: W * ((ROWS - 1) / 2 + 1) // more ids than we can ever hand out
+
+    sets: [W]int // set id of each room in the current row
+    next_id := W
+    for i in 0..&lt;W do sets[i] = i
+
+    connected: [MAX_IDS]bool // set ids that already connect down
+
+    for y: i32 = 1; y &lt; ROWS - 1; y += 2 {
+        last := y == ROWS - 2
+
+        // open every room in this row
+        for i in 0..&lt;W {
+            maze[2*i + 1][y] = .PATH
+        }
+
+        // horizontal pass
+        for i in 0..&lt;(W - 1) {
+            if sets[i] == sets[i + 1] do continue
+            if !last &amp;&amp; rand.float32() &gt;= merge_chance do continue
+
+            // knock out the wall between room i and room i + 1
+            maze[2*i + 2][y] = .PATH
+
+            // merge: relabel the whole set, not just one room
+            old, keep := sets[i + 1], sets[i]
+            for j in 0..&lt;W do if sets[j] == old do sets[j] = keep
+        }
+
+        if last do break
+
+        // vertical pass: visit the rooms in a random order
+        order: [W]int
+        for i in 0..&lt;W do order[i] = i
+        rand.shuffle(order[:])
+
+        connected = {}
+        down: [W]bool
+
+        for i in order {
+            // the first room of a set we meet always connects down, the rest by chance
+            if connected[sets[i]] &amp;&amp; rand.float32() &gt;= down_chance do continue
+
+            connected[sets[i]] = true
+            down[i] = true
+
+            maze[2*i + 1][y + 1] = .PATH
+        }
+
+        // rooms that connected down keep their set; every other room starts a new one
+        for i in 0..&lt;W {
+            if !down[i] {
+                sets[i] = next_id
+                next_id += 1
+            }
+        }
+    }
+}
+
+generate :: proc(maze: ^[COLS][ROWS]Cell) {
+    ellers(maze, 0.5, 0.2)
+}</code></pre>
+<p>Run it, press space a few times, and you’ll get a new maze each
+time.</p>
+<pre><code>odin run .</code></pre>
+
+<nav class="series-pager" aria-label="Series navigation"><a class="prev" rel="prev" href="growing_forest.html"><span class="pager-label">Previous</span><span class="pager-title">Growing Forest Algorithm</span></a><a class="next" rel="next" href="recursive_division.html"><span class="pager-label">Next</span><span class="pager-title">Recursive Division Algorithm</span></a></nav>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>
