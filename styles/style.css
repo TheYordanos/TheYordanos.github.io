@@ -153,6 +153,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .series-count, .doc-count { color: var(--muted); font-size: .85rem; margin-left: .5em; }
 .part-no { display: inline-block; width: 4.5rem; color: var(--muted); }
 .doc-project { margin-bottom: .75rem; }
+.doc-pages { padding-left: 1rem; }
 .doc-group { font-weight: bold; }
 
 .grid {
@@ -183,12 +184,14 @@ a + time { margin-left: 1em; color: var(--muted); }
 .side-group { display: flex; flex-wrap: wrap; gap: .1rem .75rem; margin: 1rem 0; }
 .side-group .side-label { flex-basis: 100%; }
 .side-tools { display: flex; gap: 1rem; }
+#theme-toggle:hover { color: var(--bg); background-color: var(--link); }
 
 @media (max-width: 48rem) {
 	.layout { grid-template-columns: 1fr; }
 	.layout > main, .sidebar { grid-column: 1; }
 	.sidebar { grid-row: 1; position: static; max-height: none; overflow: visible; }
 	.layout > main { grid-row: 2; }
+	.brand { padding-top: 1rem; }
 }
 
 .layout.docs { grid-template-columns: 14rem 1fr; gap: 0 1.5rem; padding-top: 0; }
