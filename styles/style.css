@@ -142,7 +142,7 @@ section ul { list-style: none; padding: 0; margin: 0 0 1rem; }
 #books ul, #blogroll ul { list-style: disc; padding-left: 1.5rem; }
 section li { margin: .15rem 0; }
 section ul ul { margin: 0; }
-section li > time:first-child { display: inline-block; width: 6.5rem; color: var(--muted); }
+section li > time:first-child { display: inline-block; width: 6rem; color: var(--muted); }
 a + time { margin-left: 1em; color: var(--muted); }
 .year { font-weight: bold; margin-top: 1rem; }
 .more { margin: -.25rem 0 .75rem; font-size: .9rem; }
@@ -151,7 +151,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .series-block { flex: 1; }
 .series-name, .doc-project-name { font-weight: bold; }
 .series-count, .doc-count { color: var(--muted); font-size: .85rem; margin-left: .5em; }
-.part-no { display: inline-block; width: 4.5rem; color: var(--muted); }
+.part-no { display: inline-block; width: 4rem; color: var(--muted); }
 .doc-project { margin-bottom: .75rem; }
 .doc-pages { padding-left: 1rem; }
 .doc-group { font-weight: bold; }
@@ -167,9 +167,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .card h3 { font-size: 1rem; margin: 0; }
 .card p, .card figcaption { margin: 0; font-size: .9rem; color: var(--fg); }
 
-.blogroll span { color: var(--muted); margin-left: .5em; }
-.blogroll span::before { content: "-"; margin-right: .5em; }
-.author { color: var(--muted); }
+.author, .blogroll span { color: var(--muted); }
 
 .layout {
 	display: grid;
