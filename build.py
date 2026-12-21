@@ -116,7 +116,7 @@ DOCS_START = "<!-- DOCS:START -->"
 DOCS_END = "<!-- DOCS:END -->"
 GISTS_START = "<!-- GISTS:START -->"
 GISTS_END = "<!-- GISTS:END -->"
-LIST_INDENT = "\t\t\t\t"
+LIST_INDENT = "\t\t"
 
 UNDATED = "0000-00-00"
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")

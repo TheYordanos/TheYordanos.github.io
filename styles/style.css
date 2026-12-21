@@ -218,6 +218,8 @@ a + time { margin-left: 1em; color: var(--muted); }
 	.docs-toggle { display: block; position: absolute; opacity: 0; }
 	.docs-body { display: none; }
 	.docs-toggle:checked ~ .docs-body { display: block; }
+	.series-group { flex-direction: column; }
+	.series-block .parts { margin-left: 1rem; }
 }
 
 .gist-files { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: 1rem; }
