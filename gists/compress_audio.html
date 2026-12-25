@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Compress audio folder using FFMPEG and Python</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Compress audio folder using FFMPEG and Python">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/compress_audio.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/compress_audio.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Compress audio folder using FFMPEG and Python</h1>
+
+<p class="meta"><span><time datetime="2026-12-25">2026-12-25</time></span><span>python</span><span>1 file</span></p>
+
+</header>
+
+
+
+<figure class="gist-file" id="file-compress-py"><figcaption><span class="gist-name">compress.py</span><span class="gist-info">Compress</span><a class="gist-btn" href="raw/compress_audio/compress.py.txt">Raw</a></figcaption>
+<pre class="py"><code>import shutil
+import subprocess
+from pathlib import Path
+
+from mutagen import File
+
+SOURCE = Path(&quot;songs&quot;)
+TARGET = Path(&quot;songs_tiny&quot;)
+EXTENSIONS = {&quot;.mp3&quot;, &quot;.m4a&quot;, &quot;.flac&quot;, &quot;.wav&quot;, &quot;.ogg&quot;, &quot;.opus&quot;}
+
+for path in sorted(SOURCE.rglob(&quot;*&quot;)):
+    if path.suffix.lower() not in EXTENSIONS or path.name.startswith(&quot;.&quot;):
+        continue
+    output = TARGET / path.relative_to(SOURCE).with_suffix(&quot;.mp3&quot;)
+    if output.exists():
+        print(f&quot;Skipped (Already done): {path}&quot;)
+        continue
+    output.parent.mkdir(parents=True, exist_ok=True)
+    audio = File(path)
+    bitrate = getattr(getattr(audio, &quot;info&quot;, None), &quot;bitrate&quot;, 0)
+    if path.suffix.lower() == &quot;.mp3&quot; and 0 &lt; bitrate &lt;= 70000:
+        shutil.copy2(path, output)
+        print(f&quot;Copied: {path}&quot;)
+        continue
+    metadata = &quot;0:s:0&quot; if path.suffix.lower() in {&quot;.ogg&quot;, &quot;.opus&quot;} else &quot;0&quot;
+    result = subprocess.run([
+        &quot;ffmpeg&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-n&quot;, &quot;-i&quot;, str(path),
+        &quot;-map&quot;, &quot;0:a:0&quot;, &quot;-map&quot;, &quot;0:v?&quot;, &quot;-c:v&quot;, &quot;copy&quot;,
+        &quot;-map_metadata&quot;, metadata, &quot;-id3v2_version&quot;, &quot;3&quot;,
+        &quot;-c:a&quot;, &quot;libmp3lame&quot;, &quot;-ac&quot;, &quot;1&quot;, &quot;-b:a&quot;, &quot;64k&quot;, str(output),
+    ])
+    if result.returncode:
+        output.unlink(missing_ok=True)
+        print(f&quot;Failed: {path}&quot;)
+    else:
+        print(f&quot;Compressed: {path}&quot;)</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

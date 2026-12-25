@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>Convert to Webp using Python</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Convert to Webp using Python">
+
+<meta property="og:url" content="https://theyordanos.github.io/gists/convert_webp.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/gists_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/gists/convert_webp.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+</head>
+<body class="article">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>Convert to Webp using Python</h1>
+
+<p class="meta"><span><time datetime="2026-12-25">2026-12-25</time></span><span>python</span><span>1 file</span></p>
+
+</header>
+
+
+
+<figure class="gist-file" id="file-convert-webp-py"><figcaption><span class="gist-name">convert_webp.py</span><span class="gist-info">Convert Webp</span><a class="gist-btn" href="raw/convert_webp/convert_webp.py.txt">Raw</a></figcaption>
+<pre class="py"><code>&quot;&quot;&quot;
+python3 convert_webp.py /path/to/images        # whole folder
+python3 convert_webp.py /path/to/photo.png     # single file
+&quot;&quot;&quot;
+
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT, Q, MAXW = Path(sys.argv[1]), 80, 1920
+
+files = [ROOT] if ROOT.is_file() else ROOT.rglob(&quot;*&quot;)
+
+for p in files:
+    if p.suffix.lower() not in {&quot;.webp&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;}:
+        continue
+    out = p.with_suffix(&quot;.webp&quot;)
+    tmp = out.with_name(&quot;tmp.webp&quot;)
+    with Image.open(p) as im:
+        im = ImageOps.exif_transpose(im)
+        if im.width &gt; MAXW:
+            im = im.resize((MAXW, im.height * MAXW // im.width), Image.LANCZOS)
+        im.save(tmp, &quot;WEBP&quot;, quality=Q, method=6)
+    tmp.replace(out)
+    if p != out:
+        p.unlink()
+    print(p, &quot;-&gt;&quot;, out.stat().st_size // 1024, &quot;KB&quot;)</code></pre>
+</figure>
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>
