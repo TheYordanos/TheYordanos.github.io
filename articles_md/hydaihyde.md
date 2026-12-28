@@ -34,3 +34,5 @@ I was doing two comparisons in the list and I know that life isn’t black and w
 So, you ask your own questions. How do you do a just one thing? because…
 
 **How you do anything is how you do everything.**
+
+[Youtube Video by Doozy](https://youtu.be/6Ke2vQsjh8I?si=VaxJhkjRTNrUouyy) - A better dicussion on the topic.
