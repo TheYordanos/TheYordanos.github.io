@@ -190,6 +190,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .docs-nav > .docs-body > .docs-pages > ul { padding-left: 1rem; }
 .docs-nav summary { cursor: pointer; }
 .docs-pages { margin-bottom: 1rem; }
+.docs-pages details ul { margin-left: 1rem; }
 .group-name { font-weight: bold; }
 
 .docs-search { margin-bottom: 1rem; }
