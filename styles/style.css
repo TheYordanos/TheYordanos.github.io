@@ -152,7 +152,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .series-name, .doc-project-name { font-weight: bold; }
 .series-count, .doc-count { color: var(--muted); font-size: .85rem; margin-left: .5em; }
 .part-no { display: inline-block; width: 4rem; color: var(--muted); }
-.doc-project { margin-bottom: .75rem; }
+.doc-projects { display: flex; gap: 0.05rem 4rem; flex-wrap: wrap; }
 .doc-pages { padding-left: 1rem; }
 .doc-group { font-weight: bold; }
 
