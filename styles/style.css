@@ -187,8 +187,7 @@ a + time { margin-left: 1em; color: var(--muted); }
 .docs-layout > main { grid-column: 2; grid-row: 1; min-width: 0; }
 .docs-nav { grid-column: 1; grid-row: 1; position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; font-size: .95rem; }
 .docs-nav ul { list-style: none; padding-left: 1rem; margin: 0; }
-.docs-nav > .docs-body > .docs-pages > ul { padding-left: 0; }
-.docs-nav li { margin: .15rem 0; }
+.docs-nav > .docs-body > .docs-pages > ul { padding-left: 1rem; }
 .docs-nav summary { cursor: pointer; }
 .docs-head, .docs-toggle { display: none; }
 .docs-pages { margin-bottom: 1rem; }

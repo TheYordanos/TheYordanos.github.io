@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Small, complete Karl2D programs for
+movement, drawing, cameras, images, audio and shaders in Odin.">
+<title>Examples</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Examples">
+<meta property="og:description" content="Small, complete Karl2D programs for movement, drawing, cameras, images, audio and shaders in Odin.">
+<meta property="og:url" content="https://theyordanos.github.io/docs/karl2d_examples.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/docs_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/docs/karl2d_examples.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+</head>
+<body class="docs-page">
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<div class="docs-layout">
+<aside class="docs-nav">
+	<input type="checkbox" id="docs-toggle" class="docs-toggle" aria-label="Show contents">
+	<div class="docs-head">
+		<label class="docs-menu-btn" for="docs-toggle">Contents &#9776;</label>
+	</div>
+
+	<div class="docs-body">
+		<div class="docs-search">
+			<input type="search" id="docs-search" data-project="Karl2D" placeholder="Search Karl2D" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
+			<div id="docs-results" aria-live="polite"></div>
+		</div>
+
+		<nav class="docs-pages" aria-label="Karl2D documentation"><p class="side-label">Karl2D</p><ul><li><a href="karl2d_overview.html">Overview</a></li><li><a href="karl2d_examples.html" aria-current="page">Examples</a></li></ul></nav>
+
+				<nav id="TOC" role="doc-toc" aria-label="On this page">
+			<p class="toc-title">On this page</p>
+			<ul>
+<li><a href="#move-and-collide" id="toc-move-and-collide">Move and
+collide <span class="anchor-mark">#</span></a></li>
+<li><a href="#shapes-and-outlines" id="toc-shapes-and-outlines">Shapes
+and outlines <span class="anchor-mark">#</span></a></li>
+<li><a href="#sprite-animation-from-an-image"
+id="toc-sprite-animation-from-an-image">Sprite animation from an image
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#follow-camera-with-a-fixed-view-height"
+id="toc-follow-camera-with-a-fixed-view-height">Follow camera with a
+fixed view height <span class="anchor-mark">#</span></a></li>
+<li><a href="#buttons-and-layout" id="toc-buttons-and-layout">Buttons
+and layout <span class="anchor-mark">#</span></a></li>
+<li><a href="#generated-sound-effect"
+id="toc-generated-sound-effect">Generated sound effect <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#pixel-art-with-a-render-texture"
+id="toc-pixel-art-with-a-render-texture">Pixel art with a render texture
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#paint-and-save-a-screenshot"
+id="toc-paint-and-save-a-screenshot">Paint and save a screenshot <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#shader" id="toc-shader">Shader <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#gamepad-and-touch" id="toc-gamepad-and-touch">Gamepad and
+touch <span class="anchor-mark">#</span></a></li>
+<li><a href="#works-on-desktop-and-web"
+id="toc-works-on-desktop-and-web">Works on desktop and web <span
+class="anchor-mark">#</span></a></li>
+</ul>
+		</nav>
+			</div>
+</aside>
+
+<main>
+<header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="karl2d_overview.html">Karl2D</a></nav>
+<h1>Examples</h1>
+<p class="description">Small, complete Karl2D programs for movement,
+drawing, cameras, images, audio and shaders in Odin.</p>
+<p class="meta doc-meta"><span>beta-2026-12</span><span>Updated <time datetime="2026-12-28">2026-12-28</time></span></p>
+<p class="source"><span class="source-label">Source</span><a href="https://github.com/karl-zylinski/karl2d/tree/master/examples" rel="noopener">github.com/karl-zylinski/karl2d/tree/master/examples</a></p>
+</header>
+
+<p>Each example is a complete program that needs no asset files. Put
+Karl2D in a <code>karl2d</code> subfolder, save one example as
+<code>game.odin</code> and run <code>odin run .</code>. The procedures
+used here are described in the Overview. Karl2D is no longer maintained,
+and these were written against its code from 2026-12-27.</p>
+<p>The official <a
+href="https://github.com/karl-zylinski/karl2d/tree/master/examples">examples
+folder</a> has larger programs.</p>
+<h2 id="move-and-collide">Move and collide <a href="#move-and-collide"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Arrow keys or WASD move the player. Touching the coin moves it.</p>
+<pre class="odin"><code>package move_and_collide
+
+import k2 &quot;karl2d&quot;
+import &quot;core:fmt&quot;
+import &quot;core:math/linalg&quot;
+import &quot;core:math/rand&quot;
+
+main :: proc() {
+    k2.init(800, 600, &quot;Move and collide&quot;)
+
+    player := k2.Rect {100, 100, 40, 40}
+    coin := k2.Rect {500, 300, 20, 20}
+    score := 0
+
+    for k2.update() {
+        move: k2.Vec2
+        if k2.key_is_held(.Left) || k2.key_is_held(.A) { move.x -= 1 }
+        if k2.key_is_held(.Right) || k2.key_is_held(.D) { move.x += 1 }
+        if k2.key_is_held(.Up) || k2.key_is_held(.W) { move.y -= 1 }
+        if k2.key_is_held(.Down) || k2.key_is_held(.S) { move.y += 1 }
+
+        // normalize0 stops diagonal movement from being faster
+        step := linalg.normalize0(move) * 300 * k2.get_frame_time()
+        screen := k2.get_screen_size()
+        player.x = clamp(player.x + step.x, 0, screen.x - player.w)
+        player.y = clamp(player.y + step.y, 0, screen.y - player.h)
+
+        if k2.rect_overlapping(player, coin) {
+            score += 1
+            coin.x = rand.float32_range(0, screen.x - coin.w)
+            coin.y = rand.float32_range(0, screen.y - coin.h)
+        }
+
+        k2.clear(k2.DARK_GRAY)
+        k2.draw_rect(player, k2.LIGHT_BLUE)
+        k2.draw_rect(coin, k2.YELLOW)
+        k2.draw_text(fmt.tprintf(&quot;Score: %v&quot;, score), {20, 20}, 40, k2.WHITE)
+        k2.present()
+
+        free_all(context.temp_allocator)
+    }
+
+    k2.shutdown()
+}</code></pre>
+<h2 id="shapes-and-outlines">Shapes and outlines <a
+href="#shapes-and-outlines" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Outlines are drawn inside the shape unless you pass another
+<code>Outline_Placement</code>.</p>
+<pre class="odin"><code>package shapes
+
+import k2 &quot;karl2d&quot;
+
+main :: proc() {
+    k2.init(800, 400, &quot;Shapes&quot;)
+
+    zigzag := []k2.Vec2 { {60, 320}, {160, 260}, {260, 320}, {360, 260}, {460, 320} }
+
+    for k2.update() {
+        k2.clear(k2.WHITE)
+
+        box := k2.Rect {60, 60, 120, 120}
+        k2.draw_rect(box, k2.LIGHT_GRAY)
+        k2.draw_rect_outline(box, 8, k2.DARK_BLUE)
+
+        k2.draw_circle({320, 120}, 60, k2.LIGHT_GRAY, segments = 48)
+        k2.draw_circle_outline({320, 120}, 60, 8, k2.RED, placement = .Outside, segments = 48)
+
+        k2.draw_triangle({{460, 180}, {520, 60}, {580, 180}}, k2.ORANGE)
+
+        spin := f32(k2.get_time())
+        k2.draw_rect({700, 120, 90, 90}, k2.PURPLE, origin = {45, 45}, rotation = spin)
+
+        k2.draw_line_strip(zigzag, 6, k2.DARK_GREEN)
+
+        k2.present()
+    }
+
+    k2.shutdown()
+}</code></pre>
+<h2 id="sprite-animation-from-an-image">Sprite animation from an image
+<a href="#sprite-animation-from-an-image" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Builds a two frame sprite sheet in memory, uploads it and plays it.
+Space flips the sprite.</p>
+<pre class="odin"><code>package sprite_animation
+
+import k2 &quot;karl2d&quot;
+
+main :: proc() {
+    k2.init(640, 360, &quot;Sprite animation&quot;)
+
+    sheet := k2.create_image(32, 16)
+    k2.image_fill_rect(sheet, {4, 4, 8, 8}, k2.YELLOW)
+    k2.image_fill_rect(sheet, {18, 6, 12, 6}, k2.YELLOW)
+
+    tex := k2.load_texture_from_image(sheet)
+    k2.destroy_image(sheet)
+    k2.set_texture_filter(tex, .Point)
+
+    flipped := false
+
+    for k2.update() {
+        if k2.key_went_down(.Space) { flipped = !flipped }
+
+        frame := int(k2.get_time() * 4) % 2
+        source := k2.Rect {f32(frame * 16), 0, 16, 16}
+        if flipped { source.w = -source.w }
+
+        k2.clear(k2.DARK_BLUE)
+        k2.draw_texture_fit(tex, source, {240, 100, 160, 160})
+        k2.present()
+    }
+
+    k2.destroy_texture(tex)
+    k2.shutdown()
+}</code></pre>
+<h2 id="follow-camera-with-a-fixed-view-height">Follow camera with a
+fixed view height <a href="#follow-camera-with-a-fixed-view-height"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The world is always 360 units high, whatever the window size. The
+text is drawn without the camera.</p>
+<pre class="odin"><code>package follow_camera
+
+import k2 &quot;karl2d&quot;
+
+main :: proc() {
+    k2.init(1280, 720, &quot;Camera&quot;, options = {window_mode = .Windowed_Resizable})
+
+    player: k2.Vec2
+
+    for k2.update() {
+        dt := k2.get_frame_time()
+        if k2.key_is_held(.Left) { player.x -= 200 * dt }
+        if k2.key_is_held(.Right) { player.x += 200 * dt }
+        if k2.key_is_held(.Up) { player.y -= 200 * dt }
+        if k2.key_is_held(.Down) { player.y += 200 * dt }
+
+        camera := k2.Camera {
+            target = player,
+            offset = k2.get_screen_size() / 2,
+            zoom = f32(k2.get_screen_height()) / 360,
+        }
+        mouse := k2.screen_to_camera(k2.get_mouse_position(), camera)
+
+        k2.clear(k2.DARK_GREEN)
+        k2.set_camera(camera)
+
+        for x in -10..=10 {
+            for y in -10..=10 {
+                k2.draw_circle({f32(x) * 80, f32(y) * 80}, 4, k2.GREEN)
+            }
+        }
+
+        k2.draw_circle(player, 16, k2.WHITE)
+        k2.draw_circle_outline(mouse, 10, 2, k2.YELLOW)
+
+        k2.set_camera(nil)
+        k2.draw_text(&quot;Arrows move&quot;, {20, 20}, 32, k2.WHITE)
+        k2.present()
+    }
+
+    k2.shutdown()
+}</code></pre>
+<h2 id="buttons-and-layout">Buttons and layout <a
+href="#buttons-and-layout" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Splits the screen with the <code>rect_cut_*</code> helpers.
+<code>ui_button</code> is experimental.</p>
+<pre class="odin"><code>package buttons
+
+import k2 &quot;karl2d&quot;
+import &quot;core:fmt&quot;
+
+main :: proc() {
+    k2.init(800, 600, &quot;Buttons&quot;, options = {window_mode = .Windowed_Resizable})
+
+    count := 0
+
+    for k2.update() {
+        k2.clear(k2.LIGHT_GRAY)
+
+        screen := k2.rect_from_pos_size({}, k2.get_screen_size())
+        header := k2.rect_cut_top(&amp;screen, 60, 0)
+        footer := k2.rect_cut_bottom(&amp;screen, 60, 0)
+
+        k2.draw_rect(header, k2.DARK_GRAY)
+        k2.draw_text(&quot;Counter&quot;, k2.rect_top_left(k2.rect_shrink(header, 12, 12)), 36, k2.WHITE)
+
+        buttons := k2.rect_shrink(footer, 10, 10)
+        if k2.ui_button(k2.rect_cut_left(&amp;buttons, 120, 10), &quot;Add&quot;) { count += 1 }
+        if k2.ui_button(k2.rect_cut_left(&amp;buttons, 120, 10), &quot;Reset&quot;) { count = 0 }
+
+        text := fmt.tprintf(&quot;%v&quot;, count)
+        size := k2.measure_text(text, 120)
+        k2.draw_text(text, k2.rect_middle(screen) - size / 2, 120, k2.BLACK)
+
+        k2.present()
+        free_all(context.temp_allocator)
+    }
+
+    k2.shutdown()
+}</code></pre>
+<h2 id="generated-sound-effect">Generated sound effect <a
+href="#generated-sound-effect" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Makes a short beep from raw samples. Space plays it. The higher the
+mouse, the higher the pitch.</p>
+<pre class="odin"><code>package beep
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math&quot;
+import &quot;core:slice&quot;
+
+main :: proc() {
+    k2.init(640, 360, &quot;Beep&quot;)
+
+    RATE :: 44100
+    samples: [RATE / 5]f32
+
+    for &amp;s, i in samples {
+        t := f32(i) / RATE
+        fade := 1 - f32(i) / f32(len(samples))
+        s = math.sin(t * 440 * math.TAU) * fade * 0.3
+    }
+
+    clip := k2.load_audio_clip_from_bytes_raw(slice.to_bytes(samples[:]), .Float32, RATE, .Mono)
+
+    for k2.update() {
+        if k2.key_went_down(.Space) {
+            height := f32(k2.get_screen_height())
+            pitch := 2 - 1.5 * clamp(k2.get_mouse_position().y / height, 0, 1)
+            k2.play_audio_clip(clip, pitch = pitch)
+        }
+
+        k2.clear(k2.BLACK)
+        k2.draw_text(&quot;Press Space&quot;, {20, 20}, 40, k2.WHITE)
+        k2.present()
+    }
+
+    k2.destroy_audio_clip(clip)
+    k2.shutdown()
+}</code></pre>
+<h2 id="pixel-art-with-a-render-texture">Pixel art with a render texture
+<a href="#pixel-art-with-a-render-texture" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Draws at 160×90 and scales up by the largest whole number that
+fits.</p>
+<pre class="odin"><code>package pixel_art
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math&quot;
+
+WIDTH :: 160
+HEIGHT :: 90
+
+main :: proc() {
+    k2.init(960, 540, &quot;Pixel art&quot;, options = {window_mode = .Windowed_Resizable})
+
+    canvas := k2.create_render_texture(WIDTH, HEIGHT)
+    k2.set_texture_filter(canvas.texture, .Point)
+
+    for k2.update() {
+        k2.set_render_texture(canvas)
+        k2.clear(k2.DARK_BLUE)
+        x := 80 + f32(math.sin(k2.get_time())) * 60
+        k2.draw_circle({x, 45}, 10, k2.ORANGE)
+        k2.draw_text(&quot;Tiny!&quot;, {4, 4}, 10, k2.WHITE)
+        k2.set_render_texture(nil)
+
+        screen := k2.get_screen_size()
+        scale := max(1, math.floor(min(screen.x / WIDTH, screen.y / HEIGHT)))
+        size := k2.Vec2 {WIDTH, HEIGHT} * scale
+        pos := (screen - size) / 2
+
+        k2.clear(k2.BLACK)
+        source := k2.get_texture_rect(canvas.texture)
+        k2.draw_texture_fit(canvas.texture, source, k2.rect_from_pos_size(pos, size))
+        k2.present()
+    }
+
+    k2.destroy_render_texture(canvas)
+    k2.shutdown()
+}</code></pre>
+<h2 id="paint-and-save-a-screenshot">Paint and save a screenshot <a
+href="#paint-and-save-a-screenshot" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Hold the left mouse button to paint. S saves
+<code>painting.png</code> (desktop).</p>
+<pre class="odin"><code>package paint
+
+import k2 &quot;karl2d&quot;
+import &quot;core:slice&quot;
+
+main :: proc() {
+    k2.init(640, 360, &quot;Paint&quot;)
+
+    canvas := k2.create_image(640, 360)
+    k2.image_fill(canvas, k2.WHITE)
+    tex := k2.load_texture_from_image(canvas)
+
+    for k2.update() {
+        if k2.mouse_button_is_held(.Left) {
+            m := k2.get_mouse_position()
+            k2.image_fill_rect(canvas, {m.x - 4, m.y - 4, 8, 8}, k2.BLACK)
+            k2.update_texture(tex, slice.to_bytes(canvas.pixels), k2.get_image_rect(canvas))
+        }
+
+        k2.clear(k2.WHITE)
+        k2.draw_texture(tex, {})
+
+        if k2.key_went_down(.S) {
+            shot := k2.load_image_from_screen()
+            k2.save_image_to_file(shot, &quot;painting.png&quot;, .PNG)
+            k2.destroy_image(shot)
+        }
+
+        k2.present()
+        free_all(context.temp_allocator)
+    }
+
+    k2.destroy_texture(tex)
+    k2.destroy_image(canvas)
+    k2.shutdown()
+}
+</code></pre>
+<h2 id="shader">Shader <a href="#shader" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>A fragment shader that fades colors in and out, using the default
+vertex shader. The same GLSL works on every backend.</p>
+<pre class="odin"><code>package shader_pulse
+
+import k2 &quot;karl2d&quot;
+
+FRAGMENT :: `
+uniform sampler2D tex;
+uniform float seconds;
+
+in vec2 frag_texcoord;
+in vec4 frag_color;
+
+out vec4 final_color;
+
+void main() {
+    float pulse = 0.6 + 0.4 * sin(seconds * 3.0);
+    vec4 c = texture(tex, frag_texcoord) * frag_color;
+    final_color = vec4(c.rgb * pulse, c.a);
+}
+`
+
+main :: proc() {
+    k2.init(640, 360, &quot;Shader&quot;)
+
+    source := string(FRAGMENT)
+    compiled, errors, compiled_ok := k2.compile_shader_from_bytes(
+        k2.DEFAULT_VERTEX_SHADER,
+        transmute([]u8)source,
+        context.temp_allocator,
+    )
+
+    if !compiled_ok {
+        panic(k2.format_shader_compile_errors(errors, &quot;Shader failed to compile&quot;))
+    }
+
+    shader, load_error, loaded := k2.load_shader(compiled)
+
+    if !loaded {
+        panic(load_error)
+    }
+
+    seconds := shader.constant_lookup[&quot;seconds&quot;]
+
+    for k2.update() {
+        k2.clear(k2.BLACK)
+        k2.set_shader_constant(shader, seconds, f32(k2.get_time()))
+        k2.set_shader(shader)
+        k2.draw_rect({220, 80, 200, 200}, k2.ORANGE)
+        k2.set_shader(nil)
+        k2.present()
+        free_all(context.temp_allocator)
+    }
+
+    k2.destroy_shader(shader)
+    k2.shutdown()
+}</code></pre>
+<h2 id="gamepad-and-touch">Gamepad and touch <a
+href="#gamepad-and-touch" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The left stick or a finger moves the dot. The bottom face button
+changes its color and rumbles while held.</p>
+<pre class="odin"><code>package gamepad_and_touch
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math/linalg&quot;
+
+main :: proc() {
+    k2.init(800, 600, &quot;Gamepad and touch&quot;)
+
+    pos := k2.Vec2 {400, 300}
+
+    for k2.update() {
+        color := k2.WHITE
+
+        if k2.is_gamepad_active(0) {
+            stick := k2.Vec2 {
+                k2.get_gamepad_axis(0, .Left_Stick_X),
+                k2.get_gamepad_axis(0, .Left_Stick_Y),
+            }
+
+            // ignore small stick drift
+            if linalg.length(stick) &gt; 0.2 {
+                pos += stick * 300 * k2.get_frame_time()
+            }
+
+            held := k2.gamepad_button_is_held(0, .Right_Face_Down)
+            if held { color = k2.RED }
+            rumble: f32 = held ? 0.5 : 0
+            k2.set_gamepad_vibration(0, rumble, rumble)
+        }
+
+        for touch in k2.get_touches() {
+            pos = touch.position
+        }
+
+        k2.clear(k2.DARK_GRAY)
+        k2.draw_circle(pos, 30, color, segments = 32)
+        k2.present()
+    }
+
+    k2.shutdown()
+}</code></pre>
+<h2 id="works-on-desktop-and-web">Works on desktop and web <a
+href="#works-on-desktop-and-web" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Use <code>init</code> and <code>step</code> so the same file builds
+both ways. Build for web with
+<code>odin run karl2d/build_web -- .</code></p>
+<pre class="odin"><code>package web_ready
+
+import k2 &quot;karl2d&quot;
+
+pos: k2.Vec2
+speed: k2.Vec2
+
+main :: proc() {
+    init()
+    for step() {}
+    shutdown()
+}
+
+init :: proc() {
+    k2.init(800, 600, &quot;Bouncing ball&quot;)
+    pos = {400, 300}
+    speed = {220, 170}
+}
+
+step :: proc() -&gt; bool {
+    if !k2.update() { return false }
+
+    pos += speed * k2.get_frame_time()
+    screen := k2.get_screen_size()
+    if (pos.x &lt; 20 &amp;&amp; speed.x &lt; 0) || (pos.x &gt; screen.x - 20 &amp;&amp; speed.x &gt; 0) { speed.x = -speed.x }
+    if (pos.y &lt; 20 &amp;&amp; speed.y &lt; 0) || (pos.y &gt; screen.y - 20 &amp;&amp; speed.y &gt; 0) { speed.y = -speed.y }
+
+    k2.clear(k2.LIGHT_BLUE)
+    k2.draw_circle(pos, 20, k2.DARK_BLUE, segments = 32)
+    k2.present()
+    return true
+}
+
+shutdown :: proc() {
+    k2.shutdown()
+}</code></pre>
+
+<nav class="series-pager" aria-label="Series navigation"><a class="prev" rel="prev" href="karl2d_overview.html"><span class="pager-label">Previous</span><span class="pager-title">Overview</span></a></nav>
+</main>
+</div>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>

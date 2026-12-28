@@ -1,15 +1,18 @@
 ---
 title: Overview
-description: Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web).
+description: Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web, Android).
 project: Karl2D
 order: 1
-updated: 2026-11-22
+version: beta-2026-12
+updated: 2026-12-28
 source: https://github.com/karl-zylinski/karl2d
 ---
 
 Library Author: [Karl Zylinski](https://zylinski.se/), Website: [karl2d.com](https://karl2d.com)
 
 Karl2D makes 2D games in [Odin](https://odin-lang.org) with few dependencies and no emscripten for web builds. Everything is called as `k2.name`. This page follows the API overview file `karl2d.doc.odin`.
+
+> **Status:** Karl2D is no longer developed or maintained. It is now public domain (Unlicense), so you can fork it or reuse parts of it without attribution. This page describes the code as of 2026-12-27.
 
 ## Getting started
 
@@ -116,10 +119,12 @@ Types: `Event_Key_Went_Down/Up/Repeat`, `Event_Typed_Rune`, `Event_Mouse_Move/Wh
 |-----------|-------|
 | `draw_rect(rect, color, origin, rotation)` | `origin` is the rotation pivot and shifts the rect. `{w/2, h/2}` rotates around the center |
 | `draw_rect_vec(pos, size, color, ...)` | Same, from position and size |
-| `draw_rect_outline(rect, thickness, color)` | |
+| `draw_rect_outline(rect, thickness, color, placement, origin, rotation)` | `placement` is `.Inside` (default), `.Center` or `.Outside` |
+| `draw_rect_outline_vec(pos, size, thickness, color, ...)` | Same, from position and size |
 | `draw_circle(center, radius, color, segments := 16)` | Made of slices, raise `segments` for big circles |
-| `draw_circle_outline(center, radius, thickness, color, segments)` | |
+| `draw_circle_outline(center, radius, thickness, color, placement, segments)` | A ring. `placement` as above, default `.Inside` (older versions centered it on the edge). Name `segments` when passing it |
 | `draw_line(start, end, thickness, color)` | |
+| `draw_line_strip(points, thickness, color, closed := false)` | Connected lines. `closed` joins the last point to the first |
 | `draw_triangle([3]Vec2, color)` | Winding does not matter |
 | `draw_texture(tex, pos, origin, rotation, tint := WHITE)` | `tint` multiplies colors |
 | `draw_texture_rect(tex, source, pos, ...)` | Draw the `source` region (texture pixels). Negative `w`/`h` flips |
@@ -141,17 +146,16 @@ k2.draw_text("Game Over", (k2.get_screen_size() - size) / 2, 64, k2.WHITE)
 
 ## Textures and images
 
-A `Texture` is a handle to a GPU texture, so query its size with `get_texture_width/height/size` (there are no `width`/`height` fields). An `Image` (`pixels []Color`, `width`, `height`) is in RAM, always RGBA8 with straight alpha.
+A `Texture` is a handle to a GPU texture, so query its size with `get_texture_width/height/size` (there are no `width`/`height` fields). An `Image` is the CPU-side counterpart, see [Images](#images).
 
 | Procedure | Job |
 |-----------|-----|
-| `load_texture_from_file(name, options)` | PNG, BMP, TGA. Baseline PNG only, **no progressive PNG** |
+| `load_texture_from_file(name, options)` | PNG, JPEG, BMP, TGA, QOI. Decoded by Odin's `core:image`, so format support follows your compiler version |
 | `load_texture_from_bytes(bytes, options)` | Encoded file in memory, e.g. `#load("a.png")`. Use on web |
 | `load_texture_from_bytes_raw(bytes, w, h, format, options)` | Headerless pixels |
 | `load_texture_from_image(image, options)` | From an `Image` |
 | `load_texture_from_mipmap_images(images)` | Mipmap from images. The first is full size, each next is the size from `get_mip_level_width/height` |
 | `create_texture(w, h, format, mip_levels := 1)` | Empty texture |
-| `load_image_from_file/bytes`, `destroy_image` | Images |
 | `update_texture(tex, bytes, rect, pitch := 0, mip_level := 0)` | Overwrite a region. `rect` must fit the chosen mip level |
 | `is_texture_valid(tex)` | `false` for `TEXTURE_NONE` or a destroyed texture |
 | `get_texture_rect(tex)` | `{0, 0, w, h}` |
@@ -179,6 +183,26 @@ k2.clear(k2.DARK_GREEN)
 draw_world_small()
 k2.set_render_texture(nil)
 ```
+
+## Images
+
+An `Image` (`pixels []Color`, `width`, `height`) is in RAM, always RGBA8 with straight alpha. Loading, creating and editing images works before `init`. Reading the screen or a render texture needs the renderer.
+
+| Procedure | Job |
+|-----------|-----|
+| `create_image(w, h, allocator)` | New blank image |
+| `load_image_from_file/bytes(data, allocator, temp_allocator)` | From a file or an encoded file in memory |
+| `load_image_from_screen(allocator)` | Screenshot. Draws the current batch first, may be slow |
+| `load_image_from_render_texture(rt, allocator, mip_level := 0)` | Read back a render texture, may be expensive |
+| `destroy_image(img, allocator)` | Pass the allocator you created it with |
+| `image_get_pixel(img, x, y)`, `image_set_pixel(img, x, y, color)` | One pixel |
+| `image_fill(img, color)`, `image_fill_rect(img, rect, color)` | Fill |
+| `image_blit(dst, pos, src)` | Copy `src` into `dst` |
+| `image_blit_rect(dst, pos, src, src_rect)` | Copy part of `src` |
+| `image_blit_fit(dst, dst_rect, src, src_rect)` | Copy and rescale (point filtering) |
+| `get_image_rect(img)` | `{0, 0, w, h}` |
+| `save_image_to_file(img, name, format)` | `.PNG`, `.QOI`, `.TGA`, `.BMP`, `.JPEG`. The file extension is ignored |
+| `save_image_to_bytes(img, format)` | A complete encoded file in memory |
 
 ## Fonts
 
@@ -251,19 +275,33 @@ world_mouse := k2.screen_to_camera(k2.get_mouse_position(), camera)
 
 ## Shaders
 
-Source files use the shading language of your render backend (D3D11, OpenGL or WebGL). There is no cross-API translation yet.
+Shaders are written once in GLSL (close to version 330, with some features removed). Karl2D's own compiler turns them into what each backend needs. See `default_shaders` for the format. Loading is two steps: compile, then load.
+
+```odin
+compiled, errors, compiled_ok := k2.compile_shader_from_files("", "wave.glsl")
+if !compiled_ok { panic(k2.format_shader_compile_errors(errors, "Shader failed")) }
+
+shader, load_error, loaded := k2.load_shader(compiled)
+if !loaded { panic(load_error) }
+```
 
 | Procedure | Job |
 |-----------|-----|
-| `load_shader_from_file(vert, frag, layout_formats)` | Pass the same file twice if both stages are in it |
-| `load_shader_from_bytes(vert, frag, layout_formats)` | From memory |
+| `compile_shader_from_files(vert, frag, allocator, debug_info)` | `""` means the default shader for that stage. `#include` is resolved for you |
+| `compile_shader_from_bytes(vert, frag, ...)` | From memory. Use `DEFAULT_VERTEX_SHADER`/`DEFAULT_FRAGMENT_SHADER` for defaults. Pass `load_include` if you use `#include` |
+| `format_shader_compile_errors(errors, heading)` | One readable string |
+| `load_shader(compiled, input_formats)` | Returns `(Shader, Load_Shader_Error, bool)` |
 | `set_shader(shader)` / `set_shader(nil)` | Use / back to default. `get_default_shader()` |
 | `set_shader_constant(shader, loc, val)` | `loc := shader.constant_lookup["name"]` |
 | `set_shader_texture(shader, bindpoint, tex)` | Extra textures. `shader.texture_lookup["name"]` |
 | `override_shader_input(shader, index, val)` | Per-object vertex input data |
 | `destroy_shader` | |
 
-A failed load makes `set_shader` do nothing. Default inputs are position, texcoord and color. `layout_formats` can usually stay default.
+- Compile errors and load errors are only valid during the current frame
+- A shader that failed to load is safe to pass to `set_shader`, which then does nothing
+- Default inputs are position, texcoord and color. `input_formats` (`{name, format}`) can usually stay default
+- To compile ahead of time: `odin run karl2d/shader_compiler -- vertex.glsl fragment.glsl -out:my_shader.k2shader`, then cast the file's bytes to `k2.Compiled_Shader`
+- **Upgrading:** `load_shader_from_file/bytes` were removed, `layout_formats` is now `input_formats`, and HLSL or WebGL-specific sources must be rewritten as GLSL
 
 ## Math helpers
 
@@ -289,7 +327,7 @@ sidebar := k2.rect_cut_left(&screen, 200, 8)
 - **Depth:** set `depth_test` in `Init_Options`, then `set_z(z)` (higher is in front, `get_z()` reads it). Default range -1 to 1. Without `depth_test` it has no effect
 - **Cursors:** `set_cursor(.Hand)` with `Default Text Hand Crosshair Wait Progress Resize_EW Resize_NS Resize_NESW Resize_NWSE Move Not_Allowed` (missing ones fall back, e.g. macOS lacks `Wait` and diagonal resize). `create_custom_cursor(image, hotspot)`, `destroy_custom_cursor`. `set_cursor_hidden(bool)` and `is_cursor_hidden()`. The OS can unhide it, so check
 - **URLs:** `open_url(url)` needs `https://`, `http://` or `file:///` and no spaces. Returns `.None`, `.Invalid_URL` or `.Failed_To_Open`
-- **Icon and logo:** `make_karl2d_icon(size)` (multiple of 16), `make_karl2d_logo(width)` (multiple of 30). Free with `destroy_image`
+- **Icon and logo:** `make_karl2d_icon(size)` (multiple of 16), `make_karl2d_logo(width)` (multiple of 30). Both take an optional `allocator`. Free with `destroy_image`
 - **Hot reload:** keep the pointer from `init` and call `set_internal_state(ptr)` after reloading the library
 - **Experimental UI:** `ui_button(rect, text) -> bool`, `ui_button_width(text, height)`. Copy it into your code rather than depend on it
 
@@ -322,6 +360,17 @@ k2.load_texture_from_bytes(#load("image.png"))
 
 To share code, define `load_texture :: proc($name: string)` twice: once in a file starting `#+build !js` (calls `load_texture_from_file(name)`), once in a file starting `#+build js` (calls `load_texture_from_bytes(#load(name))`). The `$` makes `name` a compile-time constant, which `#load` needs.
 
+## Android builds
+
+```
+odin run karl2d/build_android -- . -run
+```
+
+- `-run` installs and starts the app on a phone connected with USB or wireless debugging. Without it you get an `.apk`
+- No Android SDK or Java? `odin run karl2d/build_android/setup` downloads a portable copy
+- Bundle assets with `-assets:sprites/*.png` (file, folder or pattern, repeatable). Karl2D's loaders find them. Your own file code needs the `/android_asset/` prefix
+- Builds `arm64-v8a` with minimum OS version 29 by default. Change CPU types with `-abis:`
+
 ## Platform notes
 
-Backends: D3D11, OpenGL and WebGL. On Windows pick with `-define:KARL2D_RENDER_BACKEND=gl` or `d3d11`. On Linux Karl2D tries Wayland, then X11 at runtime. Override with `KARL2D_LINUX_WINDOWING=x11` or `wayland`.
+Platforms: Windows, Linux, Mac, Web and Android. Backends: D3D11, OpenGL (including GL ES) and WebGL. On Windows pick with `-define:KARL2D_RENDER_BACKEND=gl` or `d3d11`. On Linux Karl2D tries Wayland, then X11 at runtime. Override with `KARL2D_LINUX_WINDOWING=x11` or `wayland`.

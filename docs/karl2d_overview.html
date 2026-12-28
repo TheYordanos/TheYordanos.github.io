@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Compact reference for Karl2D, a
-beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web).">
+beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web,
+Android).">
 <title>Overview</title>
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Yordanos">
 <meta property="og:title" content="Overview">
-<meta property="og:description" content="Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web).">
-<meta property="og:url" content="https://theyordanos.github.io/docs/kark2d_overview.html">
+<meta property="og:description" content="Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web, Android).">
+<meta property="og:url" content="https://theyordanos.github.io/docs/karl2d_overview.html">
 <meta property="og:image" content="https://theyordanos.github.io/res/docs_og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://theyordanos.github.io/docs/kark2d_overview.html">
+<link rel="canonical" href="https://theyordanos.github.io/docs/karl2d_overview.html">
 <link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
 <link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
 
@@ -45,7 +46,7 @@ beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web).">
 			<div id="docs-results" aria-live="polite"></div>
 		</div>
 
-		<nav class="docs-pages" aria-label="Karl2D documentation"><p class="side-label">Karl2D</p><ul><li><a href="kark2d_overview.html" aria-current="page">Overview</a></li></ul></nav>
+		<nav class="docs-pages" aria-label="Karl2D documentation"><p class="side-label">Karl2D</p><ul><li><a href="karl2d_overview.html" aria-current="page">Overview</a></li><li><a href="karl2d_examples.html">Examples</a></li></ul></nav>
 
 				<nav id="TOC" role="doc-toc" aria-label="On this page">
 			<p class="toc-title">On this page</p>
@@ -62,6 +63,8 @@ class="anchor-mark">#</span></a></li>
 class="anchor-mark">#</span></a></li>
 <li><a href="#textures-and-images" id="toc-textures-and-images">Textures
 and images <span class="anchor-mark">#</span></a></li>
+<li><a href="#images" id="toc-images">Images <span
+class="anchor-mark">#</span></a></li>
 <li><a href="#fonts" id="toc-fonts">Fonts <span
 class="anchor-mark">#</span></a></li>
 <li><a href="#audio" id="toc-audio">Audio <span
@@ -76,6 +79,8 @@ class="anchor-mark">#</span></a></li>
 class="anchor-mark">#</span></a></li>
 <li><a href="#web-builds" id="toc-web-builds">Web builds <span
 class="anchor-mark">#</span></a></li>
+<li><a href="#android-builds" id="toc-android-builds">Android builds
+<span class="anchor-mark">#</span></a></li>
 <li><a href="#platform-notes" id="toc-platform-notes">Platform notes
 <span class="anchor-mark">#</span></a></li>
 </ul>
@@ -85,11 +90,11 @@ class="anchor-mark">#</span></a></li>
 
 <main>
 <header>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="kark2d_overview.html">Karl2D</a></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="karl2d_overview.html">Karl2D</a></nav>
 <h1>Overview</h1>
 <p class="description">Compact reference for Karl2D, a beginner friendly
-2D game library for Odin (Windows, Linux, Mac, Web).</p>
-<p class="meta doc-meta"><span>Updated <time datetime="2026-11-22">2026-11-22</time></span></p>
+2D game library for Odin (Windows, Linux, Mac, Web, Android).</p>
+<p class="meta doc-meta"><span>beta-2026-12</span><span>Updated <time datetime="2026-12-28">2026-12-28</time></span></p>
 <p class="source"><span class="source-label">Source</span><a href="https://github.com/karl-zylinski/karl2d" rel="noopener">github.com/karl-zylinski/karl2d</a></p>
 </header>
 
@@ -99,6 +104,12 @@ Website: <a href="https://karl2d.com">karl2d.com</a></p>
 with few dependencies and no emscripten for web builds. Everything is
 called as <code>k2.name</code>. This page follows the API overview file
 <code>karl2d.doc.odin</code>.</p>
+<blockquote>
+<p><strong>Status:</strong> Karl2D is no longer developed or maintained.
+It is now public domain (Unlicense), so you can fork it or reuse parts
+of it without attribution. This page describes the code as of
+2026-12-27.</p>
+</blockquote>
 <h2 id="getting-started">Getting started <a href="#getting-started"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -378,20 +389,32 @@ class="anchor-mark">#</span></a></h2>
 <td>Same, from position and size</td>
 </tr>
 <tr>
-<td><code>draw_rect_outline(rect, thickness, color)</code></td>
-<td></td>
+<td><code>draw_rect_outline(rect, thickness, color, placement, origin, rotation)</code></td>
+<td><code>placement</code> is <code>.Inside</code> (default),
+<code>.Center</code> or <code>.Outside</code></td>
+</tr>
+<tr>
+<td><code>draw_rect_outline_vec(pos, size, thickness, color, ...)</code></td>
+<td>Same, from position and size</td>
 </tr>
 <tr>
 <td><code>draw_circle(center, radius, color, segments := 16)</code></td>
 <td>Made of slices, raise <code>segments</code> for big circles</td>
 </tr>
 <tr>
-<td><code>draw_circle_outline(center, radius, thickness, color, segments)</code></td>
-<td></td>
+<td><code>draw_circle_outline(center, radius, thickness, color, placement, segments)</code></td>
+<td>A ring. <code>placement</code> as above, default
+<code>.Inside</code> (older versions centered it on the edge). Name
+<code>segments</code> when passing it</td>
 </tr>
 <tr>
 <td><code>draw_line(start, end, thickness, color)</code></td>
 <td></td>
+</tr>
+<tr>
+<td><code>draw_line_strip(points, thickness, color, closed := false)</code></td>
+<td>Connected lines. <code>closed</code> joins the last point to the
+first</td>
 </tr>
 <tr>
 <td><code>draw_triangle([3]Vec2, color)</code></td>
@@ -444,9 +467,8 @@ aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>A <code>Texture</code> is a handle to a GPU texture, so query its
 size with <code>get_texture_width/height/size</code> (there are no
-<code>width</code>/<code>height</code> fields). An <code>Image</code>
-(<code>pixels []Color</code>, <code>width</code>, <code>height</code>)
-is in RAM, always RGBA8 with straight alpha.</p>
+<code>width</code>/<code>height</code> fields). An <code>Image</code> is
+the CPU-side counterpart, see <a href="#images">Images</a>.</p>
 <table>
 <colgroup>
 <col style="width: 68%" />
@@ -461,8 +483,8 @@ is in RAM, always RGBA8 with straight alpha.</p>
 <tbody>
 <tr>
 <td><code>load_texture_from_file(name, options)</code></td>
-<td>PNG, BMP, TGA. Baseline PNG only, <strong>no progressive
-PNG</strong></td>
+<td>PNG, JPEG, BMP, TGA, QOI. Decoded by Odin’s <code>core:image</code>,
+so format support follows your compiler version</td>
 </tr>
 <tr>
 <td><code>load_texture_from_bytes(bytes, options)</code></td>
@@ -485,11 +507,6 @@ from <code>get_mip_level_width/height</code></td>
 <tr>
 <td><code>create_texture(w, h, format, mip_levels := 1)</code></td>
 <td>Empty texture</td>
-</tr>
-<tr>
-<td><code>load_image_from_file/bytes</code>,
-<code>destroy_image</code></td>
-<td>Images</td>
 </tr>
 <tr>
 <td><code>update_texture(tex, bytes, rect, pitch := 0, mip_level := 0)</code></td>
@@ -566,6 +583,84 @@ current target.</p>
 k2.clear(k2.DARK_GREEN)
 draw_world_small()
 k2.set_render_texture(nil)</code></pre>
+<h2 id="images">Images <a href="#images" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>An <code>Image</code> (<code>pixels []Color</code>,
+<code>width</code>, <code>height</code>) is in RAM, always RGBA8 with
+straight alpha. Loading, creating and editing images works before
+<code>init</code>. Reading the screen or a render texture needs the
+renderer.</p>
+<table>
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_image(w, h, allocator)</code></td>
+<td>New blank image</td>
+</tr>
+<tr>
+<td><code>load_image_from_file/bytes(data, allocator, temp_allocator)</code></td>
+<td>From a file or an encoded file in memory</td>
+</tr>
+<tr>
+<td><code>load_image_from_screen(allocator)</code></td>
+<td>Screenshot. Draws the current batch first, may be slow</td>
+</tr>
+<tr>
+<td><code>load_image_from_render_texture(rt, allocator, mip_level := 0)</code></td>
+<td>Read back a render texture, may be expensive</td>
+</tr>
+<tr>
+<td><code>destroy_image(img, allocator)</code></td>
+<td>Pass the allocator you created it with</td>
+</tr>
+<tr>
+<td><code>image_get_pixel(img, x, y)</code>,
+<code>image_set_pixel(img, x, y, color)</code></td>
+<td>One pixel</td>
+</tr>
+<tr>
+<td><code>image_fill(img, color)</code>,
+<code>image_fill_rect(img, rect, color)</code></td>
+<td>Fill</td>
+</tr>
+<tr>
+<td><code>image_blit(dst, pos, src)</code></td>
+<td>Copy <code>src</code> into <code>dst</code></td>
+</tr>
+<tr>
+<td><code>image_blit_rect(dst, pos, src, src_rect)</code></td>
+<td>Copy part of <code>src</code></td>
+</tr>
+<tr>
+<td><code>image_blit_fit(dst, dst_rect, src, src_rect)</code></td>
+<td>Copy and rescale (point filtering)</td>
+</tr>
+<tr>
+<td><code>get_image_rect(img)</code></td>
+<td><code>{0, 0, w, h}</code></td>
+</tr>
+<tr>
+<td><code>save_image_to_file(img, name, format)</code></td>
+<td><code>.PNG</code>, <code>.QOI</code>, <code>.TGA</code>,
+<code>.BMP</code>, <code>.JPEG</code>. The file extension is
+ignored</td>
+</tr>
+<tr>
+<td><code>save_image_to_bytes(img, format)</code></td>
+<td>A complete encoded file in memory</td>
+</tr>
+</tbody>
+</table>
 <h2 id="fonts">Fonts <a href="#fonts" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -729,8 +824,15 @@ behind them.</p>
 <h2 id="shaders">Shaders <a href="#shaders" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
-<p>Source files use the shading language of your render backend (D3D11,
-OpenGL or WebGL). There is no cross-API translation yet.</p>
+<p>Shaders are written once in GLSL (close to version 330, with some
+features removed). Karl2D’s own compiler turns them into what each
+backend needs. See <code>default_shaders</code> for the format. Loading
+is two steps: compile, then load.</p>
+<pre class="odin"><code>compiled, errors, compiled_ok := k2.compile_shader_from_files(&quot;&quot;, &quot;wave.glsl&quot;)
+if !compiled_ok { panic(k2.format_shader_compile_errors(errors, &quot;Shader failed&quot;)) }
+
+shader, load_error, loaded := k2.load_shader(compiled)
+if !loaded { panic(load_error) }</code></pre>
 <table>
 <colgroup>
 <col style="width: 68%" />
@@ -744,12 +846,24 @@ OpenGL or WebGL). There is no cross-API translation yet.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>load_shader_from_file(vert, frag, layout_formats)</code></td>
-<td>Pass the same file twice if both stages are in it</td>
+<td><code>compile_shader_from_files(vert, frag, allocator, debug_info)</code></td>
+<td><code>""</code> means the default shader for that stage.
+<code>#include</code> is resolved for you</td>
 </tr>
 <tr>
-<td><code>load_shader_from_bytes(vert, frag, layout_formats)</code></td>
-<td>From memory</td>
+<td><code>compile_shader_from_bytes(vert, frag, ...)</code></td>
+<td>From memory. Use
+<code>DEFAULT_VERTEX_SHADER</code>/<code>DEFAULT_FRAGMENT_SHADER</code>
+for defaults. Pass <code>load_include</code> if you use
+<code>#include</code></td>
+</tr>
+<tr>
+<td><code>format_shader_compile_errors(errors, heading)</code></td>
+<td>One readable string</td>
+</tr>
+<tr>
+<td><code>load_shader(compiled, input_formats)</code></td>
+<td>Returns <code>(Shader, Load_Shader_Error, bool)</code></td>
 </tr>
 <tr>
 <td><code>set_shader(shader)</code> / <code>set_shader(nil)</code></td>
@@ -773,9 +887,22 @@ OpenGL or WebGL). There is no cross-API translation yet.</p>
 </tr>
 </tbody>
 </table>
-<p>A failed load makes <code>set_shader</code> do nothing. Default
-inputs are position, texcoord and color. <code>layout_formats</code> can
-usually stay default.</p>
+<ul>
+<li>Compile errors and load errors are only valid during the current
+frame</li>
+<li>A shader that failed to load is safe to pass to
+<code>set_shader</code>, which then does nothing</li>
+<li>Default inputs are position, texcoord and color.
+<code>input_formats</code> (<code>{name, format}</code>) can usually
+stay default</li>
+<li>To compile ahead of time:
+<code>odin run karl2d/shader_compiler -- vertex.glsl fragment.glsl -out:my_shader.k2shader</code>,
+then cast the file’s bytes to <code>k2.Compiled_Shader</code></li>
+<li><strong>Upgrading:</strong> <code>load_shader_from_file/bytes</code>
+were removed, <code>layout_formats</code> is now
+<code>input_formats</code>, and HLSL or WebGL-specific sources must be
+rewritten as GLSL</li>
+</ul>
 <h2 id="math-helpers">Math helpers <a href="#math-helpers"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -858,7 +985,8 @@ no spaces. Returns <code>.None</code>, <code>.Invalid_URL</code> or
 <code>.Failed_To_Open</code></li>
 <li><strong>Icon and logo:</strong> <code>make_karl2d_icon(size)</code>
 (multiple of 16), <code>make_karl2d_logo(width)</code> (multiple of 30).
-Free with <code>destroy_image</code></li>
+Both take an optional <code>allocator</code>. Free with
+<code>destroy_image</code></li>
 <li><strong>Hot reload:</strong> keep the pointer from <code>init</code>
 and call <code>set_internal_state(ptr)</code> after reloading the
 library</li>
@@ -901,15 +1029,33 @@ starting <code>#+build !js</code> (calls
 <code>load_texture_from_bytes(#load(name))</code>). The <code>$</code>
 makes <code>name</code> a compile-time constant, which
 <code>#load</code> needs.</p>
+<h2 id="android-builds">Android builds <a href="#android-builds"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre><code>odin run karl2d/build_android -- . -run</code></pre>
+<ul>
+<li><code>-run</code> installs and starts the app on a phone connected
+with USB or wireless debugging. Without it you get an
+<code>.apk</code></li>
+<li>No Android SDK or Java?
+<code>odin run karl2d/build_android/setup</code> downloads a portable
+copy</li>
+<li>Bundle assets with <code>-assets:sprites/*.png</code> (file, folder
+or pattern, repeatable). Karl2D’s loaders find them. Your own file code
+needs the <code>/android_asset/</code> prefix</li>
+<li>Builds <code>arm64-v8a</code> with minimum OS version 29 by default.
+Change CPU types with <code>-abis:</code></li>
+</ul>
 <h2 id="platform-notes">Platform notes <a href="#platform-notes"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
-<p>Backends: D3D11, OpenGL and WebGL. On Windows pick with
+<p>Platforms: Windows, Linux, Mac, Web and Android. Backends: D3D11,
+OpenGL (including GL ES) and WebGL. On Windows pick with
 <code>-define:KARL2D_RENDER_BACKEND=gl</code> or <code>d3d11</code>. On
 Linux Karl2D tries Wayland, then X11 at runtime. Override with
 <code>KARL2D_LINUX_WINDOWING=x11</code> or <code>wayland</code>.</p>
 
-
+<nav class="series-pager" aria-label="Series navigation"><a class="next" rel="next" href="karl2d_examples.html"><span class="pager-label">Next</span><span class="pager-title">Examples</span></a></nav>
 </main>
 </div>
 

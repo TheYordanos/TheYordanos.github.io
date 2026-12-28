@@ -14,6 +14,20 @@
 <summary>How a static website makes everyone hear the same song at the same moment, using nothing but the clock.</summary>
 </entry>
 <entry>
+<title>[Doc] Karl2D: Examples</title>
+<link href="https://theyordanos.github.io/docs/karl2d_examples.html"/>
+<id>https://theyordanos.github.io/docs/karl2d_examples.html</id>
+<updated>2026-12-28T00:00:00Z</updated>
+<summary>Small, complete Karl2D programs for movement, drawing, cameras, images, audio and shaders in Odin.</summary>
+</entry>
+<entry>
+<title>[Doc] Karl2D: Overview</title>
+<link href="https://theyordanos.github.io/docs/karl2d_overview.html"/>
+<id>https://theyordanos.github.io/docs/karl2d_overview.html</id>
+<updated>2026-12-28T00:00:00Z</updated>
+<summary>Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web, Android).</summary>
+</entry>
+<entry>
 <title>[Gist] Compress audio folder using FFMPEG and Python</title>
 <link href="https://theyordanos.github.io/gists/compress_audio.html"/>
 <id>https://theyordanos.github.io/gists/compress_audio.html</id>
@@ -94,13 +108,6 @@
 <link href="https://theyordanos.github.io/gists/vim_and_neovim_config.html"/>
 <id>https://theyordanos.github.io/gists/vim_and_neovim_config.html</id>
 <updated>2026-11-23T00:00:00Z</updated>
-</entry>
-<entry>
-<title>[Doc] Karl2D: Overview</title>
-<link href="https://theyordanos.github.io/docs/kark2d_overview.html"/>
-<id>https://theyordanos.github.io/docs/kark2d_overview.html</id>
-<updated>2026-11-22T00:00:00Z</updated>
-<summary>Compact reference for Karl2D, a beginner friendly 2D game library for Odin (Windows, Linux, Mac, Web).</summary>
 </entry>
 <entry>
 <title>[Article] Sidewinder Algorithm</title>
