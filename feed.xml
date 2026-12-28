@@ -4,8 +4,15 @@
 <link href="https://theyordanos.github.io/"/>
 <link rel="self" href="https://theyordanos.github.io/feed.xml"/>
 <id>https://theyordanos.github.io/</id>
-<updated>2026-12-25T00:00:00Z</updated>
+<updated>2026-12-28T00:00:00Z</updated>
 <author><name>Yordanos Z.</name></author>
+<entry>
+<title>[Article] A radio station without a server</title>
+<link href="https://theyordanos.github.io/articles/radio_without_server.html"/>
+<id>https://theyordanos.github.io/articles/radio_without_server.html</id>
+<updated>2026-12-28T00:00:00Z</updated>
+<summary>How a static website makes everyone hear the same song at the same moment, using nothing but the clock.</summary>
+</entry>
 <entry>
 <title>[Gist] Compress audio folder using FFMPEG and Python</title>
 <link href="https://theyordanos.github.io/gists/compress_audio.html"/>

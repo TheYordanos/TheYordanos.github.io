@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How a static website makes everyone
+hear the same song at the same moment, using nothing but the clock.">
+<title>A radio station without a server</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="A radio station without a server">
+<meta property="og:description" content="How a static website makes everyone hear the same song at the same moment, using nothing but the clock.">
+<meta property="og:url" content="https://theyordanos.github.io/articles/radio_without_server.html">
+<meta property="og:image" content="https://etiopix.github.io">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/articles/radio_without_server.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<main>
+<header>
+<h1>A radio station without a server</h1>
+<p class="description">How a static website makes everyone hear the same
+song at the same moment, using nothing but the clock.</p>
+<p class="meta"><time datetime="2026-12-28">2026-12-28</time></p>
+
+</header>
+
+
+
+<nav id="TOC" role="doc-toc" aria-label="Table of contents">
+<p class="toc-title">Contents</p>
+<ul>
+<li><a href="#the-trick" id="toc-the-trick">The trick <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#making-the-song-list" id="toc-making-the-song-list">Making
+the song list <span class="anchor-mark">#</span></a></li>
+<li><a href="#a-shuffle-everyone-agrees-on"
+id="toc-a-shuffle-everyone-agrees-on">A shuffle everyone agrees on <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#whats-on-right-now" id="toc-whats-on-right-now">What’s on
+right now? <span class="anchor-mark">#</span></a></li>
+<li><a href="#history-for-free" id="toc-history-for-free">History for
+free <span class="anchor-mark">#</span></a></li>
+<li><a href="#the-browser-says-no" id="toc-the-browser-says-no">The
+browser says no <span class="anchor-mark">#</span></a></li>
+<li><a href="#real-devices-are-messy"
+id="toc-real-devices-are-messy">Real devices are messy <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#the-time-i-was-too-clever"
+id="toc-the-time-i-was-too-clever">The time I was too clever <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#what-it-cant-do" id="toc-what-it-cant-do">What it can’t do
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#why-i-like-it" id="toc-why-i-like-it">Why I like it <span
+class="anchor-mark">#</span></a></li>
+</ul>
+</nav>
+
+<figure>
+<img src="../res/products/ethiopiques/tn.webp"
+alt="Éthiopiques Radio" />
+<figcaption aria-hidden="true"><a
+href="https://etiopix.github.io">Éthiopiques Radio</a></figcaption>
+</figure>
+<p>I wanted a radio station for <a
+href="https://ethiopiquesseries.bandcamp.com">Éthiopiques</a>, the long
+series of Ethiopian music reissues. Not a playlist with a play button,
+but a radio: you open the page and something is already playing, and
+whoever else opens it hears the same thing.</p>
+<p>The catch is that the site lives on GitHub Pages. There is no server
+of mine to keep time, pick songs or stream anything. It only hands out
+files.</p>
+<p>It turns out you don’t need one. <strong>The clock can be the radio
+station.</strong></p>
+<h2 id="the-trick">The trick <a href="#the-trick" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>A radio broadcast is really just an agreement about what is playing
+at each moment. A server usually makes that decision and tells everyone.
+But if every browser can work out the same answer by itself, nobody has
+to tell them anything.</p>
+<p>All each browser needs is:</p>
+<ol type="1">
+<li>the same list of songs, with their lengths</li>
+<li>the same way of ordering them</li>
+<li>the current time</li>
+</ol>
+<p>The first is a file, the second is code, and every device already has
+the third.</p>
+<h2 id="making-the-song-list">Making the song list <a
+href="#making-the-song-list" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>A web page can’t look inside a folder on a server, so a small Python
+script does it before I upload. It reads the tags from each audio file
+and writes <code>playlist.js</code>:</p>
+<pre class="js"><code>window.PLAYLIST = [
+    {
+        &quot;src&quot;: &quot;songs/tezeta.mp3&quot;,
+        &quot;title&quot;: &quot;Tezeta&quot;,
+        &quot;artist&quot;: &quot;Mulatu Astatke&quot;,
+        &quot;album&quot;: &quot;Éthiopiques 4&quot;,
+        &quot;duration&quot;: 372.4,
+        &quot;cover&quot;: &quot;covers/3f9a0c.jpg&quot;
+    }
+];</code></pre>
+<p>The duration matters most. It lets the browser lay out the whole
+schedule without downloading a single song.</p>
+<h2 id="a-shuffle-everyone-agrees-on">A shuffle everyone agrees on <a
+href="#a-shuffle-everyone-agrees-on" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>A radio should feel shuffled, but <code>Math.random()</code> gives
+every visitor a different order. What I need is randomness that can be
+repeated: a <em>seeded</em> generator. Give it the same number and it
+produces the same sequence, on any device.</p>
+<pre class="js"><code>function random(seed) {
+    return () =&gt; {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let value = Math.imul(seed ^ (seed &gt;&gt;&gt; 15), 1 | seed);
+        value = (value + Math.imul(value ^ (value &gt;&gt;&gt; 7), 61 | value)) ^ value;
+        return ((value ^ (value &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;
+    };
+}</code></pre>
+<p>This one is known as
+mulberry32.<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">You
+don’t need to follow the bit twiddling. All that matters is that it
+takes a seed, and that the same seed always gives the same
+numbers.</span> Plug it into an ordinary Fisher–Yates shuffle and
+<code>shuffle(songs, 42)</code> returns the same order for
+everybody.</p>
+<h2 id="whats-on-right-now">What’s on right now? <a
+href="#whats-on-right-now" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Picture all the songs laid end to end. One full pass is a
+<em>cycle</em>. Cycles have been repeating since 1 January 1970, the
+moment computers count time
+from.<label for="sn-2" class="sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">The
+station has technically been on air for decades. It just had no
+listeners.</span></p>
+<p>To find the current song:</p>
+<ul>
+<li>divide the time by the cycle length to get the cycle number</li>
+<li>shuffle the songs using that number as the seed</li>
+<li>walk through the list, subtracting durations, until the remainder
+lands inside a song</li>
+</ul>
+<pre class="js"><code>function locate(time) {
+    const cycle = Math.floor(time / cycleLength);
+    const order = shuffle(songs, cycle);
+    let offset = time - cycle * cycleLength;
+    let index = 0;
+    while (index &lt; order.length - 1 &amp;&amp; offset &gt;= order[index].duration) {
+        offset -= order[index].duration;
+        index++;
+    }
+    const next = order[index + 1] || shuffle(songs, cycle + 1)[0];
+    return { song: order[index], offset, next };
+}</code></pre>
+<p>This is the heart of the site. It answers “which song, and how far
+into it?” for any moment. Each cycle gets a new order, and every song
+plays once before the order changes.</p>
+<p>Tuning in is then short: ask <code>locate</code> about now, load that
+song, and jump to <code>offset</code>. When the song ends, ask
+again.</p>
+<h2 id="history-for-free">History for free <a href="#history-for-free"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Because <code>locate</code> works for <em>any</em> moment, it also
+works for the past. To list what played earlier, step back to just
+before the current song started, ask what was on, step back to before
+<em>that</em> one started, and repeat.</p>
+<p>Nothing is saved anywhere. A first-time visitor can see the last
+twenty songs, including ones that “played” while nobody was
+listening.</p>
+<h2 id="the-browser-says-no">The browser says no <a
+href="#the-browser-says-no" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Most browsers won’t let a page make sound until you’ve interacted
+with it. A radio that waits politely at 0:00 isn’t much of a radio.</p>
+<p>So when sound is blocked, the station carries on muted. The timeline
+moves, songs change, and a small “Tap anywhere for sound” appears. When
+you tap, you join wherever the station has got to.</p>
+<p>One detail caught me out. Jumping to the right position
+<em>before</em> playback had started was sometimes ignored, and the song
+began again from the top. Starting playback first and seeking afterwards
+fixed it.</p>
+<h2 id="real-devices-are-messy">Real devices are messy <a
+href="#real-devices-are-messy" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The idea is tidy. The rest of the work was dealing with everything
+that isn’t.</p>
+<p><strong>Lengths are never exact.</strong> A file can end a fraction
+before the schedule says it should. Asking “what’s on?” at that instant
+returns the song that just finished. If it has under two seconds left,
+the player skips ahead to the next one.</p>
+<p><strong>Headphones have buttons.</strong> Earbuds, lock screens and
+keyboards can pause and scrub audio. A radio can’t stop anyone pausing,
+but it can ignore seeking, and jump back to the live position when play
+is pressed again.</p>
+<p><strong>Loading takes time.</strong> Only the current song is
+downloaded. In its last thirty seconds, the next one starts loading in
+the background.</p>
+<h2 id="the-time-i-was-too-clever">The time I was too clever <a
+href="#the-time-i-was-too-clever" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>My first version didn’t trust the visitor’s clock. It asked the web
+server for the time and corrected the difference, using the response
+headers.</p>
+<p>Soon, reloading the page could rewind the station by several songs,
+and two computers side by side disagreed by about thirty seconds. My
+best explanation is that GitHub Pages serves cached copies, and my code
+added the age of the cache on top of the server’s
+date.<label for="sn-3" class="sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">I
+never proved this. I removed the correction and went back to the
+device’s own clock.</span></p>
+<p>The lesson: most devices already set their clocks automatically, and
+they’re good enough. My fix for a rare problem had likely created a
+common one.</p>
+<h2 id="what-it-cant-do">What it can’t do <a href="#what-it-cant-do"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<ul>
+<li><strong>It isn’t perfectly in sync.</strong> Expect a few seconds
+between devices, more on a slow connection. You’d only notice with two
+of them in one room.</li>
+<li><strong>A wrong clock means a different station.</strong> Someone
+whose clock is off hears a different part of the schedule.</li>
+<li><strong>Changing the songs rewrites time.</strong> Add one track and
+the cycle length changes, so the whole schedule moves, past
+included.</li>
+<li><strong>There’s no live anything.</strong> No DJ, no listener count,
+no interrupting for an announcement. Those need a real server.</li>
+</ul>
+<h2 id="why-i-like-it">Why I like it <a href="#why-i-like-it"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The whole station is a few static files. There’s nothing to restart
+and no database to back up, and ten listeners ask nothing more of my
+code than one
+does.<label for="sn-4" class="sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle"><span class="sidenote">The
+host still has bandwidth limits, and the music still has owners. A
+clever schedule solves neither.</span></p>
+<p>And the idea travels. Anything that should be the same for everyone
+at a given moment, such as a daily puzzle, a rotating quote or a shared
+countdown, can be built the same way: take the time, seed something with
+it, and let every browser reach the same answer on its own.</p>
+<ul>
+<li>Visit the site here - <a
+href="https://etiopix.github.io">etiopix.github.io</a></li>
+<li>Source code on <a
+href="https://github.com/etiopix/etiopix.github.io">github</a></li>
+</ul>
+
+
+</main>
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</body>
+</html>
