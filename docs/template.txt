@@ -33,11 +33,6 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 
 <div class="docs-layout">
 <aside class="docs-nav">
-	<input type="checkbox" id="docs-toggle" class="docs-toggle" aria-label="Show contents">
-	<div class="docs-head">
-		<label class="docs-menu-btn" for="docs-toggle">Contents &#9776;</label>
-	</div>
-
 	<div class="docs-body">
 		<div class="docs-search">
 			<input type="search" id="docs-search" data-project="$docs_project$" placeholder="$if(docs_project)$Search $docs_project$$else$Search docs$endif$" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
