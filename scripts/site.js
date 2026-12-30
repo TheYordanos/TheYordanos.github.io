@@ -129,3 +129,28 @@
 		if (e.key === "Escape") { input.value = ""; run(); }
 	});
 })();
+
+(function () {
+	"use strict";
+
+	var main = document.querySelector("main");
+	if (!main || !window.ResizeObserver) return;
+	var wide = window.matchMedia("(min-width: 72rem)");
+
+	function stack() {
+		var notes = main.querySelectorAll(".sidenote");
+		notes.forEach(function (n) { n.style.marginTop = ""; });
+		if (!wide.matches) return;
+		var bottom = -Infinity;
+		notes.forEach(function (n) {
+			if (!n.getClientRects().length) return; // hidden
+			var gap = bottom + 8 - n.getBoundingClientRect().top;
+			if (gap > 0) n.style.marginTop = gap + "px";
+			bottom = n.getBoundingClientRect().bottom;
+		});
+	}
+
+	new ResizeObserver(stack).observe(main);
+	wide.addEventListener("change", stack);
+	window.addEventListener("load", stack);
+})();

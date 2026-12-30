@@ -134,9 +134,20 @@ main { background: var(--bg); counter-reset: sn; padding-inline: 1rem; }
 		float: right;
 		clear: right;
 		width: 13rem;
-		margin: 0 -14.5rem 1rem 0;
+		margin: 0 -15.5rem 1rem 0;
 	}
 	.sidenote-number { cursor: default; }
+
+	main { position: relative; }
+	main table .sidenote,
+	main table .margin-toggle:checked + .sidenote {
+		position: absolute;
+		left: calc(100% + 1.5rem);
+		margin: 0;
+		text-align: left;
+		font-weight: normal;
+		white-space: normal;
+	}
 }
 
 section ul { list-style: none; padding: 0; margin: 0 0 1rem; }
