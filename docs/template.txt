@@ -22,6 +22,8 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 <script src="../scripts/site.js" defer></script>
 </head>
 <body class="docs-page">
+
+<main>
 <header class="topbar">
 	<a class="brand" href="../index.html">Yordanos Z.</a>
 	<div class="topbar-tools">
@@ -31,26 +33,22 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 	</div>
 </header>
 
-<div class="docs-layout">
-<aside class="docs-nav">
-	<div class="docs-body">
-		<div class="docs-search">
-			<input type="search" id="docs-search" data-project="$docs_project$" placeholder="$if(docs_project)$Search $docs_project$$else$Search docs$endif$" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
-			<div id="docs-results" aria-live="polite"></div>
-		</div>
-
-		$if(docs_nav)$$docs_nav$$endif$
-
-		$if(toc)$
-		<nav id="TOC" role="doc-toc" aria-label="On this page">
-			<p class="toc-title">On this page</p>
-			$table-of-contents$
-		</nav>
-		$endif$
+<div class="docs-body">
+	<div class="docs-search">
+		<input type="search" id="docs-search" data-project="$docs_project$" placeholder="$if(docs_project)$Search $docs_project$$else$Search docs$endif$" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
+		<div id="docs-results" aria-live="polite"></div>
 	</div>
-</aside>
 
-<main>
+	$if(docs_nav)$$docs_nav$$endif$
+
+	$if(toc)$
+	<nav id="TOC" role="doc-toc" aria-label="On this page">
+		<p class="toc-title">On this page</p>
+		$table-of-contents$
+	</nav>
+	$endif$
+</div>
+
 <header>
 $if(docs_crumbs)$$docs_crumbs$$endif$
 <h1>$title$</h1>
@@ -62,10 +60,10 @@ $if(source_link)$$source_link$$endif$
 $body$
 
 $if(docs_pager)$$docs_pager$$endif$
-</main>
-</div>
 
 <hr>
 <footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</main>
+
 </body>
 </html>

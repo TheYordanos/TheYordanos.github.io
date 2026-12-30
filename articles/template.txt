@@ -22,6 +22,8 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 <script src="../scripts/site.js" defer></script>
 </head>
 <body>
+
+<main>
 <header class="topbar">
 	<a class="brand" href="../index.html">Yordanos Z.</a>
 	<div class="topbar-tools">
@@ -31,7 +33,6 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 	</div>
 </header>
 
-<main>
 <header>
 <h1>$title$</h1>
 $if(description)$<p class="description">$description$</p>$endif$
@@ -51,9 +52,10 @@ $endif$
 $body$
 
 $if(series_pager)$$series_pager$$endif$
-</main>
 
 <hr>
 <footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+
+</main>
 </body>
 </html>

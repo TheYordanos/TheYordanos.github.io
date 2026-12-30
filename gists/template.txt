@@ -22,6 +22,8 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 <script src="../scripts/site.js" defer></script>
 </head>
 <body>
+
+<main>
 <header class="topbar">
 	<a class="brand" href="../index.html">Yordanos Z.</a>
 	<div class="topbar-tools">
@@ -31,7 +33,6 @@ $if(og_description)$<meta property="og:description" content="$og_description$">$
 	</div>
 </header>
 
-<main>
 <header>
 <h1>$title$</h1>
 $if(description)$<p class="description">$description$</p>$endif$
@@ -42,9 +43,10 @@ $if(source_link)$$source_link$$endif$
 $if(gist_files)$$gist_files$$endif$
 
 $body$
-</main>
 
 <hr>
 <footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</main>
+
 </body>
 </html>
