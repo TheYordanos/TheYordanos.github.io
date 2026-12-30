@@ -70,6 +70,19 @@ class="anchor-mark">#</span></a></li>
 class="anchor-mark">#</span></a></li>
 <li><a href="#gamepad-and-touch" id="toc-gamepad-and-touch">Gamepad and
 touch <span class="anchor-mark">#</span></a></li>
+<li><a href="#aim-and-shoot" id="toc-aim-and-shoot">Aim and shoot <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#particles-with-additive-blending"
+id="toc-particles-with-additive-blending">Particles with additive
+blending <span class="anchor-mark">#</span></a></li>
+<li><a href="#text-input" id="toc-text-input">Text input <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#zoom-and-pan" id="toc-zoom-and-pan">Zoom and pan <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#looping-sound" id="toc-looping-sound">Looping sound <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#scrolling-list" id="toc-scrolling-list">Scrolling list
+<span class="anchor-mark">#</span></a></li>
 <li><a href="#works-on-desktop-and-web"
 id="toc-works-on-desktop-and-web">Works on desktop and web <span
 class="anchor-mark">#</span></a></li>
@@ -88,16 +101,26 @@ drawing, cameras, images, audio and shaders in Odin.</p>
 
 <p>Each example is a complete program that needs no asset files. Put
 Karl2D in a <code>karl2d</code> subfolder, save one example as
-<code>game.odin</code> and run <code>odin run .</code>. The procedures
-used here are described in the Overview. Karl2D is no longer maintained,
-and these were written against its code from 2026-12-27.</p>
+<code>game.odin</code> and run
+<code>odin run .</code>.<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">Keep
+one example in the folder at a time, since each has its own
+<code>package</code> name and <code>main</code>.</span> The procedures
+used here are described in the
+Overview.<label for="sn-2" class="sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">Most
+examples use fixed pixel positions. On a display with OS scaling the
+window can be larger than requested, so the drawing may fill only part
+of it.</span> Karl2D is no longer maintained, and these were written
+against its code from 2026-12-27.</p>
 <p>The official <a
 href="https://github.com/karl-zylinski/karl2d/tree/master/examples">examples
 folder</a> has larger programs.</p>
 <h2 id="move-and-collide">Move and collide <a href="#move-and-collide"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
-<p>Arrow keys or WASD move the player. Touching the coin moves it.</p>
+<p>Arrow keys or WASD move the player. Touching the coin moves
+it.<label for="sn-3" class="sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">The
+coin can reappear under the player, which scores another point straight
+away.</span></p>
 <pre class="odin"><code>package move_and_collide
 
 import k2 &quot;karl2d&quot;
@@ -142,12 +165,18 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-4" class="sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle"><span class="sidenote"><code>fmt.tprintf</code>
+allocates from the temporary allocator, so
+<code>free_all(context.temp_allocator)</code> releases that memory once
+per frame. <code>k2.update</code> does not do this for you.</span></p>
 <h2 id="shapes-and-outlines">Shapes and outlines <a
 href="#shapes-and-outlines" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Outlines are drawn inside the shape unless you pass another
-<code>Outline_Placement</code>.</p>
+<code>Outline_Placement</code>.<label for="sn-5" class="sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle"><span class="sidenote">The
+choices are <code>.Inside</code>, <code>.Center</code> and
+<code>.Outside</code>.</span></p>
 <pre class="odin"><code>package shapes
 
 import k2 &quot;karl2d&quot;
@@ -179,12 +208,19 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-6" class="sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle"><span class="sidenote">The
+rotating square uses <code>origin = {45, 45}</code>, half its size, so
+<code>{700, 120}</code> is its center and not its top-left
+corner.</span></p>
 <h2 id="sprite-animation-from-an-image">Sprite animation from an image
 <a href="#sprite-animation-from-an-image" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Builds a two frame sprite sheet in memory, uploads it and plays it.
-Space flips the sprite.</p>
+Space flips the
+sprite.<label for="sn-7" class="sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle"><span class="sidenote">A
+negative <code>source.w</code> mirrors the same frame.
+<code>source.x</code> does not need to change.</span></p>
 <pre class="odin"><code>package sprite_animation
 
 import k2 &quot;karl2d&quot;
@@ -217,12 +253,19 @@ main :: proc() {
     k2.destroy_texture(tex)
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-8" class="sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle"><span class="sidenote"><code>load_texture_from_image</code>
+copies the pixels to the GPU, so the image can be destroyed right away.
+<code>.Point</code> keeps the pixels sharp when the 16×16 frame is drawn
+at 160×160.</span></p>
 <h2 id="follow-camera-with-a-fixed-view-height">Follow camera with a
 fixed view height <a href="#follow-camera-with-a-fixed-view-height"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>The world is always 360 units high, whatever the window size. The
-text is drawn without the camera.</p>
+text is drawn without the
+camera.<label for="sn-9" class="sidenote-number"></label><input type="checkbox" id="sn-9" class="margin-toggle"><span class="sidenote">Only
+the height is fixed. A wider window shows more of the world to the
+sides.</span></p>
 <pre class="odin"><code>package follow_camera
 
 import k2 &quot;karl2d&quot;
@@ -265,12 +308,19 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-10" class="sidenote-number"></label><input type="checkbox" id="sn-10" class="margin-toggle"><span class="sidenote">The
+mouse position is converted with the same camera that is used for
+drawing, so the yellow ring stays under the cursor at any
+zoom.</span></p>
 <h2 id="buttons-and-layout">Buttons and layout <a
 href="#buttons-and-layout" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Splits the screen with the <code>rect_cut_*</code> helpers.
-<code>ui_button</code> is experimental.</p>
+<code>ui_button</code> is
+experimental.<label for="sn-11" class="sidenote-number"></label><input type="checkbox" id="sn-11" class="margin-toggle"><span class="sidenote">It
+both draws the button and returns <code>true</code> when it is clicked
+or tapped.</span></p>
 <pre class="odin"><code>package buttons
 
 import k2 &quot;karl2d&quot;
@@ -305,12 +355,18 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-12" class="sidenote-number"></label><input type="checkbox" id="sn-12" class="margin-toggle"><span class="sidenote">Each
+<code>rect_cut_*</code> call shrinks the rect you pass by pointer, so
+the order of the calls decides the layout. Here the second button is
+placed to the right of the first.</span></p>
 <h2 id="generated-sound-effect">Generated sound effect <a
 href="#generated-sound-effect" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Makes a short beep from raw samples. Space plays it. The higher the
-mouse, the higher the pitch.</p>
+mouse, the higher the
+pitch.<label for="sn-13" class="sidenote-number"></label><input type="checkbox" id="sn-13" class="margin-toggle"><span class="sidenote">Pitch
+also changes the speed, so higher beeps are shorter.</span></p>
 <pre class="odin"><code>package beep
 
 import k2 &quot;karl2d&quot;
@@ -346,12 +402,18 @@ main :: proc() {
     k2.destroy_audio_clip(clip)
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-14" class="sidenote-number"></label><input type="checkbox" id="sn-14" class="margin-toggle"><span class="sidenote">The
+clip keeps its own copy of the samples. The fade to zero avoids a click
+at the end of the sound.</span></p>
 <h2 id="pixel-art-with-a-render-texture">Pixel art with a render texture
 <a href="#pixel-art-with-a-render-texture" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Draws at 160×90 and scales up by the largest whole number that
-fits.</p>
+fits.<label for="sn-15" class="sidenote-number"></label><input type="checkbox" id="sn-15" class="margin-toggle"><span class="sidenote">Whole-number
+scaling keeps every art pixel the same size. The leftover space shows as
+black bars, and a window smaller than 160×90 crops the
+picture.</span></p>
 <pre class="odin"><code>package pixel_art
 
 import k2 &quot;karl2d&quot;
@@ -393,7 +455,10 @@ href="#paint-and-save-a-screenshot" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Hold the left mouse button to paint. S saves
-<code>painting.png</code> (desktop).</p>
+<code>painting.png</code>
+(desktop).<label for="sn-16" class="sidenote-number"></label><input type="checkbox" id="sn-16" class="margin-toggle"><span class="sidenote">The
+file goes to the working directory and replaces any existing
+<code>painting.png</code>.</span></p>
 <pre class="odin"><code>package paint
 
 import k2 &quot;karl2d&quot;
@@ -431,11 +496,18 @@ main :: proc() {
     k2.shutdown()
 }
 </code></pre>
+<p><label for="sn-17" class="sidenote-number"></label><input type="checkbox" id="sn-17" class="margin-toggle"><span class="sidenote">Fast
+mouse movements leave gaps, because one square is stamped per frame. The
+whole image is uploaded again on each painted frame, which is simple but
+wasteful for large canvases.</span></p>
 <h2 id="shader">Shader <a href="#shader" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>A fragment shader that fades colors in and out, using the default
-vertex shader. The same GLSL works on every backend.</p>
+vertex shader. The same GLSL works on every
+backend.<label for="sn-18" class="sidenote-number"></label><input type="checkbox" id="sn-18" class="margin-toggle"><span class="sidenote">Karl2D
+compiles it for each backend. The <code>in</code> names match the
+outputs of the default vertex shader.</span></p>
 <pre class="odin"><code>package shader_pulse
 
 import k2 &quot;karl2d&quot;
@@ -491,12 +563,19 @@ main :: proc() {
     k2.destroy_shader(shader)
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-19" class="sidenote-number"></label><input type="checkbox" id="sn-19" class="margin-toggle"><span class="sidenote">The
+shader affects only what is drawn between
+<code>set_shader(shader)</code> and
+<code>set_shader(nil)</code>.</span></p>
 <h2 id="gamepad-and-touch">Gamepad and touch <a
 href="#gamepad-and-touch" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>The left stick or a finger moves the dot. The bottom face button
-changes its color and rumbles while held.</p>
+changes its color and rumbles while
+held.<label for="sn-20" class="sidenote-number"></label><input type="checkbox" id="sn-20" class="margin-toggle"><span class="sidenote">This
+reads gamepad 0 only. With several fingers down, the last touch in the
+list wins.</span></p>
 <pre class="odin"><code>package gamepad_and_touch
 
 import k2 &quot;karl2d&quot;
@@ -538,13 +617,310 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-21" class="sidenote-number"></label><input type="checkbox" id="sn-21" class="margin-toggle"><span class="sidenote">The
+<code>0.2</code> dead zone checks the length of the whole stick vector,
+so it behaves the same in every direction.</span></p>
+<h2 id="aim-and-shoot">Aim and shoot <a href="#aim-and-shoot"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The barrel follows the mouse. Click to fire.</p>
+<pre class="odin"><code>package aim_and_shoot
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math&quot;
+import &quot;core:math/linalg&quot;
+
+Bullet :: struct {
+    pos, vel: k2.Vec2,
+}
+
+main :: proc() {
+    k2.init(800, 600, &quot;Aim and shoot&quot;)
+
+    cannon := k2.Vec2 {400, 300}
+    bullets: [dynamic]Bullet
+
+    for k2.update() {
+        dir := k2.get_mouse_position() - cannon
+        angle := math.atan2(dir.y, dir.x)
+
+        if k2.mouse_button_went_down(.Left) {
+            append(&amp;bullets, Bullet {cannon, linalg.normalize0(dir) * 500})
+        }
+
+        k2.clear(k2.DARK_GRAY)
+
+        // loop backwards so that removing a bullet skips none
+        for i := len(bullets) - 1; i &gt;= 0; i -= 1 {
+            b := &amp;bullets[i]
+            b.pos += b.vel * k2.get_frame_time()
+            k2.draw_circle(b.pos, 6, k2.YELLOW)
+
+            if !k2.point_in_rect(b.pos, {0, 0, 800, 600}) {
+                unordered_remove(&amp;bullets, i)
+            }
+        }
+
+        k2.draw_rect({cannon.x, cannon.y, 60, 16}, k2.LIGHT_BLUE, origin = {0, 8}, rotation = angle)
+        k2.draw_circle(cannon, 20, k2.BLUE, segments = 32)
+        k2.present()
+    }
+
+    delete(bullets)
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-22" class="sidenote-number"></label><input type="checkbox" id="sn-22" class="margin-toggle"><span class="sidenote"><code>origin = {0, 8}</code>
+puts the pivot at the middle of the barrel’s left end.
+<code>unordered_remove</code> is fast but changes the order of the
+bullets, which does not matter here.</span></p>
+<h2 id="particles-with-additive-blending">Particles with additive
+blending <a href="#particles-with-additive-blending" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Hold the left mouse button to make sparks. Overlapping sparks add up
+and glow.</p>
+<pre class="odin"><code>package particles
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math/rand&quot;
+
+Particle :: struct {
+    pos, vel: k2.Vec2,
+    life: f32,
+}
+
+main :: proc() {
+    k2.init(800, 600, &quot;Particles&quot;)
+
+    particles: [dynamic]Particle
+
+    for k2.update() {
+        dt := k2.get_frame_time()
+
+        if k2.mouse_button_is_held(.Left) {
+            for _ in 0..&lt;5 {
+                vel := k2.Vec2 {rand.float32_range(-100, 100), rand.float32_range(-200, 0)}
+                append(&amp;particles, Particle {k2.get_mouse_position(), vel, 1})
+            }
+        }
+
+        k2.clear(k2.BLACK)
+        k2.set_blend_mode(.Additive)
+
+        for i := len(particles) - 1; i &gt;= 0; i -= 1 {
+            p := &amp;particles[i]
+            p.life -= dt
+
+            if p.life &lt;= 0 {
+                unordered_remove(&amp;particles, i)
+                continue
+            }
+
+            p.vel.y += 300 * dt
+            p.pos += p.vel * dt
+            k2.draw_circle(p.pos, 6, k2.color_alpha(k2.ORANGE, u8(p.life * 255)))
+        }
+
+        k2.set_blend_mode(.Alpha)
+        k2.present()
+    }
+
+    delete(particles)
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-23" class="sidenote-number"></label><input type="checkbox" id="sn-23" class="margin-toggle"><span class="sidenote"><code>life</code>
+goes from 1 to 0 over one second and also sets the alpha, so sparks fade
+out. Set the blend mode back to <code>.Alpha</code> before drawing
+anything that should not glow.</span></p>
+<h2 id="text-input">Text input <a href="#text-input" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Type a name. Backspace deletes and Enter confirms.</p>
+<pre class="odin"><code>package text_input
+
+import k2 &quot;karl2d&quot;
+import &quot;core:fmt&quot;
+import &quot;core:strings&quot;
+
+main :: proc() {
+    k2.init(640, 360, &quot;Text input&quot;)
+
+    name := strings.builder_make()
+    done := false
+
+    for k2.update() {
+        if !done {
+            for r in k2.get_typed_runes() {
+                if r &gt;= 32 &amp;&amp; r != 127 { strings.write_rune(&amp;name, r) }
+            }
+
+            if k2.key_went_down(.Backspace, allow_repeat = true) { strings.pop_rune(&amp;name) }
+            if k2.key_went_down(.Enter) { done = true }
+        }
+
+        k2.clear(k2.DARK_BLUE)
+        label := done ? &quot;Hello&quot; : &quot;Name&quot;
+        k2.draw_text(fmt.tprintf(&quot;%v: %v&quot;, label, strings.to_string(name)), {40, 150}, 48, k2.WHITE)
+        k2.present()
+        free_all(context.temp_allocator)
+    }
+
+    strings.builder_destroy(&amp;name)
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-24" class="sidenote-number"></label><input type="checkbox" id="sn-24" class="margin-toggle"><span class="sidenote">Use
+<code>get_typed_runes</code> for text, not key presses, because it
+follows the keyboard layout. <code>allow_repeat</code> lets a held
+Backspace keep deleting.</span></p>
+<h2 id="zoom-and-pan">Zoom and pan <a href="#zoom-and-pan"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The mouse wheel zooms toward the cursor. Drag with the right button
+to pan.</p>
+<pre class="odin"><code>package zoom_and_pan
+
+import k2 &quot;karl2d&quot;
+
+main :: proc() {
+    k2.init(800, 600, &quot;Zoom and pan&quot;)
+
+    camera := k2.Camera {zoom = 1}
+
+    for k2.update() {
+        if wheel := k2.get_mouse_wheel_delta(); wheel != 0 {
+            before := k2.screen_to_camera(k2.get_mouse_position(), camera)
+            camera.zoom = clamp(camera.zoom * (1 + wheel * 0.1), 0.25, 4)
+            after := k2.screen_to_camera(k2.get_mouse_position(), camera)
+            camera.target += before - after
+        }
+
+        if k2.mouse_button_is_held(.Right) {
+            camera.target -= k2.get_mouse_delta() / camera.zoom
+        }
+
+        k2.clear(k2.DARK_GRAY)
+        k2.set_camera(camera)
+
+        for x in 0..&lt;10 {
+            for y in 0..&lt;10 {
+                color := (x + y) % 2 == 0 ? k2.LIGHT_GRAY : k2.GRAY
+                k2.draw_rect({f32(x) * 100, f32(y) * 100, 100, 100}, color)
+            }
+        }
+
+        k2.set_camera(nil)
+        k2.present()
+    }
+
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-25" class="sidenote-number"></label><input type="checkbox" id="sn-25" class="margin-toggle"><span class="sidenote">Zooming
+toward the cursor works by finding the world point under it before and
+after the zoom, then moving <code>target</code> by the
+difference.</span></p>
+<h2 id="looping-sound">Looping sound <a href="#looping-sound"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Space starts and pauses a hum. Up and down change its pitch.</p>
+<pre class="odin"><code>package looping_sound
+
+import k2 &quot;karl2d&quot;
+import &quot;core:math&quot;
+import &quot;core:slice&quot;
+
+main :: proc() {
+    k2.init(640, 360, &quot;Looping sound&quot;)
+
+    RATE :: 44100
+    samples := make([]f32, RATE)
+
+    for &amp;s, i in samples {
+        s = math.sin(f32(i) / RATE * 110 * math.TAU) * 0.3
+    }
+
+    clip := k2.load_audio_clip_from_bytes_raw(slice.to_bytes(samples), .Float32, RATE, .Mono)
+    delete(samples)
+
+    hum := k2.create_sound(clip, loop = true)
+    pitch: f32 = 1
+
+    for k2.update() {
+        if k2.key_went_down(.Space) {
+            if k2.sound_is_playing(hum) {
+                k2.pause_sound(hum)
+            } else {
+                k2.play_sound(hum)
+            }
+        }
+
+        if k2.key_is_held(.Up) { pitch += k2.get_frame_time() }
+        if k2.key_is_held(.Down) { pitch -= k2.get_frame_time() }
+        pitch = clamp(pitch, 0.5, 3)
+        k2.set_sound_pitch(hum, pitch)
+
+        k2.clear(k2.BLACK)
+        k2.draw_text(&quot;Space: play or pause&quot;, {20, 20}, 40, k2.WHITE)
+        k2.present()
+    }
+
+    k2.destroy_audio_clip(clip)
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-26" class="sidenote-number"></label><input type="checkbox" id="sn-26" class="margin-toggle"><span class="sidenote">The
+clip is one second of a 110 Hz wave, a whole number of cycles, so it
+loops without a click. <code>destroy_audio_clip</code> also destroys the
+sound made from it.</span></p>
+<h2 id="scrolling-list">Scrolling list <a href="#scrolling-list"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Scroll with the mouse wheel. A scissor rectangle hides the rows
+outside the box.</p>
+<pre class="odin"><code>package scrolling_list
+
+import k2 &quot;karl2d&quot;
+import &quot;core:fmt&quot;
+
+main :: proc() {
+    k2.init(640, 480, &quot;Scrolling list&quot;)
+
+    box := k2.Rect {170, 90, 300, 300}
+    scroll: f32
+
+    for k2.update() {
+        // 30 rows of 40 pixels, minus the visible height
+        scroll = clamp(scroll - k2.get_mouse_wheel_delta() * 30, 0, 30 * 40 - box.h)
+
+        k2.clear(k2.DARK_GRAY)
+        k2.draw_rect(box, k2.WHITE)
+        k2.set_scissor_rect(box)
+
+        for i in 0..&lt;30 {
+            y := box.y + f32(i) * 40 - scroll
+            k2.draw_text(fmt.tprintf(&quot;Item %v&quot;, i + 1), {box.x + 16, y + 6}, 28, k2.BLACK)
+        }
+
+        k2.set_scissor_rect(nil)
+        k2.present()
+        free_all(context.temp_allocator)
+    }
+
+    k2.shutdown()
+}</code></pre>
+<p><label for="sn-27" class="sidenote-number"></label><input type="checkbox" id="sn-27" class="margin-toggle"><span class="sidenote">The
+scissor rectangle is in screen coordinates. Turn it off with
+<code>nil</code>, or everything drawn afterwards is clipped
+too.</span></p>
 <h2 id="works-on-desktop-and-web">Works on desktop and web <a
 href="#works-on-desktop-and-web" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Use <code>init</code> and <code>step</code> so the same file builds
 both ways. Build for web with
-<code>odin run karl2d/build_web -- .</code></p>
+<code>odin run karl2d/build_web -- .</code><label for="sn-28" class="sidenote-number"></label><input type="checkbox" id="sn-28" class="margin-toggle"><span class="sidenote">The
+web build calls <code>init</code>, <code>step</code> and
+<code>shutdown</code> by name and does not run your <code>main</code>,
+so put all setup in <code>init</code>. The other examples need the same
+split before they can be built for web.</span></p>
 <pre class="odin"><code>package web_ready
 
 import k2 &quot;karl2d&quot;
@@ -581,6 +957,10 @@ step :: proc() -&gt; bool {
 shutdown :: proc() {
     k2.shutdown()
 }</code></pre>
+<p><label for="sn-29" class="sidenote-number"></label><input type="checkbox" id="sn-29" class="margin-toggle"><span class="sidenote"><code>pos</code>
+and <code>speed</code> are globals so that they survive between calls to
+<code>step</code>. Checking the direction of <code>speed</code> as well
+as the position stops the ball from getting stuck at an edge.</span></p>
 
 <nav class="series-pager" aria-label="Series navigation"><a class="prev" rel="prev" href="karl2d_overview.html"><span class="pager-label">Previous</span><span class="pager-title">Overview</span></a></nav>
 

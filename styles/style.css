@@ -1,6 +1,6 @@
 :root {
 	--bg: #f8f7f4;
-	--bg-bottom: #e3e2df;
+	--bg-far: #e3e2df;
 	--fg: #1f2328;
 	--muted: #5f636b;
 	--link: #1a5fb4;
@@ -9,7 +9,7 @@
 }
 html.dark {
 	--bg: #0f1218;
-	--bg-bottom: #0b0e12;
+	--bg-far: #0b0e12;
 	--fg: #d4d8e0;
 	--muted: #8b93a1;
 	--link: #7aa7ff;
@@ -23,7 +23,7 @@ html.dark {
 body {
 	max-width: 40rem;
 	margin: 0 auto;
-	background: var(--bg-bottom);
+	background: var(--bg-far);
 	color: var(--fg);
 	font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
 }

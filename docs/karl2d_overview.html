@@ -95,12 +95,19 @@ class="anchor-mark">#</span></a></li>
 Website: <a href="https://karl2d.com">karl2d.com</a></p>
 <p>Karl2D makes 2D games in <a href="https://odin-lang.org">Odin</a>
 with few dependencies and no emscripten for web builds. Everything is
-called as <code>k2.name</code>. This page follows the API overview file
-<code>karl2d.doc.odin</code>.</p>
+called as
+<code>k2.name</code>.<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote"><code>k2</code>
+is only the import alias used throughout this page, as in
+<code>import k2 "karl2d"</code>. It is not a built-in name.</span> This
+page follows the API overview file <code>karl2d.doc.odin</code>.</p>
 <blockquote>
 <p><strong>Status:</strong> Karl2D is no longer developed or maintained.
 It is now public domain (Unlicense), so you can fork it or reuse parts
-of it without attribution. This page describes the code as of
+of it without
+attribution.<label for="sn-2" class="sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">Unmaintained
+means you should not expect fixes, including for breakage caused by
+newer Odin releases. Keep a copy of the Karl2D code and note which Odin
+version your game builds with.</span> This page describes the code as of
 2026-12-27.</p>
 </blockquote>
 <h2 id="getting-started">Getting started <a href="#getting-started"
@@ -123,25 +130,41 @@ main :: proc() {
 
     k2.shutdown()
 }</code></pre>
-<p>Run with <code>odin run .</code> from the game folder.</p>
+<p>Run with <code>odin run .</code> from the game
+folder.<label for="sn-3" class="sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">Running
+from the game folder also matters for assets: relative file paths such
+as <code>"jump.wav"</code> are normally resolved from the working
+directory.</span></p>
 <h2 id="conventions">Conventions <a href="#conventions" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <ul>
 <li><strong>Units:</strong> pixels, radians, seconds. Origin is
-top-left, Y grows down</li>
+top-left, Y grows
+down<label for="sn-4" class="sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle"><span class="sidenote">To
+work in degrees, convert first, for example with
+<code>math.to_radians</code> from <code>core:math</code>. A camera with
+<code>flip_y</code> changes the origin and Y direction, see <a
+href="#camera">Camera</a>.</span></li>
 <li><strong>Types:</strong> <code>Vec2</code> is <code>[2]f32</code>,
 <code>Color</code> is <code>[4]u8</code>, <code>Rect</code> is
 <code>{x, y, w, h}</code> with <code>(x, y)</code> top-left</li>
 <li><strong>Loaders</strong> return <code>(value, bool)</code>. Checking
 the <code>bool</code> is optional, failures are logged, and a failed
-value is safe to use but draws or plays nothing</li>
+value is safe to use but draws or plays
+nothing<label for="sn-5" class="sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle"><span class="sidenote">So
+both <code>tex := k2.load_texture_from_file("a.png")</code> and
+<code>tex, ok := ...</code> work. If something is invisible or silent,
+check the log for a failed load.</span></li>
 <li><strong>Handles</strong> (<code>Texture</code>, <code>Sound</code>,
 <code>Font</code>…) are cheap to copy. Procs that take a destroyed or
 finished handle are safe: they do nothing or return zero</li>
 <li><strong>Per-frame slices</strong> from <code>get_events</code>,
 <code>get_typed_runes</code> and <code>get_touches</code> are only valid
-this frame. Clone with <code>slice.clone</code></li>
+this frame. Clone with
+<code>slice.clone</code><label for="sn-6" class="sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle"><span class="sidenote"><code>slice</code>
+is Odin’s <code>core:slice</code> package. You own the clone, so delete
+it when you are done.</span></li>
 <li><strong><code>Maybe(...)</code> settings</strong> (camera, shader,
 render texture, scissor): pass a value to enable, <code>nil</code> to
 reset</li>
@@ -164,8 +187,10 @@ class="anchor-mark">#</span></a></h2>
 <tr>
 <td><code>init(w, h, title, options, allocator)</code></td>
 <td>Open window, start renderer and audio. Call before almost everything
-(<code>get_monitors</code> is the exception). Returns
-<code>^State</code></td>
+(<code>get_monitors</code> is the
+exception).<label for="sn-7" class="sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle"><span class="sidenote">Image
+loading and editing also work before <code>init</code>, see <a
+href="#images">Images</a>.</span> Returns <code>^State</code></td>
 </tr>
 <tr>
 <td><code>update()</code></td>
@@ -244,7 +269,13 @@ available on web</td>
 <tr>
 <td><code>get_window_scale()</code></td>
 <td>OS DPI scale (1.5 is 150%). <strong>No automatic scaling:</strong>
-multiply sizes yourself and use it as camera zoom</td>
+multiply sizes yourself and use it as camera
+zoom<label for="sn-8" class="sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle"><span class="sidenote">At
+150%, a 100 pixel wide button should cover 150 screen pixels. A camera
+with <code>zoom = k2.get_window_scale()</code> does that for everything
+drawn while it is set, including UI if you give UI its own camera.
+Listen for <code>Event_Window_Scale_Changed</code> if you cache
+sizes.</span></td>
 </tr>
 <tr>
 <td><code>get_monitors()</code></td>
@@ -267,9 +298,17 @@ aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Names end in <code>_went_down</code>, <code>_went_up</code> or
 <code>_is_held</code>. All are filled by
-<code>process_events</code>.</p>
+<code>process_events</code>.<label for="sn-9" class="sidenote-number"></label><input type="checkbox" id="sn-9" class="margin-toggle"><span class="sidenote"><code>update</code>
+already calls <code>process_events</code>. <code>_went_down</code> and
+<code>_went_up</code> report a change during this frame, so use them for
+one-off actions. <code>_is_held</code> stays true for as long as the
+button is down.</span></p>
 <pre class="odin"><code>if k2.key_is_held(.Right) { player.x += 300 * k2.get_frame_time() }
 if k2.key_went_down(.Space) { jump() }</code></pre>
+<p><label for="sn-10" class="sidenote-number"></label><input type="checkbox" id="sn-10" class="margin-toggle"><span class="sidenote">In
+the snippet above, multiplying by the frame time makes <code>300</code>
+mean 300 pixels per second at any frame rate. <code>player</code> and
+<code>jump</code> stand for your own code.</span></p>
 <table>
 <colgroup>
 <col style="width: 40%" />
@@ -301,7 +340,10 @@ if k2.key_went_down(.Space) { jump() }</code></pre>
 <td>Touch</td>
 <td><code>get_touches</code> returns
 <code>Touch{id, position, delta, went_down, went_up, cancelled}</code>.
-Identify fingers by <code>id</code>. Max 11</td>
+Identify fingers by
+<code>id</code>.<label for="sn-11" class="sidenote-number"></label><input type="checkbox" id="sn-11" class="margin-toggle"><span class="sidenote">Don’t
+rely on a finger’s index in the slice to identify it between
+frames.</span> Max 11</td>
 </tr>
 <tr>
 <td>Gamepad</td>
@@ -316,19 +358,30 @@ Identify fingers by <code>id</code>. Max 11</td>
 <ul>
 <li><strong>Modifiers:</strong>
 <code>get_held_modifiers() == { .Control, .Shift }</code> is true only
-for exactly those (left or right)</li>
+for exactly those (left or
+right)<label for="sn-12" class="sidenote-number"></label><input type="checkbox" id="sn-12" class="margin-toggle"><span class="sidenote">To
+ask only whether Control is held, regardless of other modifiers, use
+<code>.Control in k2.get_held_modifiers()</code>.</span></li>
 <li><strong>Mouse lock</strong> can be undone by the OS, so check
 <code>is_mouse_locked()</code>. Use <code>get_mouse_delta</code> while
-locked. It does not hide the cursor</li>
+locked. It does not hide the
+cursor<label for="sn-13" class="sidenote-number"></label><input type="checkbox" id="sn-13" class="margin-toggle"><span class="sidenote">For
+mouse-look style controls, also call
+<code>set_cursor_hidden(true)</code>.</span></li>
 <li><strong>Touch emulation:</strong>
 <code>set_mouse_touch_emulation(.Touch_To_Mouse)</code> is the default.
 Use <code>.None</code> if you handle both yourself, or
-<code>.Mouse_To_Touch</code> to test touch on desktop</li>
-<li><strong>Gamepad:</strong> sticks are -1 to 1, triggers 0 to 1. Face
-buttons are positional: <code>.Right_Face_Down</code> is A on Xbox and X
-on PlayStation. Others: <code>.Left_Face_*</code> (d-pad),
-<code>.Left/Right_Shoulder</code>, <code>.Left/Right_Trigger</code>,
-<code>.Left/Right_Stick_Press</code>,
+<code>.Mouse_To_Touch</code> to test touch on
+desktop<label for="sn-14" class="sidenote-number"></label><input type="checkbox" id="sn-14" class="margin-toggle"><span class="sidenote">With
+the default, handling both touch and mouse input can make one tap
+trigger your action twice.</span></li>
+<li><strong>Gamepad:</strong> sticks are -1 to 1, triggers 0 to
+1.<label for="sn-15" class="sidenote-number"></label><input type="checkbox" id="sn-15" class="margin-toggle"><span class="sidenote">Physical
+sticks often don’t rest at exactly zero. Ignore small values (a dead
+zone) to avoid drift.</span> Face buttons are positional:
+<code>.Right_Face_Down</code> is A on Xbox and X on PlayStation. Others:
+<code>.Left_Face_*</code> (d-pad), <code>.Left/Right_Shoulder</code>,
+<code>.Left/Right_Trigger</code>, <code>.Left/Right_Stick_Press</code>,
 <code>.Middle_Face_Left/Middle/Right</code>. Axes:
 <code>.Left_Stick_X/Y</code>, <code>.Right_Stick_X/Y</code>,
 <code>.Left_Trigger</code>, <code>.Right_Trigger</code></li>
@@ -356,7 +409,10 @@ that happened, including things polling can’t see:</p>
 <code>Event_Screen_Resize</code>,
 <code>Event_Window_Focused/Unfocused/Scale_Changed</code>,
 <code>Event_Close_Window_Requested</code>. Stick and trigger movement is
-not an event.</p>
+not an
+event.<label for="sn-16" class="sidenote-number"></label><input type="checkbox" id="sn-16" class="margin-toggle"><span class="sidenote">Read
+sticks and triggers every frame with
+<code>get_gamepad_axis</code>.</span></p>
 <h2 id="drawing">Drawing <a href="#drawing" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -375,7 +431,12 @@ class="anchor-mark">#</span></a></h2>
 <tr>
 <td><code>draw_rect(rect, color, origin, rotation)</code></td>
 <td><code>origin</code> is the rotation pivot and shifts the rect.
-<code>{w/2, h/2}</code> rotates around the center</td>
+<code>{w/2, h/2}</code> rotates around the
+center<label for="sn-17" class="sidenote-number"></label><input type="checkbox" id="sn-17" class="margin-toggle"><span class="sidenote">The
+<code>origin</code> point of the rect is placed at <code>(x, y)</code>.
+With <code>{w/2, h/2}</code>, <code>(x, y)</code> becomes the center, so
+add the same offset to the position if the rect should stay where it
+was.</span></td>
 </tr>
 <tr>
 <td><code>draw_rect_vec(pos, size, color, ...)</code></td>
@@ -398,7 +459,10 @@ class="anchor-mark">#</span></a></h2>
 <td><code>draw_circle_outline(center, radius, thickness, color, placement, segments)</code></td>
 <td>A ring. <code>placement</code> as above, default
 <code>.Inside</code> (older versions centered it on the edge). Name
-<code>segments</code> when passing it</td>
+<code>segments</code> when passing
+it<label for="sn-18" class="sidenote-number"></label><input type="checkbox" id="sn-18" class="margin-toggle"><span class="sidenote">That
+is, write <code>segments = 48</code>. Passed by position, a number would
+land in the <code>placement</code> slot.</span></td>
 </tr>
 <tr>
 <td><code>draw_line(start, end, thickness, color)</code></td>
@@ -415,7 +479,10 @@ first</td>
 </tr>
 <tr>
 <td><code>draw_texture(tex, pos, origin, rotation, tint := WHITE)</code></td>
-<td><code>tint</code> multiplies colors</td>
+<td><code>tint</code> multiplies
+colors<label for="sn-19" class="sidenote-number"></label><input type="checkbox" id="sn-19" class="margin-toggle"><span class="sidenote"><code>WHITE</code>
+leaves the texture unchanged. A tint can darken or recolor, but it
+cannot make pixels brighter.</span></td>
 </tr>
 <tr>
 <td><code>draw_texture_rect(tex, source, pos, ...)</code></td>
@@ -432,7 +499,10 @@ first</td>
 </tr>
 <tr>
 <td><code>measure_text(text, size, font)</code></td>
-<td>Returns <code>Vec2</code></td>
+<td>Returns
+<code>Vec2</code><label for="sn-20" class="sidenote-number"></label><input type="checkbox" id="sn-20" class="margin-toggle"><span class="sidenote">Pass
+the same <code>size</code> and <code>font</code> that you draw with, or
+the result won’t match.</span></td>
 </tr>
 </tbody>
 </table>
@@ -445,7 +515,10 @@ k2.draw_text(&quot;Game Over&quot;, (k2.get_screen_size() - size) / 2, 64, k2.WH
 <code>WHITE BLACK BLANK RED GREEN BLUE ORANGE PURPLE MAGENTA YELLOW BROWN</code>
 with <code>LIGHT_</code>/<code>DARK_</code> variants,
 <code>LIGHT_GRAY GRAY DARK_GRAY</code>, and Raylib-style
-<code>RL_*</code>. <code>color_alpha(c, a)</code> replaces alpha.</p>
+<code>RL_*</code>. <code>color_alpha(c, a)</code> replaces
+alpha.<label for="sn-21" class="sidenote-number"></label><input type="checkbox" id="sn-21" class="margin-toggle"><span class="sidenote"><code>a</code>
+is a <code>u8</code> like the other channels, so half transparent is
+about 128, not 0.5.</span></p>
 <p><strong>Batching:</strong> draws are collected and sent on
 <code>present</code>, <code>clear</code>, a full vertex buffer, or when
 you destroy a resource in use (or call <code>draw_current_batch</code>).
@@ -453,7 +526,11 @@ These start a <strong>new draw call</strong>: a different texture,
 <code>set_shader</code>, <code>set_blend_mode</code>,
 <code>set_scissor_rect</code>, <code>set_camera</code>,
 <code>set_render_texture</code>. <code>set_z</code> does not. Use an
-atlas and group draws by texture.</p>
+atlas and group draws by
+texture.<label for="sn-22" class="sidenote-number"></label><input type="checkbox" id="sn-22" class="margin-toggle"><span class="sidenote">An
+atlas is one large texture holding many sprites, each drawn with
+<code>draw_texture_rect</code>. Don’t worry about batching until draw
+performance is actually a problem.</span></p>
 <h2 id="textures-and-images">Textures and images <a
 href="#textures-and-images" class="anchor"
 aria-label="Link to this section"><span
@@ -529,7 +606,10 @@ invalid textures</td>
 </table>
 <p><strong>Load options</strong> is a struct:
 <code>{ premultiply_alpha = true }</code> for use with
-<code>set_blend_mode(.Premultiplied_Alpha)</code>, and
+<code>set_blend_mode(.Premultiplied_Alpha)</code>,<label for="sn-23" class="sidenote-number"></label><input type="checkbox" id="sn-23" class="margin-toggle"><span class="sidenote">Use
+the two together. Mixing premultiplied pixels with the
+<code>.Alpha</code> blend mode, or the reverse, gives wrong-looking
+transparent edges.</span> and
 <code>generate_mipmap</code>/<code>mip_levels</code> for mipmaps
 (<code>mip_levels</code> of 0 gives a full chain).
 <code>Pixel_Format</code>: <code>RGBA_8_Norm</code>,
@@ -546,11 +626,16 @@ levels. Helpers: <code>get_max_mip_levels(w, h)</code>,
 <p><strong>Filtering and wrapping:</strong></p>
 <ul>
 <li><code>set_texture_filter(tex, .Point/.Linear)</code> is pixelated or
-smooth, for scaling up, down and mips</li>
+smooth, for scaling up, down and
+mips<label for="sn-24" class="sidenote-number"></label><input type="checkbox" id="sn-24" class="margin-toggle"><span class="sidenote">For
+pixel art you usually want <code>.Point</code>.</span></li>
 <li><code>set_texture_wrap(tex, wrap)</code> decides what happens when a
 <code>source</code> rect reaches outside the texture:
 <code>.Clamp</code>, <code>.Repeat</code>, <code>.Mirrored_Repeat</code>
-or <code>.Border</code> (web falls back to <code>.Clamp</code>)</li>
+or <code>.Border</code> (web falls back to
+<code>.Clamp</code>)<label for="sn-25" class="sidenote-number"></label><input type="checkbox" id="sn-25" class="margin-toggle"><span class="sidenote">Only
+<code>.Border</code> falls back on web. The other wrap modes work
+there.</span></li>
 <li><code>set_texture_sampler(tex, sampler)</code> controls everything
 per texture. A <code>Texture_Sampler</code> has
 <code>scale_down_filter</code>, <code>scale_up_filter</code>,
@@ -576,6 +661,10 @@ current target.</p>
 k2.clear(k2.DARK_GREEN)
 draw_world_small()
 k2.set_render_texture(nil)</code></pre>
+<p><label for="sn-26" class="sidenote-number"></label><input type="checkbox" id="sn-26" class="margin-toggle"><span class="sidenote">Create
+<code>minimap</code> once, not every frame. The snippet only fills it:
+draw <code>minimap.texture</code> afterwards to see it on
+screen.</span></p>
 <h2 id="images">Images <a href="#images" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -646,7 +735,9 @@ renderer.</p>
 <td><code>save_image_to_file(img, name, format)</code></td>
 <td><code>.PNG</code>, <code>.QOI</code>, <code>.TGA</code>,
 <code>.BMP</code>, <code>.JPEG</code>. The file extension is
-ignored</td>
+ignored<label for="sn-27" class="sidenote-number"></label><input type="checkbox" id="sn-27" class="margin-toggle"><span class="sidenote"><code>format</code>
+alone decides what is written. A file named <code>shot.png</code> saved
+with <code>.BMP</code> contains BMP data.</span></td>
 </tr>
 <tr>
 <td><code>save_image_to_bytes(img, format)</code></td>
@@ -682,7 +773,10 @@ class="anchor-mark">#</span></a></h2>
 <tr>
 <td>How</td>
 <td>Baked once at one size. ASCII unless you pass
-<code>codepoints</code></td>
+<code>codepoints</code><label for="sn-28" class="sidenote-number"></label><input type="checkbox" id="sn-28" class="margin-toggle"><span class="sidenote">Letters
+such as <code>é</code>, <code>ö</code> or <code>ł</code> are not ASCII,
+so include them in <code>codepoints</code> or use a dynamic
+font.</span></td>
 <td>Shared atlas grows as you draw. Any size</td>
 </tr>
 </tbody>
@@ -740,6 +834,11 @@ k2.set_audio_stream_loop(music, true)
 k2.play_audio_stream(music)
 // every frame:
 k2.update_audio_stream(music)</code></pre>
+<p><label for="sn-29" class="sidenote-number"></label><input type="checkbox" id="sn-29" class="margin-toggle"><span class="sidenote">Load
+clips, sounds and streams once at startup, not inside the frame loop.
+Forgetting <code>update_audio_stream</code> is a likely cause of music
+not playing properly, since <code>update</code> does not list it among
+the calls it makes.</span></p>
 <ul>
 <li><strong>Clips:</strong> <code>load_audio_clip_from_file/bytes</code>
 (bytes must be the <strong>whole file</strong>),
@@ -750,7 +849,10 @@ its <code>Sound</code>s), <code>get_audio_clip_duration</code>,
 <code>count_sounds_from_clip</code></li>
 <li><strong><code>play_audio_clip(clip, volume, pan, pitch, bus)</code>:</strong>
 fire and forget, returns nothing and <strong>cannot loop</strong>.
-Volume is 0 to 1, pan -1 to 1, pitch 0.01 and up</li>
+Volume is 0 to 1, pan -1 to 1, pitch 0.01 and
+up<label for="sn-30" class="sidenote-number"></label><input type="checkbox" id="sn-30" class="margin-toggle"><span class="sidenote">Pan
+-1 is left, 0 is center and 1 is right. Pitch 1 is
+unchanged.</span></li>
 <li><strong>Sounds:</strong>
 <code>create_sound(clip, volume, pan, pitch, loop, bus)</code>,
 <code>play_sound</code> (restarts if playing), <code>pause_sound</code>
@@ -763,10 +865,14 @@ stay for the next play. <code>set_sound_time</code> on a stopped or
 paused sound is where it starts</li>
 <li><strong>Streams:</strong>
 <code>load_audio_stream_from_file/bytes</code> (bytes are <strong>not
-copied</strong>, keep them alive), <code>update_audio_stream</code>
-every frame (safe on one thread per stream),
-<code>destroy_audio_stream</code>. A stream can only play once at a
-time</li>
+copied</strong>, keep them
+alive),<label for="sn-31" class="sidenote-number"></label><input type="checkbox" id="sn-31" class="margin-toggle"><span class="sidenote">Data
+embedded with <code>#load</code> lasts for the whole program. A buffer
+you read or allocate yourself must not be freed before
+<code>destroy_audio_stream</code>.</span>
+<code>update_audio_stream</code> every frame (safe on one thread per
+stream), <code>destroy_audio_stream</code>. A stream can only play once
+at a time</li>
 <li><strong>Stream control:</strong> <code>play_audio_stream</code>
 (restarts if playing, resumes if paused),
 <code>pause_audio_stream</code>, <code>stop_audio_stream</code>
@@ -794,7 +900,10 @@ class="anchor-mark">#</span></a></h2>
 <ul>
 <li><code>target</code> is the world point at the top-left of the
 screen. Set <code>offset</code> to half the screen size to center
-it</li>
+it<label for="sn-32" class="sidenote-number"></label><input type="checkbox" id="sn-32" class="margin-toggle"><span class="sidenote">More
+generally, <code>target</code> is the world point that appears at the
+screen position <code>offset</code>. It is at the top-left only while
+<code>offset</code> is zero.</span></li>
 <li><code>zoom</code> bigger is closer. 0 counts as 1. For a fixed
 visible height use
 <code>f32(k2.get_screen_height()) / wanted_height</code></li>
@@ -811,7 +920,11 @@ k2.set_camera(camera); draw_world(); k2.set_camera(nil); draw_ui()
 
 world_mouse := k2.screen_to_camera(k2.get_mouse_position(), camera)</code></pre>
 <p><code>screen_to_camera</code> and <code>camera_to_screen</code>
-convert points. <code>camera_view_matrix</code> and
+convert
+points.<label for="sn-33" class="sidenote-number"></label><input type="checkbox" id="sn-33" class="margin-toggle"><span class="sidenote"><code>get_mouse_position</code>
+gives screen coordinates. Convert before comparing it with anything in
+the world, such as when clicking on an enemy.</span>
+<code>camera_view_matrix</code> and
 <code>camera_inverse_view_matrix</code> return the <code>Mat4</code>s
 behind them.</p>
 <h2 id="shaders">Shaders <a href="#shaders" class="anchor"
@@ -819,8 +932,11 @@ aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <p>Shaders are written once in GLSL (close to version 330, with some
 features removed). Karl2D’s own compiler turns them into what each
-backend needs. See <code>default_shaders</code> for the format. Loading
-is two steps: compile, then load.</p>
+backend needs. See <code>default_shaders</code> for the
+format.<label for="sn-34" class="sidenote-number"></label><input type="checkbox" id="sn-34" class="margin-toggle"><span class="sidenote">Start
+by copying a default shader and changing it. This page does not list
+which GLSL features are removed.</span> Loading is two steps: compile,
+then load.</p>
 <pre class="odin"><code>compiled, errors, compiled_ok := k2.compile_shader_from_files(&quot;&quot;, &quot;wave.glsl&quot;)
 if !compiled_ok { panic(k2.format_shader_compile_errors(errors, &quot;Shader failed&quot;)) }
 
@@ -864,7 +980,10 @@ for defaults. Pass <code>load_include</code> if you use
 </tr>
 <tr>
 <td><code>set_shader_constant(shader, loc, val)</code></td>
-<td><code>loc := shader.constant_lookup["name"]</code></td>
+<td><code>loc := shader.constant_lookup["name"]</code><label for="sn-35" class="sidenote-number"></label><input type="checkbox" id="sn-35" class="margin-toggle"><span class="sidenote">A
+constant is what GLSL calls a uniform. Check the spelling of
+<code>"name"</code> against your shader if a value seems to have no
+effect.</span></td>
 </tr>
 <tr>
 <td><code>set_shader_texture(shader, bindpoint, tex)</code></td>
@@ -945,7 +1064,10 @@ returns two new rects without modifying <code>r</code></td>
 </tr>
 <tr>
 <td>Other</td>
-<td><code>rotate(v, radians)</code> around <code>(0, 0)</code>,
+<td><code>rotate(v, radians)</code> around
+<code>(0, 0)</code>,<label for="sn-36" class="sidenote-number"></label><input type="checkbox" id="sn-36" class="margin-toggle"><span class="sidenote">To
+rotate around another point, use
+<code>k2.rotate(v - pivot, angle) + pivot</code>.</span>
 <code>color_alpha(c, a)</code></td>
 </tr>
 </tbody>
@@ -953,19 +1075,28 @@ returns two new rects without modifying <code>r</code></td>
 <pre class="odin"><code>screen := k2.Rect { 0, 0, 800, 600 }
 header  := k2.rect_cut_top(&amp;screen, 60, 8)   // {0, 0, 800, 60}, screen is now {0, 68, 800, 532}
 sidebar := k2.rect_cut_left(&amp;screen, 200, 8)</code></pre>
+<p><label for="sn-37" class="sidenote-number"></label><input type="checkbox" id="sn-37" class="margin-toggle"><span class="sidenote">After
+the last line, <code>sidebar</code> is <code>{0, 68, 200, 532}</code>
+and <code>screen</code> is <code>{208, 68, 592, 532}</code>.</span></p>
 <h2 id="misc">Misc <a href="#misc" class="anchor"
 aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
 <ul>
 <li><strong>Blend:</strong>
 <code>set_blend_mode(.Alpha | .Premultiplied_Alpha | .Additive)</code>.
-Default <code>.Alpha</code></li>
+Default
+<code>.Alpha</code><label for="sn-38" class="sidenote-number"></label><input type="checkbox" id="sn-38" class="margin-toggle"><span class="sidenote">Here
+<code>|</code> means “one of these”. Pass a single mode.</span></li>
 <li><strong>Scissor:</strong> <code>set_scissor_rect(rect)</code> clips
 to a screen rect, <code>nil</code> turns it off</li>
 <li><strong>Depth:</strong> set <code>depth_test</code> in
 <code>Init_Options</code>, then <code>set_z(z)</code> (higher is in
 front, <code>get_z()</code> reads it). Default range -1 to 1. Without
-<code>depth_test</code> it has no effect</li>
+<code>depth_test</code> it has no
+effect<label for="sn-39" class="sidenote-number"></label><input type="checkbox" id="sn-39" class="margin-toggle"><span class="sidenote">Karl2D’s
+default shader does not discard transparent pixels, so partly
+transparent sprites can hide things drawn behind them later. If edges
+look wrong, draw transparent things from back to front.</span></li>
 <li><strong>Cursors:</strong> <code>set_cursor(.Hand)</code> with
 <code>Default Text Hand Crosshair Wait Progress Resize_EW Resize_NS Resize_NESW Resize_NWSE Move Not_Allowed</code>
 (missing ones fall back, e.g. macOS lacks <code>Wait</code> and diagonal
@@ -974,15 +1105,20 @@ resize). <code>create_custom_cursor(image, hotspot)</code>,
 and <code>is_cursor_hidden()</code>. The OS can unhide it, so check</li>
 <li><strong>URLs:</strong> <code>open_url(url)</code> needs
 <code>https://</code>, <code>http://</code> or <code>file:///</code> and
-no spaces. Returns <code>.None</code>, <code>.Invalid_URL</code> or
-<code>.Failed_To_Open</code></li>
+no
+spaces.<label for="sn-40" class="sidenote-number"></label><input type="checkbox" id="sn-40" class="margin-toggle"><span class="sidenote">Encode
+spaces as <code>%20</code>.</span> Returns <code>.None</code>,
+<code>.Invalid_URL</code> or <code>.Failed_To_Open</code></li>
 <li><strong>Icon and logo:</strong> <code>make_karl2d_icon(size)</code>
 (multiple of 16), <code>make_karl2d_logo(width)</code> (multiple of 30).
 Both take an optional <code>allocator</code>. Free with
 <code>destroy_image</code></li>
 <li><strong>Hot reload:</strong> keep the pointer from <code>init</code>
 and call <code>set_internal_state(ptr)</code> after reloading the
-library</li>
+library<label for="sn-41" class="sidenote-number"></label><input type="checkbox" id="sn-41" class="margin-toggle"><span class="sidenote">“The
+library” means your reloaded game library. Without this call, the
+freshly loaded code does not know about the existing window and
+renderer.</span></li>
 <li><strong>Experimental UI:</strong>
 <code>ui_button(rect, text) -&gt; bool</code>,
 <code>ui_button_width(text, height)</code>. Copy it into your code
@@ -1005,15 +1141,29 @@ step :: proc() -&gt; bool {
 }
 
 shutdown :: proc() { k2.shutdown() }</code></pre>
+<p><label for="sn-42" class="sidenote-number"></label><input type="checkbox" id="sn-42" class="margin-toggle"><span class="sidenote">Add
+the <code>package</code> and <code>import</code> lines from <a
+href="#getting-started">Getting started</a>. The web build calls
+<code>init</code>, <code>step</code> and <code>shutdown</code> by name
+and does not run <code>main</code>, so put all setup in
+<code>init</code>. State that must survive between frames has to live
+outside <code>step</code>, for example in global variables.</span></p>
 <p>Build with <code>odin run karl2d/build_web -- .</code> (add
 <code>-debug</code> after <code>--</code> for symbols,
 <code>-o:speed</code> or <code>-o:size</code> to optimize). Output goes
 to <code>bin/web</code>. If the page is blank, serve it with
-<code>python -m http.server</code> from that folder. On Linux and Mac
-you may need an <code>lld</code> package for <code>wasm-ld</code>.</p>
+<code>python -m http.server</code> from that
+folder.<label for="sn-43" class="sidenote-number"></label><input type="checkbox" id="sn-43" class="margin-toggle"><span class="sidenote">Then
+open the address it prints, normally port 8000, instead of opening the
+HTML file directly.</span> On Linux and Mac you may need an
+<code>lld</code> package for <code>wasm-ld</code>.</p>
 <p>There is no file system on web, so use <code>_from_bytes</code> with
 <code>#load</code>:</p>
 <pre class="odin"><code>k2.load_texture_from_bytes(#load(&quot;image.png&quot;))</code></pre>
+<p><label for="sn-44" class="sidenote-number"></label><input type="checkbox" id="sn-44" class="margin-toggle"><span class="sidenote"><code>#load</code>
+embeds the file at compile time, with the path relative to the source
+file that contains it. This differs from runtime loading
+paths.</span></p>
 <p>To share code, define
 <code>load_texture :: proc($name: string)</code> twice: once in a file
 starting <code>#+build !js</code> (calls
@@ -1021,7 +1171,10 @@ starting <code>#+build !js</code> (calls
 <code>#+build js</code> (calls
 <code>load_texture_from_bytes(#load(name))</code>). The <code>$</code>
 makes <code>name</code> a compile-time constant, which
-<code>#load</code> needs.</p>
+<code>#load</code>
+needs.<label for="sn-45" class="sidenote-number"></label><input type="checkbox" id="sn-45" class="margin-toggle"><span class="sidenote">Each
+version also needs to declare a return type and return the loaded
+texture.</span></p>
 <h2 id="android-builds">Android builds <a href="#android-builds"
 class="anchor" aria-label="Link to this section"><span
 class="anchor-mark">#</span></a></h2>
@@ -1034,10 +1187,16 @@ with USB or wireless debugging. Without it you get an
 <code>odin run karl2d/build_android/setup</code> downloads a portable
 copy</li>
 <li>Bundle assets with <code>-assets:sprites/*.png</code> (file, folder
-or pattern, repeatable). Karl2D’s loaders find them. Your own file code
-needs the <code>/android_asset/</code> prefix</li>
-<li>Builds <code>arm64-v8a</code> with minimum OS version 29 by default.
-Change CPU types with <code>-abis:</code></li>
+or pattern,
+repeatable).<label for="sn-46" class="sidenote-number"></label><input type="checkbox" id="sn-46" class="margin-toggle"><span class="sidenote">Some
+shells expand <code>*</code> themselves. Quote the argument, as in
+<code>"-assets:sprites/*.png"</code>, if the pattern does not arrive as
+written.</span> Karl2D’s loaders find them. Your own file code needs the
+<code>/android_asset/</code> prefix</li>
+<li>Builds <code>arm64-v8a</code> with minimum OS version 29 by
+default.<label for="sn-47" class="sidenote-number"></label><input type="checkbox" id="sn-47" class="margin-toggle"><span class="sidenote">29
+is the Android API level, which corresponds to Android 10.</span> Change
+CPU types with <code>-abis:</code></li>
 </ul>
 <h2 id="platform-notes">Platform notes <a href="#platform-notes"
 class="anchor" aria-label="Link to this section"><span
@@ -1046,7 +1205,10 @@ class="anchor-mark">#</span></a></h2>
 OpenGL (including GL ES) and WebGL. On Windows pick with
 <code>-define:KARL2D_RENDER_BACKEND=gl</code> or <code>d3d11</code>. On
 Linux Karl2D tries Wayland, then X11 at runtime. Override with
-<code>KARL2D_LINUX_WINDOWING=x11</code> or <code>wayland</code>.</p>
+<code>KARL2D_LINUX_WINDOWING=x11</code> or
+<code>wayland</code>.<label for="sn-48" class="sidenote-number"></label><input type="checkbox" id="sn-48" class="margin-toggle"><span class="sidenote">This
+is an environment variable set when launching the game, unlike the
+<code>-define:</code> compiler flag above.</span></p>
 
 <nav class="series-pager" aria-label="Series navigation"><a class="next" rel="next" href="karl2d_examples.html"><span class="pager-label">Next</span><span class="pager-title">Examples</span></a></nav>
 
