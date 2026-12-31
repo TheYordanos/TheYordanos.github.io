@@ -870,8 +870,7 @@ def render_docs(projects, full=False):
     lines = []
     for p in projects:
         lines.append(f'{i}<li class="doc-project">')
-        lines.append(f'{i}\t<a class="doc-project-name" href="docs/{p.pages[0].slug}.html">'
-                     f'{html.escape(p.name)}</a>'
+        lines.append(f'{i}\t<span class="doc-project-name">{html.escape(p.name)}</span>'
                      f'<span class="doc-count">{pages_label(len(p.pages))}</span>')
         if full:
             lines.append(f'{i}\t<ul class="doc-pages doc-tree">')
@@ -882,7 +881,7 @@ def render_docs(projects, full=False):
             for n in p.tree[:DOCS_INDEX_ITEMS]:
                 lines.append(f'{i}\t\t<li><a href="docs/{n.first().slug}.html">'
                              f'{html.escape(n.name)}</a>'
-                             f'{doc_badge(n)}</li>')
+                             f'{doc_badge(n)}{doc_date(n)}</li>')
             if len(p.tree) > DOCS_INDEX_ITEMS:
                 more = len(p.tree) - DOCS_INDEX_ITEMS
                 lines.append(f'{i}\t\t<li class="doc-more"><a href="archive.html#docs">'
@@ -898,6 +897,12 @@ def doc_badge(node):
     return f'<span class="doc-count">{len(node.pages())}</span>'
 
 
+def doc_date(node):
+    if node.children or not node.doc.updated:
+        return ""
+    return f'<time>{html.escape(node.doc.updated)}</time>'
+
+
 def render_doc_tree(nodes, indent):
     lines = []
     for n in nodes:
@@ -911,8 +916,7 @@ def render_doc_tree(nodes, indent):
             lines.append(f'{indent}\t</ul>')
             lines.append(f'{indent}</details></li>')
         else:
-            when = f'<time>{html.escape(n.doc.updated)}</time>' if n.doc.updated else ""
-            lines.append(f'{indent}<li>{link}{when}</li>')
+            lines.append(f'{indent}<li>{link}{doc_date(n)}</li>')
     return lines
 
 
