@@ -79,7 +79,7 @@ Technology helps people but can also harm them, especially through carelessness.
 
 ### The Belmont Report (1979)
 
-It was written partly because of abuses such as the Tuskegee Syphilis Study.
+It was written partly because of abuses such as the Tuskegee Syphilis Study.^[A 40-year, unethical human experiment run from 1932 to 1972 by the U.S. Public Health Service (USPHS) in Macon County, Alabama]
 
 - **Respect for persons:** respect people's choices and protect those less able to choose.
 - **Beneficence:** do no harm, increase benefits and reduce harms.
