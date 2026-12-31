@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The bare minimum for an Android app in
+Odin, from window and input to drawing, audio, building and debugging.">
+<title>Getting started</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Getting started">
+<meta property="og:description" content="The bare minimum for an Android app in Odin, from window and input to drawing, audio, building and debugging.">
+<meta property="og:url" content="https://theyordanos.github.io/docs/odin_on_android.html">
+<meta property="og:image" content="https://theyordanos.github.io/res/docs_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theyordanos.github.io/docs/odin_on_android.html">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="https://theyordanos.github.io/feed.xml">
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/site.js" defer></script>
+</head>
+<body class="docs-page">
+
+<main>
+<header class="topbar">
+	<a class="brand" href="../index.html">Yordanos Z.</a>
+	<div class="topbar-tools">
+		<a href="../archive.html">Archive</a>
+		<a href="../feed.xml">RSS</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
+</header>
+
+<div class="docs-body">
+	<div class="docs-search">
+		<input type="search" id="docs-search" data-project="Odin on Android" placeholder="Search Odin on Android" aria-label="Search this documentation" autocomplete="off" spellcheck="false">
+		<div id="docs-results" aria-live="polite"></div>
+	</div>
+
+	<nav class="docs-pages" aria-label="Odin on Android documentation"><p class="side-label">Odin on Android</p><ul><li><a href="odin_on_android.html" aria-current="page">Getting started</a></li></ul></nav>
+
+		<nav id="TOC" role="doc-toc" aria-label="On this page">
+		<p class="toc-title">On this page</p>
+		<ul>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#what-to-install" id="toc-what-to-install">What to install
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#project-layout" id="toc-project-layout">Project layout
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#the-manifest" id="toc-the-manifest">The manifest <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#the-program" id="toc-the-program">The program <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#window-and-lifecycle" id="toc-window-and-lifecycle">Window
+and lifecycle <span class="anchor-mark">#</span></a></li>
+<li><a href="#the-loop" id="toc-the-loop">The loop <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#input" id="toc-input">Input <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#drawing" id="toc-drawing">Drawing <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#audio" id="toc-audio">Audio <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#assets-and-saving" id="toc-assets-and-saving">Assets and
+saving <span class="anchor-mark">#</span></a></li>
+<li><a href="#build-and-run" id="toc-build-and-run">Build and run <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#debugging" id="toc-debugging">Debugging <span
+class="anchor-mark">#</span></a>
+<ul>
+<li><a href="#logs" id="toc-logs">Logs <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#crashes" id="toc-crashes">Crashes <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#breakpoints" id="toc-breakpoints">Breakpoints <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#looking-at-saved-files"
+id="toc-looking-at-saved-files">Looking at saved files <span
+class="anchor-mark">#</span></a></li>
+</ul></li>
+<li><a href="#common-problems" id="toc-common-problems">Common problems
+<span class="anchor-mark">#</span></a></li>
+<li><a href="#releasing" id="toc-releasing">Releasing <span
+class="anchor-mark">#</span></a></li>
+<li><a href="#where-to-look-next" id="toc-where-to-look-next">Where to
+look next <span class="anchor-mark">#</span></a></li>
+</ul>
+	</nav>
+	</div>
+
+<header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="odin_on_android.html">Odin on Android</a></nav>
+<h1>Getting started</h1>
+<p class="description">The bare minimum for an Android app in Odin, from
+window and input to drawing, audio, building and debugging.</p>
+<p class="meta doc-meta"><span>dev-2026-12a</span><span>Updated <time datetime="2026-12-31">2026-12-31</time></span></p>
+
+</header>
+
+<p>You can write an Android app in Odin without any Java, Gradle or
+Android Studio project. You need one <code>.odin</code> file, one XML
+manifest and two commands.</p>
+<p>This page targets Odin
+<code>dev-2026-12a</code>.<label for="sn-1" class="sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">Odin’s
+Android support changed a lot around this release. Older guides that
+have you export <code>android_main</code>, or run <code>aapt</code> and
+<code>apksigner</code> by hand, describe the previous way of doing
+it.</span></p>
+<h2 id="how-it-works">How it works <a href="#how-it-works"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Android starts apps from Java, but it ships a built-in activity
+called <code>NativeActivity</code> that loads a shared library and
+forwards events to it. Your Odin program is that library.</p>
+<p>The <code>core:sys/android/native_app_glue</code> package connects
+the two. It runs your ordinary <code>main</code> on its own thread and
+turns the activity’s callbacks into commands that you read in a
+loop.</p>
+<h2 id="what-to-install">What to install <a href="#what-to-install"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<ul>
+<li><strong>Odin</strong>, <code>dev-2026-12a</code> or newer.</li>
+<li><strong>Android SDK</strong>: <code>platform-tools</code> (for
+<code>adb</code>), <code>build-tools</code> and one platform.</li>
+<li><strong>Android NDK</strong>: r28 or
+newer.<label for="sn-2" class="sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">Android
+15 added devices with 16 KB memory pages. NDK r28 and newer align
+libraries for them by default.</span></li>
+<li><strong>A JDK</strong>, to sign the app.</li>
+</ul>
+<p>With the SDK’s <code>sdkmanager</code> command line tool:</p>
+<pre class="sh"><code>sdkmanager &quot;platform-tools&quot; &quot;build-tools;36.0.0&quot; &quot;platforms;android-36&quot; &quot;ndk;30.0.16248370&quot;</code></pre>
+<p>Then tell Odin where things are:</p>
+<pre class="sh"><code>export ODIN_ANDROID_SDK=&quot;$HOME/Android/Sdk&quot;
+export ODIN_ANDROID_NDK=&quot;$ODIN_ANDROID_SDK/ndk/30.0.16248370&quot;
+export JAVA_HOME=&quot;/path/to/jdk&quot;   # not needed if java is on your PATH</code></pre>
+<p>Adjust the paths to your machine. The examples here use a Unix
+shell.</p>
+<p>If you have never built an Android app on this computer, create the
+debug signing key once:</p>
+<pre class="sh"><code>mkdir -p ~/.android
+keytool -genkeypair -keystore ~/.android/debug.keystore -alias androiddebugkey \
+    -storepass android -keypass android -keyalg RSA -validity 10000 \
+    -dname &quot;CN=Android Debug,O=Android,C=US&quot;</code></pre>
+<p>The example below plays audio with <code>vendor:miniaudio</code>,
+whose C library you may have to build once:</p>
+<pre class="sh"><code>sh &quot;$(odin root)/vendor/miniaudio/src/build_miniaudio_android.sh&quot;</code></pre>
+<h2 id="project-layout">Project layout <a href="#project-layout"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<pre><code>minimal/
+├── main.odin
+└── apk/
+    ├── AndroidManifest.xml
+    ├── assets/             optional, your data files
+    ├── res/                optional, icons and other Android resources
+    └── lib/
+        └── arm64-v8a/
+            └── libmain.so  built by you</code></pre>
+<h2 id="the-manifest">The manifest <a href="#the-manifest"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p><code>apk/AndroidManifest.xml</code>:</p>
+<pre class="xml"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    package=&quot;com.example.minimal&quot;&gt;
+
+    &lt;application
+        android:label=&quot;Minimal&quot;
+        android:appCategory=&quot;game&quot;
+        android:debuggable=&quot;true&quot;&gt;
+
+        &lt;activity
+            android:name=&quot;android.app.NativeActivity&quot;
+            android:exported=&quot;true&quot;
+            android:screenOrientation=&quot;portrait&quot;
+            android:configChanges=&quot;orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|density|uiMode&quot;
+            android:enableOnBackInvokedCallback=&quot;false&quot;&gt;
+
+            &lt;meta-data android:name=&quot;android.app.lib_name&quot; android:value=&quot;main&quot; /&gt;
+
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;</code></pre>
+<p>The lines that matter:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Why it is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package</code></td>
+<td>The app’s unique ID.</td>
+</tr>
+<tr>
+<td><code>lib_name</code></td>
+<td><code>main</code> means “load <code>libmain.so</code>”.</td>
+</tr>
+<tr>
+<td><code>exported</code></td>
+<td>Lets the launcher start the activity.</td>
+</tr>
+<tr>
+<td><code>configChanges</code></td>
+<td>Stops Android from recreating the activity on rotation and similar
+changes.</td>
+</tr>
+<tr>
+<td><code>enableOnBackInvokedCallback</code></td>
+<td><code>false</code> keeps the back button arriving as a key
+event.<label for="sn-3" class="sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">Apps
+targeting Android 16 stop receiving <code>KEYCODE_BACK</code> without
+this. Google calls the opt-out temporary, so expect to move to the newer
+back API eventually.</span></td>
+</tr>
+<tr>
+<td><code>appCategory</code></td>
+<td><code>game</code> keeps your orientation setting on large screens.
+Drop it, and <code>screenOrientation</code>, for a normal app.</td>
+</tr>
+<tr>
+<td><code>debuggable</code></td>
+<td>Lets you attach a debugger. Remove it for release.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-program">The program <a href="#the-program" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>This is a complete <code>main.odin</code>. It draws a square where
+you touch, beeps on each tap, handles the back button and remembers the
+tap count.</p>
+<pre class="odin"><code>package main
+
+import &quot;base:runtime&quot;
+import &quot;core:log&quot;
+import &quot;core:math&quot;
+import &quot;core:os&quot;
+import &quot;core:sync&quot;
+import &quot;core:sys/android&quot;
+import glue &quot;core:sys/android/native_app_glue&quot;
+import &quot;vendor:egl&quot;
+import ma &quot;vendor:miniaudio&quot;
+import gl &quot;vendor:OpenGL&quot;
+
+SAMPLE_RATE :: 48000
+
+display: egl.Display
+surface: egl.Surface
+ctx:     egl.Context
+ready:   bool // there is a window to draw to
+resumed: bool // the app is in the foreground
+
+touch_x, touch_y: f32
+touching: bool
+taps: int
+
+device: ma.device
+audio_ok: bool
+beep_frames: i32 // shared with the audio thread
+phase: f32
+
+// WINDOW ------------------------------
+
+display_init :: proc(window: ^android.ANativeWindow) -&gt; bool {
+    display = egl.GetDisplay(egl.DEFAULT_DISPLAY)
+    egl.Initialize(display, nil, nil) or_return
+
+    attribs := [?]i32{
+        egl.SURFACE_TYPE,    egl.WINDOW_BIT,
+        egl.RENDERABLE_TYPE, egl.OPENGL_ES2_BIT,
+        egl.RED_SIZE,   8,
+        egl.GREEN_SIZE, 8,
+        egl.BLUE_SIZE,  8,
+        egl.NONE,
+    }
+    config: egl.Config
+    count: i32
+    egl.ChooseConfig(display, &amp;attribs[0], &amp;config, 1, &amp;count) or_return
+    if count == 0 do return false
+
+    surface = egl.CreateWindowSurface(display, config, egl.NativeWindowType(window), nil)
+    ctx_attribs := [?]i32{egl.CONTEXT_CLIENT_VERSION, 2, egl.NONE}
+    ctx = egl.CreateContext(display, config, nil, &amp;ctx_attribs[0])
+    egl.MakeCurrent(display, surface, surface, ctx) or_return
+
+    gl.load_gles_up_to(2, 0, egl.gl_set_proc_address)
+    return true
+}
+
+display_term :: proc() {
+    if display == nil do return
+    egl.MakeCurrent(display, nil, nil, nil)
+    if ctx != nil do egl.DestroyContext(display, ctx)
+    if surface != nil do egl.DestroySurface(display, surface)
+    egl.Terminate(display)
+    display, surface, ctx = nil, nil, nil
+}
+
+// DRAWING -----------------------------
+
+// x and y are in pixels from the top-left. OpenGL counts from the bottom-left.
+fill_rect :: proc(x, y, w, h, screen_h: i32, r, g, b: f32) {
+    gl.Scissor(x, screen_h - y - h, w, h)
+    gl.ClearColor(r, g, b, 1)
+    gl.Clear(gl.COLOR_BUFFER_BIT)
+}
+
+draw :: proc() {
+    w, h: i32
+    egl.QuerySurface(display, surface, egl.WIDTH, &amp;w)
+    egl.QuerySurface(display, surface, egl.HEIGHT, &amp;h)
+
+    gl.Viewport(0, 0, w, h)
+    gl.Disable(gl.SCISSOR_TEST)
+    gl.ClearColor(0.1, 0.1, 0.15, 1)
+    gl.Clear(gl.COLOR_BUFFER_BIT)
+
+    gl.Enable(gl.SCISSOR_TEST)
+    size := w / 6
+    fill_rect(i32(touch_x) - size/2, i32(touch_y) - size/2, size, size, h,
+              1, touching ? 0.4 : 0.9, 0.2)
+
+    egl.SwapBuffers(display, surface) // waits for vsync
+}
+
+// AUDIO -------------------------------
+
+audio_callback :: proc &quot;c&quot; (dev: ^ma.device, output, input: rawptr, frame_count: u32) {
+    context = runtime.default_context()
+    out := ([^]f32)(output)[:frame_count]
+    for &amp;s in out {
+        s = 0
+        if sync.atomic_load(&amp;beep_frames) &gt; 0 {
+            sync.atomic_sub(&amp;beep_frames, 1)
+            s = math.sin(phase) * 0.2
+            phase = math.mod(phase + math.TAU * 440 / SAMPLE_RATE, math.TAU)
+        }
+    }
+}
+
+audio_init :: proc() {
+    config := ma.device_config_init(.playback)
+    config.playback.format   = .f32
+    config.playback.channels = 1
+    config.sampleRate        = SAMPLE_RATE
+    config.dataCallback      = audio_callback
+    audio_ok = ma.device_init(nil, &amp;config, &amp;device) == .SUCCESS
+    if !audio_ok do log.error(&quot;audio device init failed&quot;)
+}
+
+// LIFECYCLE ---------------------------
+
+on_cmd :: proc(app: ^glue.android_app, cmd: i32) {
+    switch cmd {
+    case glue.APP_CMD_INIT_WINDOW:
+        ready = display_init(app.window)
+        if !ready do log.error(&quot;EGL init failed&quot;)
+    case glue.APP_CMD_TERM_WINDOW:
+        ready = false
+        display_term()
+    case glue.APP_CMD_RESUME:
+        resumed = true
+        if audio_ok do ma.device_start(&amp;device)
+    case glue.APP_CMD_PAUSE:
+        resumed = false
+        if audio_ok do ma.device_stop(&amp;device)
+        save()
+    }
+}
+
+// INPUT -------------------------------
+
+on_input :: proc(app: ^glue.android_app, event: ^android.AInputEvent) -&gt; i32 {
+    #partial switch android.AInputEvent_getType(event) {
+    case .MOTION:
+        #partial switch android.AMotionEvent_getAction(event).action {
+        case .DOWN:
+            touching = true
+            taps += 1
+            sync.atomic_store(&amp;beep_frames, SAMPLE_RATE / 10)
+        case .UP, .CANCEL:
+            touching = false
+        }
+        touch_x = android.AMotionEvent_getX(event, 0)
+        touch_y = android.AMotionEvent_getY(event, 0)
+        return 1
+
+    case .KEY:
+        if android.AKeyEvent_getKeyCode(event) == .BACK {
+            if android.AKeyEvent_getAction(event) == .UP {
+                android.ANativeActivity_finish(app.activity)
+            }
+            return 1
+        }
+    }
+    return 0 // let Android handle it (volume keys etc.)
+}
+
+// STORAGE -----------------------------
+
+save :: proc() {
+    n := i64(taps)
+    // The working directory is the app&#39;s private storage.
+    err := os.write_entire_file(&quot;taps.dat&quot;, (cast([^]byte)&amp;n)[:size_of(n)])
+    if err != nil do log.errorf(&quot;save failed: %v&quot;, err)
+}
+
+load :: proc() {
+    data, err := os.read_entire_file(&quot;taps.dat&quot;, context.temp_allocator)
+    if err == nil &amp;&amp; len(data) == size_of(i64) {
+        taps = int((cast(^i64)raw_data(data))^)
+    }
+}
+
+// MAIN LOOP ---------------------------
+
+main :: proc() {
+    context.logger = log.create_console_logger() // goes to logcat
+
+    app := glue.app()
+    app.onAppCmd     = on_cmd
+    app.onInputEvent = on_input
+
+    load()
+    log.infof(&quot;started, %d taps so far&quot;, taps)
+    audio_init()
+    defer if audio_ok do ma.device_uninit(&amp;device)
+    defer display_term()
+
+    for app.destroyRequested == 0 {
+        // Don&#39;t block while there is something to animate, sleep otherwise.
+        timeout: i32 = ready &amp;&amp; resumed ? 0 : -1
+        for {
+            source: ^glue.android_poll_source
+            if android.ALooper_pollOnce(timeout, nil, nil, (^rawptr)(&amp;source)) &lt; 0 do break
+            if source != nil do source.process(app, source)
+            if app.destroyRequested != 0 do return
+            timeout = 0
+        }
+        if ready &amp;&amp; resumed do draw()
+        free_all(context.temp_allocator)
+    }
+}</code></pre>
+<h2 id="window-and-lifecycle">Window and lifecycle <a
+href="#window-and-lifecycle" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>On Android your app does not own its window. The system hands you one
+and takes it back whenever it likes, for example when the user switches
+apps.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_CMD_INIT_WINDOW</code></td>
+<td>Create the EGL surface and GPU resources.</td>
+</tr>
+<tr>
+<td><code>APP_CMD_TERM_WINDOW</code></td>
+<td>Destroy them.</td>
+</tr>
+<tr>
+<td><code>APP_CMD_RESUME</code></td>
+<td>Start audio and timers.</td>
+</tr>
+<tr>
+<td><code>APP_CMD_PAUSE</code></td>
+<td>Stop them and save.</td>
+</tr>
+<tr>
+<td><code>APP_CMD_LOST_FOCUS</code></td>
+<td>Pause your game. Something is covering it.</td>
+</tr>
+<tr>
+<td><code>APP_CMD_DESTROY</code></td>
+<td>Leave the loop and return from <code>main</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Three rules save a lot of trouble:</p>
+<ol type="1">
+<li>Never draw without a window.</li>
+<li>Recreate every texture, shader and buffer after a new window,
+because the example destroys the whole context with the old one.</li>
+<li>Save in <code>APP_CMD_PAUSE</code>. Android can kill a background
+app without telling you.</li>
+</ol>
+<h2 id="the-loop">The loop <a href="#the-loop" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p><code>ALooper_pollOnce</code> delivers both lifecycle commands and
+input. Calling <code>source.process</code> runs your <code>on_cmd</code>
+or <code>on_input</code>.</p>
+<p>The timeout is what keeps your app from draining the battery:
+<code>0</code> returns immediately so you can draw the next frame,
+<code>-1</code> sleeps until something happens. Drain all pending events
+before drawing.</p>
+<p>For movement, measure the time between frames and scale by it, since
+screens run at 60, 90, 120 Hz or more:</p>
+<pre class="odin"><code>// import &quot;core:time&quot;
+last := time.tick_now() // before the loop; reset it on resume
+
+// each frame
+now := time.tick_now()
+dt := f32(time.duration_seconds(time.tick_diff(last, now)))
+last = now
+dt = min(dt, 1.0/30.0) // avoid a huge jump after a stall</code></pre>
+<h2 id="input">Input <a href="#input" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Touch arrives as motion events, in window pixels with the origin at
+the top-left. The example reads only the first finger.</p>
+<p>For multitouch, also handle <code>.POINTER_DOWN</code> and
+<code>.POINTER_UP</code>. The action carries a
+<code>pointer_index</code> saying which finger changed. Track fingers by
+<code>AMotionEvent_getPointerId</code>, because indices shift when a
+finger lifts.</p>
+<p>Return <code>1</code> for events you handled and <code>0</code> for
+the rest.</p>
+<p>Android 15 and newer draw your window behind the status and
+navigation bars. Keep buttons inside <code>app.contentRect</code>, and
+check it on a real phone with a camera cutout.</p>
+<h2 id="drawing">Drawing <a href="#drawing" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The example uses the scissor test and <code>glClear</code> to fill
+rectangles. It needs no shaders and is enough to prove everything
+works.</p>
+<p>For anything more you need a shader and a vertex buffer. Here is the
+smallest triangle. Put it in a second file,
+<code>triangle.odin</code>:</p>
+<pre class="odin"><code>package main
+
+import gl &quot;vendor:OpenGL&quot;
+
+VERTEX :: `#version 100
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`
+
+FRAGMENT :: `#version 100
+precision mediump float;
+void main() { gl_FragColor = vec4(1.0, 0.6, 0.2, 1.0); }
+`
+
+program, vbo: u32
+
+// Call after the EGL context exists.
+triangle_init :: proc() -&gt; bool {
+    program = gl.load_shaders_source(VERTEX, FRAGMENT) or_return
+
+    verts := [3][2]f32{{0, 0.5}, {-0.5, -0.5}, {0.5, -0.5}}
+    gl.GenBuffers(1, &amp;vbo)
+    gl.BindBuffer(gl.ARRAY_BUFFER, vbo)
+    gl.BufferData(gl.ARRAY_BUFFER, size_of(verts), &amp;verts, gl.STATIC_DRAW)
+    return true
+}
+
+// Call every frame, before SwapBuffers.
+triangle_draw :: proc() {
+    gl.UseProgram(program)
+    gl.BindBuffer(gl.ARRAY_BUFFER, vbo)
+    gl.EnableVertexAttribArray(0)
+    gl.VertexAttribPointer(0, 2, gl.FLOAT, false, size_of([2]f32), 0)
+    gl.DrawArrays(gl.TRIANGLES, 0, 3)
+}</code></pre>
+<p>Call <code>triangle_init</code> at the end of
+<code>display_init</code>. Call <code>triangle_draw</code> in
+<code>draw</code>, just before <code>SwapBuffers</code>, after
+<code>gl.Disable(gl.SCISSOR_TEST)</code>.</p>
+<p>Use <code>load_gles_up_to</code>, not the desktop
+<code>load_up_to</code>.</p>
+<h2 id="audio">Audio <a href="#audio" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>miniaudio opens the device and calls you on a separate audio thread
+whenever it needs samples. Keep that callback short: no file access, no
+allocation, no long locks. Share data with it through atomics or a mutex
+held very briefly.</p>
+<p>Stop the device on pause, or your app keeps making noise in the
+background.</p>
+<p>To play sound files, miniaudio also has decoders and a higher level
+engine API.</p>
+<h2 id="assets-and-saving">Assets and saving <a
+href="#assets-and-saving" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Files in <code>apk/assets/</code> are packed into the APK. They are
+not normal files on disk, but <code>core:os</code> can read them under
+<code>/android_asset</code>:</p>
+<pre class="odin"><code>data, err := os.read_entire_file(&quot;/android_asset/level1.txt&quot;, context.allocator)</code></pre>
+<p><code>android.asset_read_entire_file("level1.txt")</code> does the
+same. For small assets that should live inside the library itself,
+<code>#load</code> works as usual.</p>
+<p>Assets are read-only. Write saves to the working directory, which the
+glue sets to the app’s private storage.</p>
+<h2 id="build-and-run">Build and run <a href="#build-and-run"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>Connect a phone with USB debugging turned on, then:</p>
+<pre class="sh"><code>mkdir -p apk/lib/arm64-v8a
+
+# 1. compile to a shared library
+odin build . -build-mode:shared -target:linux_arm64 -subtarget:android \
+    -minimum-os-version:29 -debug -out:apk/lib/arm64-v8a/libmain.so
+
+# 2. package and sign
+odin bundle android apk -minimum-os-version:29 -out:minimal.apk
+
+# 3. install and start
+adb install -r minimal.apk
+adb shell am start -n com.example.minimal/android.app.NativeActivity</code></pre>
+<ul>
+<li><code>-target</code> must come before <code>-subtarget</code>.</li>
+<li><code>-minimum-os-version</code> is the oldest Android API level you
+support. The default is 34 (Android 14). The lowest allowed is 29
+(Android
+10).<label for="sn-4" class="sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle"><span class="sidenote">29
+is the floor because Odin uses thread-local storage that Android only
+supports from that level.</span></li>
+<li>The newest platform you have installed becomes the target SDK.</li>
+</ul>
+<p>For an x86_64 emulator, use <code>-target:linux_amd64</code> and put
+the library in <code>apk/lib/x86_64/</code>. One APK can hold both.</p>
+<h2 id="debugging">Debugging <a href="#debugging" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<h3 id="logs">Logs <a href="#logs" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p><code>log.*</code>, <code>fmt.println</code>, asserts and panics all
+end up in logcat:</p>
+<pre class="sh"><code>adb logcat -c                                               # clear old logs
+adb logcat --pid=$(adb shell pidof -s com.example.minimal)  # only your running app</code></pre>
+<p>If the app dies on startup there is no process ID to filter by, so
+run plain <code>adb logcat</code> and search for your package name.</p>
+<h3 id="crashes">Crashes <a href="#crashes" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>Build with <code>-debug</code>, then let the NDK turn crash addresses
+into file names and line numbers:</p>
+<pre class="sh"><code>adb logcat | &quot;$ODIN_ANDROID_NDK/ndk-stack&quot; -sym apk/lib/arm64-v8a</code></pre>
+<h3 id="breakpoints">Breakpoints <a href="#breakpoints" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>The easiest route is Android Studio: choose <strong>Profile or Debug
+APK</strong>, open your APK and attach to the running process. The NDK
+also includes LLDB if you prefer to set it up yourself.</p>
+<h3 id="looking-at-saved-files">Looking at saved files <a
+href="#looking-at-saved-files" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h3>
+<p>This works while the app is debuggable:</p>
+<pre class="sh"><code>adb shell run-as com.example.minimal ls files</code></pre>
+<h2 id="common-problems">Common problems <a href="#common-problems"
+class="anchor" aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App closes at once</td>
+<td><code>lib_name</code> does not match the <code>.so</code> name, or
+the library is missing for the device’s CPU. Check logcat.</td>
+</tr>
+<tr>
+<td>Black screen</td>
+<td>No <code>SwapBuffers</code>, drawing before
+<code>INIT_WINDOW</code>, or a shader that failed to compile.</td>
+</tr>
+<tr>
+<td>Works once, black after switching apps</td>
+<td>GPU resources were not recreated with the new window.</td>
+</tr>
+<tr>
+<td><code>Nothing calls 'main' on Android</code></td>
+<td><code>native_app_glue</code> is not imported.</td>
+</tr>
+<tr>
+<td><code>Output directory ... does not exist</code></td>
+<td>Create <code>apk/lib/&lt;abi&gt;/</code> first.</td>
+</tr>
+<tr>
+<td>Install fails with a signature mismatch</td>
+<td>A copy signed with another key is installed.
+<code>adb uninstall com.example.minimal</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="releasing">Releasing <a href="#releasing" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>For a release build:</p>
+<ul>
+<li>Replace <code>-debug</code> with <code>-o:speed</code>.</li>
+<li>Remove <code>android:debuggable</code>.</li>
+<li>Add an icon in <code>res/</code>, and
+<code>android:versionCode</code> and <code>android:versionName</code> in
+the manifest.</li>
+<li>Sign with your own key using <code>-android-keystore</code> and
+<code>-android-keystore-alias</code>. Keep that key safe.</li>
+<li>For Google Play, build an app bundle with
+<code>-out:minimal.aab</code>. This needs
+<code>ODIN_ANDROID_BUNDLETOOL</code> set to the path of the bundletool
+<code>.jar</code>.</li>
+</ul>
+<h2 id="where-to-look-next">Where to look next <a
+href="#where-to-look-next" class="anchor"
+aria-label="Link to this section"><span
+class="anchor-mark">#</span></a></h2>
+<p>The source is the best reference: <code>core/sys/android</code> for
+the NDK bindings, <code>vendor/android</code> for more Android APIs,
+including Java ones, and the comment at the top of
+<code>native_app_glue.odin</code>.</p>
+
+
+
+<hr>
+<footer><p>Creator of Worlds &amp; a Coffee Addict ;p</p></footer>
+</main>
+
+</body>
+</html>
