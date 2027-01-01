@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play a game by Yordanos in the browser.">
+<title>Games · Yordanos</title>
+<link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+<script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="../styles/style.css">
+<script src="../scripts/games.js" defer></script>
+<script src="../scripts/site.js" defer></script>
+</head>
+<body class="play">
+<main>
+<header class="topbar">
+	<a class="brand" href="../games.html">Games</a>
+	<div class="topbar-tools"><a href="../index.html">Home</a><button id="theme-toggle" type="button">Theme</button></div>
+</header>
+<h1 id="title"></h1>
+<div id="stage"></div>
+<div class="player-tools" id="tools">
+	<span class="meta" id="controls"></span>
+	<button class="tool" id="fullscreen" type="button">Fullscreen</button>
+</div>
+<hr>
+<footer>Creator of Worlds &amp; a Coffee Addict ;p</footer>
+</main>
+</body>
+</html>

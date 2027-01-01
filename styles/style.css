@@ -252,3 +252,19 @@ pre > .copy {
 	border: 1px solid var(--line);
 }
 figcaption > .copy { font-size: .9rem; }
+
+/* Games */
+body.play { max-width: 56rem; }
+
+.tool:hover { color: var(--bg); background: var(--link); }
+
+a.card { display: block; color: var(--fg); }
+a.card:hover { text-decoration: none; }
+a.card:hover h3 { color: var(--link); text-decoration: underline; }
+.card .no-thumb { aspect-ratio: 16 / 10; background: var(--code); margin-bottom: .35rem; }
+
+#title { text-align: center; }
+#stage { border: 1px solid var(--line); background: #000; margin-bottom: .5rem; }
+#stage iframe { display: block; width: 100%; border: 0; max-height: 68vh; }
+#stage:fullscreen iframe { height: 100%; max-height: none; aspect-ratio: auto !important; }
+.player-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: .25rem; }

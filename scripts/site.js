@@ -154,3 +154,63 @@
 	wide.addEventListener("change", stack);
 	window.addEventListener("load", stack);
 })();
+
+(function () {
+	"use strict";
+
+	var list = document.getElementById("games");
+	var stage = document.getElementById("stage");
+	if (!window.GAMES || (!list && !stage)) return;
+
+	function el(tag, props) {
+		return Object.assign(document.createElement(tag), props);
+	}
+
+	if (list) {
+		if (!GAMES.length) list.textContent = "No games yet.";
+		GAMES.forEach(function (g) {
+			var card = el("a", { className: "card", href: "games/play.html?game=" + encodeURIComponent(g.id) });
+			card.append(
+				g.thumb
+					? el("img", { src: g.thumb, alt: "", loading: "lazy", decoding: "async" })
+					: el("div", { className: "no-thumb" }),
+				el("h3", { textContent: g.title }),
+			);
+			list.appendChild(card);
+		});
+		return;
+	}
+
+	var title = document.getElementById("title");
+	var id = new URLSearchParams(location.search).get("game");
+	var g = GAMES.find(function (x) { return x.id === id; });
+	if (!g) {
+		title.textContent = "Game not found";
+		stage.hidden = true;
+		document.getElementById("tools").hidden = true;
+		return;
+	}
+	document.title = g.title + " \u00b7 Games";
+	title.textContent = g.title;
+	document.getElementById("controls").textContent = g.controls ? "Controls: " + g.controls : "";
+
+	var ratio = g.ratio || "16 / 9";
+	var size = ratio.split("/").map(Number);
+	var maxWidth = "calc(68vh * " + size[0] / size[1] + " + 2px)";
+	var frame = el("iframe", { title: g.title, allow: "fullscreen; autoplay; gamepad" });
+	frame.style.aspectRatio = ratio;
+	stage.style.maxWidth = maxWidth;
+	stage.style.marginInline = "auto";
+	frame.addEventListener("load", function () { frame.focus(); });
+	frame.src = g.id + "/index.html";
+	stage.appendChild(frame);
+
+	var full = document.getElementById("fullscreen");
+	full.hidden = !document.fullscreenEnabled;
+	full.addEventListener("click", function () {
+		stage.requestFullscreen().then(function () { frame.focus(); });
+	});
+	document.addEventListener("fullscreenchange", function () {
+		stage.style.maxWidth = document.fullscreenElement ? "none" : maxWidth;
+	});
+})();
