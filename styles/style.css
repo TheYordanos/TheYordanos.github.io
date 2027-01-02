@@ -258,10 +258,11 @@ body.play { max-width: 56rem; }
 
 .tool:hover { color: var(--bg); background: var(--link); }
 
-a.card { display: block; color: var(--fg); }
-a.card:hover { text-decoration: none; }
-a.card:hover h3 { color: var(--link); text-decoration: underline; }
-.card .no-thumb { aspect-ratio: 16 / 10; background: var(--code); margin-bottom: .35rem; }
+.card > a { display: block; color: var(--fg); }
+.card > a:hover { text-decoration: none; }
+.card > a:hover h3 { color: var(--link); text-decoration: underline; }
+.card .no-thumb { background: var(--code); margin-bottom: .35rem; }
+#games .card img, #games .no-thumb { aspect-ratio: 630 / 500; }
 
 #title { text-align: center; }
 #stage { border: 1px solid var(--line); background: #000; margin-bottom: .5rem; }

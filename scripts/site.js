@@ -166,16 +166,29 @@
 		return Object.assign(document.createElement(tag), props);
 	}
 
+	function linkLine(g) {
+		var line = el("p", {});
+		g.links.forEach(function (link, i) {
+			if (i) line.append(" \u00b7 ");
+			line.append(el("a", { href: link.url, textContent: link.label }));
+		});
+		return line;
+	}
+
 	if (list) {
 		if (!GAMES.length) list.textContent = "No games yet.";
 		GAMES.forEach(function (g) {
-			var card = el("a", { className: "card", href: "games/play.html?game=" + encodeURIComponent(g.id) });
-			card.append(
-				g.thumb
-					? el("img", { src: g.thumb, alt: "", loading: "lazy", decoding: "async" })
-					: el("div", { className: "no-thumb" }),
-				el("h3", { textContent: g.title }),
-			);
+			var card = el("article", { className: "card" });
+			var play = el("a", { href: "games/play.html?game=" + encodeURIComponent(g.id) });
+			var img = el("img", { alt: "", loading: "lazy", decoding: "async" });
+			img.addEventListener("error", function () {
+				img.replaceWith(el("div", { className: "no-thumb" }));
+			});
+			img.src = "games/" + g.id + "/tn.webp";
+			play.append(img, el("h3", { textContent: g.title }));
+			card.append(play, el("p", { textContent: g.description || "" }));
+
+			if (g.links && g.links.length) card.appendChild(linkLine(g));
 			list.appendChild(card);
 		});
 		return;
@@ -204,6 +217,11 @@
 	frame.addEventListener("load", function () { frame.focus(); });
 	frame.src = g.id + "/index.html";
 	stage.appendChild(frame);
+	var bar = document.querySelector(".topbar-tools");
+	var first = bar.firstChild;
+	(g.links || []).forEach(function (link) {
+		bar.insertBefore(el("a", { href: link.url, textContent: link.label }), first);
+	});
 
 	var full = document.getElementById("fullscreen");
 	full.hidden = !document.fullscreenEnabled;
