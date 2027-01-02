@@ -1,5 +1,15 @@
 window.GAMES = [
 	{
+		id: "shape-con",
+		title: "Shape Con",
+		thumb: "tn.webp",
+		controls: "Arrow Keys/WASD for direction.",
+		ratio: "1 / 1",
+		links: [
+			{ label: "Itch.io", url: "https://yordanos.itch.io/shape-con" },
+		]
+	},
+	{
 		id: "portal-runner",
 		title: "Portal Runner",
 		thumb: "tn.webp",
