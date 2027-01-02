@@ -252,36 +252,3 @@ pre > .copy {
 	border: 1px solid var(--line);
 }
 figcaption > .copy { font-size: .9rem; }
-
-/* Games */
-body.play { max-width: 56rem; }
-
-.tool:hover { color: var(--bg); background: var(--link); }
-
-.card > a { display: block; color: var(--fg); }
-.card > a:hover { text-decoration: none; }
-.card > a:hover h3 { color: var(--link); text-decoration: underline; }
-.card .no-thumb { background: var(--code); margin-bottom: .35rem; }
-#games .card img, #games .no-thumb { aspect-ratio: 630 / 500; }
-
-#title { text-align: center; }
-#stage { border: 1px solid var(--line); background: #000; margin-bottom: .5rem; }
-#stage iframe { display: block; width: 100%; border: 0; max-height: 68vh; }
-#stage:fullscreen iframe { height: 100%; max-height: none; aspect-ratio: auto !important; }
-.player-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: .25rem; }
-.games-banner { display: block; background: var(--code); border-left: 3px solid var(--link); padding: .35rem .75rem; }
-#stage.loading { position: relative; }
-#stage.loading::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	margin: auto;
-	width: 2.5rem;
-	height: 2.5rem;
-	border: 3px solid #333;
-	border-top-color: #fff;
-	border-radius: 50%;
-	animation: spin .8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: reduce) { #stage.loading::after { animation-duration: 2.4s; } }
