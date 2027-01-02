@@ -214,7 +214,11 @@
 	frame.style.aspectRatio = ratio;
 	stage.style.maxWidth = maxWidth;
 	stage.style.marginInline = "auto";
-	frame.addEventListener("load", function () { frame.focus(); });
+	stage.classList.add("loading");
+	frame.addEventListener("load", function () {
+		stage.classList.remove("loading");
+		frame.focus();
+	});
 	frame.src = g.id + "/index.html";
 	stage.appendChild(frame);
 	var bar = document.querySelector(".topbar-tools");

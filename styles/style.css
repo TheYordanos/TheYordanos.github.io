@@ -270,3 +270,18 @@ body.play { max-width: 56rem; }
 #stage:fullscreen iframe { height: 100%; max-height: none; aspect-ratio: auto !important; }
 .player-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: .25rem; }
 .games-banner { display: block; background: var(--code); border-left: 3px solid var(--link); padding: .35rem .75rem; }
+#stage.loading { position: relative; }
+#stage.loading::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 3px solid #333;
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #stage.loading::after { animation-duration: 2.4s; } }
