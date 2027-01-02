@@ -1,9 +1,19 @@
 window.GAMES = [
 	{
+		id: "portal-runner",
+		title: "Portal Runner",
+		thumb: "tn.webp",
+		controls: "Space to Jump.",
+		ratio: "4 / 7",
+		links: [
+			{ label: "Itch.io", url: "https://yordanos.itch.io/portalrunner" },
+		]
+	},
+	{
 		id: "17",
 		title: "17",
 		thumb: "tn.webp",
-		controls: "Press Space on at the right moment",
+		controls: "Press Space on at the right moment.",
 		ratio: "1 / 1",
 		links: [
 			{ label: "Itch.io", url: "https://yordanos.itch.io/17" },
