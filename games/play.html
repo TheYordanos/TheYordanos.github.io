@@ -1,30 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Play a game by Yordanos in the browser.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Games by Yordanos, built from scratch and playable in the browser.">
 <title>Games · Yordanos</title>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yordanos">
+<meta property="og:title" content="Games · Yordanos">
+<meta property="og:description" content="Games by Yordanos, built from scratch and playable in the browser.">
+<meta property="og:image" content="https://theyordanos.github.io/res/games_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Yordanos" href="../feed.xml">
 <link rel="icon" type="image/png" href="../res/theyordanos-icon.png">
+
 <script>try{if(localStorage.getItem("ty_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <link rel="stylesheet" href="../styles/style.css">
 <script src="../scripts/games-list.js" defer></script>
 <script src="../scripts/site.js" defer></script>
 </head>
+
 <body class="play">
 <main>
+
+<!-- ======================== TOP ======================== -->
 <header class="topbar">
 	<a class="brand" href="../games.html">Games</a>
-	<div class="topbar-tools"><a href="../index.html">Home</a><button id="theme-toggle" type="button">Theme</button></div>
+	<div class="topbar-tools">
+		<a href="../index.html">Home</a>
+		<button id="theme-toggle">[dark]</button>
+	</div>
 </header>
+
+<!-- ======================== PLAYER ======================== -->
 <h1 id="title"></h1>
 <div id="stage"></div>
 <div class="player-tools" id="tools">
 	<span class="meta" id="controls"></span>
-	<button class="tool" id="fullscreen" type="button">[Fullscreen]</button>
+	<button class="tool" id="fullscreen">[Fullscreen]</button>
 </div>
+
 <hr>
 <footer>Creator of Worlds &amp; a Coffee Addict ;p</footer>
 </main>
+
 </body>
 </html>
