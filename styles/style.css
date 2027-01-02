@@ -268,3 +268,4 @@ a.card:hover h3 { color: var(--link); text-decoration: underline; }
 #stage iframe { display: block; width: 100%; border: 0; max-height: 68vh; }
 #stage:fullscreen iframe { height: 100%; max-height: none; aspect-ratio: auto !important; }
 .player-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: .25rem; }
+.games-banner { display: block; background: var(--code); border-left: 3px solid var(--link); padding: .35rem .75rem; }
