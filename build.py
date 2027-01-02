@@ -685,6 +685,14 @@ def group_docs(docs, project_newest):
     return sorted(projects, key=lambda p: p.name.lower())
 
 
+def sort_projects_by_date(projects):
+    def newest_update(p):
+        return max((d.updated for d in p.pages if DATE_RE.fullmatch(d.updated)),
+                   default="")
+
+    return sorted(projects, key=newest_update, reverse=True)
+
+
 def build_docs(projects, force):
     DOCS_OUT.mkdir(exist_ok=True)
     shared_mtime = newest_mtime(DOCS_TEMPLATE, FILTERS, SCRIPT)
@@ -1122,9 +1130,10 @@ def main():
         archive_note = "archive.html not found, skipped"
 
     if docs_on:
-        splice(INDEX, render_docs(projects), DOCS_START, DOCS_END, required=False)
+        by_date = sort_projects_by_date(projects)
+        splice(INDEX, render_docs(by_date), DOCS_START, DOCS_END, required=False)
         if ARCHIVE.exists():
-            splice(ARCHIVE, render_docs(projects, full=True),
+            splice(ARCHIVE, render_docs(by_date, full=True),
                    DOCS_START, DOCS_END, required=False)
 
     if gists_on:
